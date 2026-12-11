@@ -149,7 +149,7 @@ details.help li{margin:4px 0}
     </div>
   </div>
   <div class="card"><h2><span class="n">3</span>Hàng hóa, dịch vụ mua vào</h2>
-    <table class="t" id="hhTable"><thead><tr><th style="width:38%">Tên hàng hóa, dịch vụ</th><th style="width:10%">ĐVT</th><th style="width:12%">Số lượng</th><th style="width:16%">Đơn giá</th><th style="width:18%">Thành tiền</th><th></th></tr></thead><tbody></tbody></table>
+    <table class="t" id="hhTable"><thead><tr><th style="width:31%">Tên hàng hóa, dịch vụ</th><th style="width:9%">ĐVT</th><th style="width:10%">Số lượng</th><th style="width:14%">Đơn giá</th><th style="width:15%">Thành tiền</th><th style="width:15%">Tình trạng (HĐ)</th><th></th></tr></thead><tbody></tbody></table>
     <div class="actions" style="margin-top:8px"><button class="b sm" id="hhAdd">+ Thêm dòng</button></div>
     <div class="tot">Tổng giá thanh toán: <b id="hhTong">0</b> đồng</div>
     <div class="words" id="hhChu"></div>
@@ -165,6 +165,31 @@ details.help li{margin:4px 0}
       <div class="f"><label>Chủ tài khoản</label><input id="ttChuTK"></div>
     </div>
     <div class="row"><div class="f"><label>Ghi chú thêm (in vào cột Ghi chú)</label><input id="ttGhiChu"></div></div>
+  </div>
+  <div class="card"><h2><span class="n">5</span>Hợp đồng mua bán &amp; Biên bản bàn giao (Word)</h2>
+    <div class="row">
+      <div class="f"><label>Loại hợp đồng</label><select id="hdLoai"><option value="HH">Mua bán hàng hóa</option><option value="ZIN">Mua lại phụ tùng nguyên bản (zin) từ xe khách hàng</option></select></div>
+      <div class="f"><label>Số hợp đồng</label><input id="hdSo"></div>
+    </div>
+    <div id="zinRow" style="display:none">
+      <div class="row">
+        <div class="f"><label>Biển số xe</label><input id="zinBS"></div>
+        <div class="f"><label>Hiệu / dòng xe</label><input id="zinXe"></div>
+        <div class="f"><label>Số khung (VIN)</label><input id="zinVIN"></div>
+      </div>
+      <div class="row">
+        <div class="f"><label>Đơn hàng / hợp đồng độ xe số</label><input id="zinDH"></div>
+        <div class="f"><label>Ngày đơn hàng</label><input id="zinNgay" type="date"></div>
+      </div>
+      <div class="radios"><label><input type="checkbox" id="zinCT"> Thanh toán bằng cấn trừ vào đơn hàng độ xe (in kèm Biên bản cấn trừ)</label></div>
+      <div class="row" id="ctRow" style="display:none">
+        <div class="f"><label>(1) Giá trị đơn hàng cải tạo xe</label><input id="ctGT" class="num"></div>
+        <div class="f"><label>(2) Khách đã đặt cọc / tạm ứng</label><input id="ctCoc" class="num"></div>
+        <div class="f" style="flex:1.4"><label>Kết quả cấn trừ</label><div id="ctKQ" class="hint" style="padding-top:6px"></div></div>
+      </div>
+    </div>
+    <div class="hint" style="margin-bottom:10px">Ngày hợp đồng lấy theo ngày mua hàng. Người ký, chức vụ, giấy ủy quyền và ngày biên bản để trống để điền tay. Thời hạn thanh toán: ngay sau khi bàn giao hàng.</div>
+    <div class="actions"><button class="b p" id="btnHD">Tải Hợp đồng (Word)</button><button class="b p" id="btnBB">Tải Biên bản bàn giao (Word)</button><button class="b p" id="btnCT" style="display:none">Tải Biên bản cấn trừ (Word)</button></div>
   </div>
 </div>
 <div class="sticky">
@@ -10608,14 +10633,16 @@ function parseOrgText(t){
   for(const l of L){
     if(lab.test(l.replace(/\s+/g,' '))||/t[êe]n\s*t[ổo]\s*ch[ứu]c/i.test(l)){cur={ten:'',mst:'',diaChi:''};res.push(cur);mode='ten';const v=upperRun(l.replace(/^.*?ch[ứu]c[.:\s]*/i,''));if(v)cur.ten=v;continue;}
     if(!cur)continue;
-    if(/m[ãa]\s*s[ốo]\s*thu[ếe]/i.test(l)){mode='mst';const m=l.match(/(\d{10}(?:-\d{3})?)/);if(m)cur.mst=m[1];continue;}
-    if(/^đ[ịi]a\s*ch[ỉi]/i.test(l)){mode='dc';cur.diaChi=l.replace(/^đ[ịi]a\s*ch[ỉi][.:\s]*/i,'').trim();continue;}
+    if(/m[ãa]\s*s[ốo]\s*thu[ếeêé]|s[ốo]\s*thu[ếeêé]\s*t[ổôo]/iu.test(l)){mode='mst';const m=l.match(/(\d{10}(?:-\d{3})?)/);if(m)cur.mst=m[1];continue;}
+    if(/^ch[ứu]c\.?$/i.test(l))continue;
+    if(/^đ[ịi]a\s*ch[ỉi]/i.test(l)){mode='dc';cur.diaChi=((cur.pend||'')+' '+l.replace(/^đ[ịi]a\s*ch[ỉi][.:\s]*/i,'')).trim();cur.pend='';continue;}
     if(/tr[ạa]ng\s*th[áa]i|g[ửu]i\s*ph[ảa]n|xem\s*ch/i.test(l)){mode='';continue;}
     if(mode==='ten'&&!cur.mst){const u=upperRun(l);if(u)cur.ten=(cur.ten?cur.ten+' ':'')+u;}
-    else if(mode==='mst'&&!cur.mst){const m=l.match(/(\d{10}(?:-\d{3})?)/);if(m)cur.mst=m[1];}
+    else if(mode==='mst'&&!cur.mst){const m=l.match(/(\d{10}(?:-\d{3})?)/);if(m)cur.mst=m[1];else cur.pend=l;}
+    else if(mode==='mst')cur.pend=l;
     else if(mode==='dc')cur.diaChi+=(cur.diaChi?' ':'')+l;
   }
-  return res.filter(r=>r.ten||r.mst).map(r=>({...r,ten:fixName(r.ten),diaChi:r.diaChi.replace(/\s+/g,' ').trim()}));
+  return res.filter(r=>r.ten||r.mst).map(({pend,...r})=>({...r,ten:fixName(r.ten),diaChi:r.diaChi.replace(/\s+/g,' ').trim()}));
 }
 function parseReceiptHead(t){
   const L=cleanLines(t),r={};const ki=L.findIndex(l=>/^(kh|khách)/i.test(l));
@@ -10640,10 +10667,10 @@ function setAuto(id,v){if(v==null||v==='')return;const e=$(id);e.value=v;e.class
 document.addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('auto');});
 function hhRow(r={}){
   const tr=document.createElement('tr');
-  tr.innerHTML=`<td><input class="hh-ten"></td><td><input class="hh-dvt"></td><td class="num"><input class="hh-sl num"></td><td class="num"><input class="hh-dg num"></td><td class="num"><input class="hh-tt num" readonly tabindex="-1" style="background:#f6f5f1"></td><td><button class="b sm hh-del" title="Xóa dòng">✕</button></td>`;
+  tr.innerHTML=`<td><input class="hh-ten"></td><td><input class="hh-dvt"></td><td class="num"><input class="hh-sl num"></td><td class="num"><input class="hh-dg num"></td><td class="num"><input class="hh-tt num" readonly tabindex="-1" style="background:#f6f5f1"></td><td><input class="hh-tinh" placeholder="Mới"></td><td><button class="b sm hh-del" title="Xóa dòng">✕</button></td>`;
   const q=c=>tr.querySelector(c);
-  q('.hh-ten').value=r.ten||'';q('.hh-dvt').value=r.dvt||'';q('.hh-sl').value=r.sl!=null&&r.sl!==''?fmtQ(r.sl):'';q('.hh-dg').value=r.dg!=null&&r.dg!==''?fmtQ(r.dg):'';
-  if(r.auto)tr.querySelectorAll('input:not(.hh-tt)').forEach(i=>i.classList.add('auto'));
+  q('.hh-ten').value=r.ten||'';q('.hh-tinh').value=r.tinh||'';q('.hh-dvt').value=r.dvt||'';q('.hh-sl').value=r.sl!=null&&r.sl!==''?fmtQ(r.sl):'';q('.hh-dg').value=r.dg!=null&&r.dg!==''?fmtQ(r.dg):'';
+  if(r.auto)tr.querySelectorAll('input:not(.hh-tt):not(.hh-tinh)').forEach(i=>i.classList.add('auto'));
   tr.addEventListener('input',calc1);
   tr.querySelectorAll('.hh-sl,.hh-dg').forEach(i=>i.addEventListener('blur',()=>{const v=parseNum(i.value);if(isFinite(v))i.value=fmtQ(v);calc1();}));
   q('.hh-del').onclick=()=>{tr.remove();if(!$('hhTable').tBodies[0].rows.length)hhRow();calc1();};
@@ -10651,13 +10678,13 @@ function hhRow(r={}){
 }
 function getHH(){
   return [...$('hhTable').tBodies[0].rows].map(tr=>{const v=c=>tr.querySelector(c).value.trim();const sl=parseNum(v('.hh-sl')),dg=parseNum(v('.hh-dg'));
-    return {ten:v('.hh-ten'),dvt:v('.hh-dvt'),sl,dg,tt:isFinite(sl)&&isFinite(dg)?Math.round(sl*dg):NaN};}).filter(r=>r.ten||isFinite(r.tt));
+    return {ten:v('.hh-ten'),dvt:v('.hh-dvt'),tinh:v('.hh-tinh'),sl,dg,tt:isFinite(sl)&&isFinite(dg)?Math.round(sl*dg):NaN};}).filter(r=>r.ten||isFinite(r.tt));
 }
 function calc1(){
   let tong=0;
   [...$('hhTable').tBodies[0].rows].forEach(tr=>{const sl=parseNum(tr.querySelector('.hh-sl').value),dg=parseNum(tr.querySelector('.hh-dg').value);const tt=isFinite(sl)&&isFinite(dg)?Math.round(sl*dg):NaN;tr.querySelector('.hh-tt').value=isFinite(tt)?fmt(tt):'';if(isFinite(tt))tong+=tt;});
   $('hhTong').textContent=fmt(tong);$('hhChu').textContent=tong?'Bằng chữ: '+docSo(tong):'';
-  check1();return tong;
+  check1();if($('ctKQ'))ctShow();return tong;
 }
 function getBK(){
   const hh=getHH();const tong=hh.reduce((s,r)=>s+(isFinite(r.tt)?r.tt:0),0);
@@ -10673,8 +10700,8 @@ function check1(){
   if(!b.ngay)E.push('Chưa có ngày mua hàng.');
   if(!b.hh.length||!b.tong)E.push('Chưa có hàng hóa hoặc tổng tiền bằng 0.');
   if(b.hh.some(r=>r.ten&&!isFinite(r.tt)))E.push('Có dòng hàng thiếu số lượng hoặc đơn giá.');
-  if(b.tong>=NGUONG_CK&&b.ht==='TM')E.push('Tổng từ 5 triệu đồng trở lên: bắt buộc thanh toán chuyển khoản.');
-  if(b.ht==='CK'&&(!b.stk||!b.nh))W.push('Chuyển khoản: nên ghi số tài khoản và ngân hàng của người bán.');
+  if(b.tong>=NGUONG_CK&&b.ht==='TM'&&!isCT())E.push('Tổng từ 5 triệu đồng trở lên: bắt buộc thanh toán chuyển khoản.');
+  if(b.ht==='CK'&&!isCT()&&(!b.stk||!b.nh))W.push('Chuyển khoản: nên ghi số tài khoản và ngân hàng của người bán.');
   if(b.ht==='CK'&&b.chuTK&&b.ten&&slug(b.chuTK).toUpperCase()!==slug(b.ten).toUpperCase())W.push('Chủ tài khoản khác tên người bán: kiểm tra lại.');
   if(b.loai==='HKD'){W.push('Hộ/cá nhân kinh doanh: chỉ lập bảng kê khi chưa đến ngưỡng phải sử dụng hóa đơn theo quy định. Kiểm tra trước khi lập.');if(!b.dkkd)W.push('Chưa có số đăng ký kinh doanh / MST của hộ kinh doanh.');}
   if(document.querySelector('#t1 .auto'))W.push('Còn ô nền vàng do tool tự điền: soát lại với giấy tờ gốc.');
@@ -10682,9 +10709,10 @@ function check1(){
   $('chk1').innerHTML=E.map(s=>`<div class="msg err">${esc(s)}</div>`).join('')+W.map(s=>`<div class="msg warn">${esc(s)}</div>`).join('')+(!E.length&&!W.length?'<div class="msg ok">Đủ thông tin.</div>':'');
   return {E,W};
 }
+const isCT=()=>$('hdLoai').value==='ZIN'&&$('zinCT').checked;
 function ghiChuBK(b){
   const p=[];if(b.loai==='HKD')p.push('Hộ kinh doanh'+(b.dkkd?', MST: '+b.dkkd:''));
-  p.push(b.ht==='CK'?'Chuyển khoản'+(b.stk?' STK '+b.stk:'')+(b.nh?' – '+b.nh:''):'Tiền mặt');
+  if(isCT())p.push('Cấn trừ đơn hàng độ xe'+($('zinDH').value.trim()?' số '+$('zinDH').value.trim():''));else p.push(b.ht==='CK'?'Chuyển khoản'+(b.stk?' STK '+b.stk:'')+(b.nh?' – '+b.nh:''):'Tiền mặt');
   if(b.ghiChu)p.push(b.ghiChu);return p.join('; ');
 }
 function buildPrint(b){
@@ -10848,13 +10876,158 @@ async function readFile1(file){
     line.innerHTML=`⚠ ${esc(file.name)}: định dạng chưa hỗ trợ.`;
   }catch(e){console.error(e);line.innerHTML=`✕ ${esc(file.name)}: ${esc(/fetch|network|load/i.test(e.message||e)?'không tải được bộ nhận dạng chữ (cần Internet lần đầu).':(e.message||e))}`;}
 }
+/* ---------- Word (.docx) ---------- */
+const DOTS='……………………………',DOTS2='……………',DATE_BLANK='ngày …… tháng …… năm 20……';
+const W={full:9354};
+function wr(t,o={}){if(t==null||t==='')return '';const pr=(o.b?'<w:b/>':'')+(o.i?'<w:i/>':'')+(o.u?'<w:u w:val="single"/>':'')+(o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:'')+(o.font?`<w:rFonts w:ascii="${o.font}" w:hAnsi="${o.font}" w:cs="${o.font}"/>`:'');
+  return String(t).split('\n').map((x,i)=>(i?'<w:r><w:br/></w:r>':'')+`<w:r>${pr?'<w:rPr>'+pr+'</w:rPr>':''}<w:t xml:space="preserve">${xesc(x)}</w:t></w:r>`).join('');}
+function wp(runs,o={}){const pp=(o.al?`<w:jc w:val="${o.al}"/>`:'')+`<w:spacing w:before="${o.before||0}" w:after="${o.after??60}" w:line="${o.line||264}" w:lineRule="auto"/>`+(o.ind?`<w:ind w:left="${o.ind}" w:hanging="${o.hang||0}"/>`:'')+(o.keep?'<w:keepNext/>':'')+(o.pb?'<w:pageBreakBefore/>':'');
+  return `<w:p><w:pPr>${pp}</w:pPr>${Array.isArray(runs)?runs.join(''):runs}</w:p>`;}
+const L=(label,val,o={})=>wr(label)+(val?wr(val,{b:o.b}):wr(DOTS));
+function wtbl(rows,widths,o={}){
+  const bd=o.noBorder?'<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>':'<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('')+'</w:tblBorders>';
+  const tw=widths.reduce((a,b)=>a+b,0);
+  return `<w:tbl><w:tblPr><w:tblW w:w="${tw}" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`+
+  rows.map(r=>{let ci=0;return `<w:tr>${r.head?'<w:trPr><w:tblHeader/></w:trPr>':''}`+r.cells.map(c=>{const span=c.span||1;const w=widths.slice(ci,ci+span).reduce((a,b)=>a+b,0);ci+=span;
+    return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span>1?`<w:gridSpan w:val="${span}"/>`:''}${r.head?'<w:shd w:val="clear" w:color="auto" w:fill="EDEDED"/>':''}<w:vAlign w:val="${c.va||'center'}"/></w:tcPr>${(c.paras||[wp(wr(c.t,{b:c.b||r.head,i:c.i,sz:c.sz}),{al:c.al||(r.head?'center':'left'),after:c.after??0})]).join('')}</w:tc>`;}).join('')+'</w:tr>';}).join('')+'</w:tbl>';
+}
+async function makeDocx(body,name){
+  const zip=new JSZip();
+  zip.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
+  zip.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  zip.file('word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  zip.file('word/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="vi-VN" w:eastAsia="vi-VN"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>');
+  zip.file('word/document.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="1134" w:bottom="1020" w:left="1418" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+  download(await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',compression:'DEFLATE'}),name);
+}
+function docHeader(soLine){
+  return wtbl([{cells:[{paras:[wp(wr('CÔNG TY TNHH TM & DV',{b:true}),{al:'center',after:0}),wp(wr('MMK VIỆT NAM',{b:true}),{al:'center',after:0}),wp(wr(soLine),{al:'center',after:0})]},
+    {paras:[wp(wr('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{b:true}),{al:'center',after:0}),wp(wr('Độc lập - Tự do - Hạnh phúc',{b:true,u:true}),{al:'center',after:0})]}]}],[3900,5454],{noBorder:true});
+}
+function hdData(){const b=getBK();const loai=$('hdLoai').value;const so=$('hdSo').value.trim()||b.so;const d=b.ngay?b.ngay.split('-'):['','',''];
+  const isH=b.loai==='HKD';const tenA=isH&&b.tenHKD?b.tenHKD:b.ten;
+  return {b,loai,so,d,isH,tenA,defTinh:loai==='ZIN'?'Đã qua sử dụng':'Mới'};}
+function partyA(x,label){const b=x.b;return [
+  wp(wr(label,{b:true}),{before:60,keep:true}),
+  wp(L('Họ và tên / Tên tổ chức: ',x.tenA,{b:true})),
+  wp([L('Số CCCD/Hộ chiếu (cá nhân): ',b.cccd),wr(' Ngày cấp: '+DOTS2+' Nơi cấp: '+DOTS2)]),
+  wp([L('Mã số thuế (nếu là tổ chức, hộ kinh doanh): ',x.isH?b.dkkd:''),wr(' Người đại diện: '),wr(x.isH?b.ten:DOTS)]),
+  wp(wr('Theo giấy ủy quyền số: '+DOTS2+' ngày ……/……/20…… (nếu ký theo ủy quyền)')),
+  wp(L('Địa chỉ: ',b.diaChi)),
+  wp([L('Điện thoại: ',b.sdt),wr(' Số tài khoản: '),wr(b.ht==='CK'&&b.stk?b.stk:DOTS2),wr(' Ngân hàng: '),wr(b.ht==='CK'&&b.nh?b.nh:DOTS2)])].join('');}
+function partyB(label){return [
+  wp(wr(label,{b:true}),{before:60,keep:true}),
+  wp([wr('Tên công ty: '),wr(MMK.ten,{b:true})]),
+  wp([wr('Mã số thuế: '),wr(MMK.mst,{b:true}),wr('          Điện thoại: '+DOTS)]),
+  wp(wr('Địa chỉ: 552 Phạm Văn Chiêu, Phường An Hội Đông, TP. Hồ Chí Minh')),
+  wp(wr('Người đại diện: '+DOTS+DOTS2+' Chức vụ: '+DOTS)),
+  wp(wr('Theo giấy ủy quyền số: '+DOTS2+' ngày ……/……/20…… (nếu ký theo ủy quyền)'))].join('');}
+const bullet=t=>wp(wr('- '+t),{ind:360,hang:0,al:'both'});
+function signBlock(l,r){return wtbl([{cells:[{paras:[wp(wr(l,{b:true}),{al:'center',after:0}),wp(wr('(Ký, ghi rõ họ tên)',{i:true}),{al:'center'})]},{paras:[wp(wr(r,{b:true}),{al:'center',after:0}),wp(wr('(Ký, ghi rõ họ tên, đóng dấu)',{i:true}),{al:'center'})]}]},{cells:[{paras:[wp('',{after:1000})]},{paras:[wp('',{after:1000})]}]}],[4677,4677],{noBorder:true});}
+async function exportHD(){
+  const x=hdData(),b=x.b,zin=x.loai==='ZIN';
+  const items=b.hh.map((h,i)=>({cells:[{t:i+1,al:'center'},{t:h.ten},{t:h.dvt,al:'center'},{t:fmtQ(h.sl),al:'center'},{t:h.tinh||x.defTinh,al:'center'},{t:fmt(h.dg,2),al:'right'},{t:fmt(h.tt),al:'right'}]}));
+  const tbl=wtbl([{head:true,cells:['STT',zin?'Tên phụ tùng / bộ phận (ghi rõ mã, nhãn hiệu nếu có)':'Tên hàng hóa, dịch vụ','ĐVT','SL','Tình trạng','Đơn giá (VNĐ)','Thành tiền (VNĐ)'].map(t=>({t}))},...items,
+    {cells:[{t:'TỔNG CỘNG',b:true,al:'center',span:6},{t:fmt(b.tong),b:true,al:'right'}]}],[600,3000,700,700,1400,1400,1554]);
+  const ck=b.ht==='CK',ctOn=zin&&$('zinCT').checked;
+  let body=docHeader(`Số: ${x.so}/HĐML-MMK`)+
+    wp(wr('HỢP ĐỒNG MUA BÁN',{b:true,sz:30}),{al:'center',before:200,after:0})+wp(wr(zin?'PHỤ TÙNG NGUYÊN BẢN (ZIN)':'HÀNG HÓA',{b:true}),{al:'center',after:120})+
+    wp(wr('- Căn cứ Bộ luật Dân sự số 91/2015/QH13 ngày 24/11/2015;',{i:true}),{after:0})+wp(wr('- Căn cứ Luật Thương mại số 36/2005/QH11 ngày 14/6/2005;',{i:true}),{after:0})+wp(wr('- Căn cứ nhu cầu và sự thỏa thuận của hai bên.',{i:true}))+
+    wp(wr(`Hôm nay, ngày ${x.d[2]||'……'} tháng ${x.d[1]||'……'} năm ${x.d[0]||'20……'}, tại CÔNG TY TNHH TM & DV MMK VIỆT NAM chúng tôi gồm:`),{al:'both'})+
+    partyA(x,zin?'BÊN BÁN (BÊN A - KHÁCH HÀNG):':'BÊN BÁN (BÊN A):')+partyB('BÊN MUA (BÊN B - MMK AUTO):')+
+    wp(wr('Hai bên thống nhất ký kết hợp đồng mua bán với các điều khoản sau:'),{before:60})+
+    wp(wr('Điều 1. Hàng hóa mua bán',{b:true}),{before:120,keep:true});
+  if(zin){const v=id=>$(id).value.trim();const dn=v('zinNgay')?v('zinNgay').split('-'):null;
+    body+=wp(wr('Bên A đồng ý bán và Bên B đồng ý mua các phụ tùng, bộ phận nguyên bản (zin) được tháo ra từ xe của Bên A trong quá trình Bên B thực hiện dịch vụ, cụ thể:'),{al:'both'})+
+      wp([L('Biển số xe: ',v('zinBS')),L(' Hiệu / dòng xe: ',v('zinXe')),L(' Số khung (VIN): ',v('zinVIN'))])+
+      wp([L('Thuộc đơn hàng / hợp đồng độ xe số: ',v('zinDH')),wr(dn?` ngày ${dn[2]}/${dn[1]}/${dn[0]}`:' ngày …… / …… / 20……')]);}
+  else body+=wp(wr('Bên A đồng ý bán và Bên B đồng ý mua các hàng hóa, dịch vụ sau:'),{al:'both'});
+  body+=tbl+wp([wr('Tổng giá trị bằng chữ: '),wr(docSo(b.tong),{i:true})],{before:60})+
+    wp(wr('Điều 2. Giá và phương thức thanh toán',{b:true}),{before:120,keep:true})+
+    bullet('Giá tại Điều 1 là giá trọn gói do hai bên thỏa thuận, cố định và không thay đổi trong suốt thời gian thực hiện hợp đồng.')+
+    bullet('Hình thức thanh toán: '+(zin?(ctOn?'☒':'☐')+' Cấn trừ vào đơn hàng nêu tại Điều 1 (lập Biên bản cấn trừ kèm theo) hoặc ':'')+(ctOn?'☐ Tiền mặt ☐ Chuyển khoản':ck?'☐ Tiền mặt ☒ Chuyển khoản':'☒ Tiền mặt ☐ Chuyển khoản')+' vào tài khoản của Bên A'+(!ctOn&&ck&&b.stk?` (số tài khoản ${b.stk}${b.nh?' tại '+b.nh:''})`:'')+'.')+
+    (b.tong>=NGUONG_CK&&!ctOn?bullet('Khoản thanh toán từ 05 triệu đồng trở lên được thực hiện bằng hình thức chuyển khoản vào tài khoản của Bên A.'):'')+
+    bullet('Thời hạn thanh toán: Thanh toán ngay sau khi Bên A bàn giao hàng hóa cho Bên B (theo Biên bản bàn giao).')+
+    wp(wr('Điều 3. Cam kết của Bên A',{b:true}),{before:120,keep:true});
+  if(zin) body+=bullet('Bên A là chủ sở hữu hợp pháp (hoặc người được chủ sở hữu ủy quyền hợp pháp) của xe và các phụ tùng nêu tại Điều 1.')+
+    bullet('Phụ tùng không có tranh chấp, không bị cầm cố, thế chấp, kê biên; không phải tài sản do vi phạm pháp luật mà có.')+
+    bullet('Bên A tự chịu trách nhiệm trước pháp luật về nguồn gốc phụ tùng. Nếu cam kết không đúng sự thật, Bên A phải hoàn trả toàn bộ số tiền đã nhận (hoặc đã cấn trừ) và bồi thường thiệt hại phát sinh cho Bên B.')+
+    bullet('Bên A tự chịu trách nhiệm về các thủ tục liên quan đến việc thay đổi kết cấu xe (nếu có) theo quy định của pháp luật.');
+  else body+=bullet('Bên A là chủ sở hữu hợp pháp của hàng hóa nêu tại Điều 1; hàng hóa không có tranh chấp, không bị cầm cố, thế chấp, kê biên; không phải tài sản do vi phạm pháp luật mà có.')+
+    bullet('Bên A tự chịu trách nhiệm trước pháp luật về nguồn gốc hàng hóa. Nếu cam kết không đúng sự thật, Bên A phải hoàn trả toàn bộ số tiền đã nhận và bồi thường thiệt hại phát sinh cho Bên B.')+
+    bullet('Bên A cam kết các thông tin cá nhân, giấy tờ cung cấp cho Bên B là đúng sự thật và tự chịu trách nhiệm kê khai, thực hiện các nghĩa vụ thuế phát sinh từ việc bán hàng (nếu có) theo quy định của pháp luật.');
+  body+=wp(wr('Điều 4. Giao nhận và chuyển quyền sở hữu',{b:true}),{before:120,keep:true});
+  if(zin) body+=bullet('Phụ tùng được giao nhận tại xưởng của Bên B ngay khi tháo ra khỏi xe. Bên A đã kiểm tra và xác nhận đúng chủng loại, số lượng, tình trạng như bảng tại Điều 1. Việc giao nhận được lập thành Biên bản bàn giao.')+
+    bullet('Quyền sở hữu và mọi rủi ro đối với phụ tùng chuyển sang Bên B kể từ thời điểm hai bên ký Biên bản bàn giao. Bên B được toàn quyền sử dụng, sửa chữa, bán lại; Bên A không yêu cầu nhận lại phụ tùng sau khi đã ký.');
+  else body+=bullet(`Địa điểm giao nhận: ${b.diaDiem||DOTS}. Khi giao nhận, hai bên kiểm tra chủng loại, số lượng, tình trạng hàng hóa và lập Biên bản bàn giao.`)+
+    bullet('Quyền sở hữu và mọi rủi ro đối với hàng hóa chuyển sang Bên B kể từ thời điểm hai bên ký Biên bản bàn giao.');
+  body+=wp(wr('Điều 5. Tình trạng hàng hóa',{b:true}),{before:120,keep:true})+
+    (zin?bullet('Phụ tùng là hàng đã qua sử dụng, được mua bán theo hiện trạng thực tế tại thời điểm tháo ra và đã được ghi nhận tại cột "Tình trạng" của bảng Điều 1. Bên B không có quyền khiếu nại về chất lượng sau khi đã ký nhận, trừ trường hợp Bên A cố ý che giấu thông tin.')
+       :bullet('Hàng hóa được giao đúng chủng loại, số lượng và tình trạng như ghi nhận tại cột "Tình trạng" của bảng Điều 1. Bên B có quyền từ chối nhận hàng hóa không đúng thỏa thuận; Bên A có trách nhiệm đổi lại hàng đúng thỏa thuận hoặc hoàn trả tiền tương ứng.'))+
+    wp(wr('Điều 6. Giải quyết tranh chấp',{b:true}),{before:120,keep:true})+
+    bullet('Mọi tranh chấp phát sinh được giải quyết trước hết bằng thương lượng. Nếu không thương lượng được, một trong hai bên có quyền khởi kiện tại Tòa án nhân dân có thẩm quyền theo quy định của pháp luật.')+
+    wp(wr('Điều 7. Điều khoản chung',{b:true}),{before:120,keep:true})+
+    bullet('Hợp đồng có hiệu lực kể từ ngày ký.')+
+    bullet(zin?'Hợp đồng này tự động được thanh lý khi hai bên đã hoàn tất mọi nghĩa vụ theo hợp đồng này và theo đơn hàng độ xe liên quan nêu tại Điều 1 (bao gồm cả việc cấn trừ và thanh toán phần chênh lệch, nếu có), mà không cần lập biên bản thanh lý.':'Hợp đồng này tự động được thanh lý khi hai bên đã hoàn tất việc giao nhận hàng hóa và thanh toán, mà không cần lập biên bản thanh lý.')+
+    bullet('Hợp đồng được lập thành 02 bản có giá trị pháp lý như nhau, mỗi bên giữ 01 bản.')+
+    wp('',{after:120})+signBlock('ĐẠI DIỆN BÊN A','ĐẠI DIỆN BÊN B');
+  await makeDocx(body,`Hop_dong_mua_ban_${slug(x.so)}_${slug(x.tenA)}.docx`);
+}
+function ctCalc(){const b=getBK();const g=parseNum($('ctGT').value),c=parseNum($('ctCoc').value)||0;
+  if(!isFinite(g))return {ok:false,v4:b.tong};const v3=g-c,v4=b.tong,v5=Math.min(v3,v4),v6=Math.abs(v3-v4);return {ok:true,v1:g,v2:c,v3,v4,v5,v6,aPay:v3>v4,bPay:v4>v3};}
+function ctShow(){const r=ctCalc();$('ctKQ').innerHTML=r.ok?`Cấn trừ <b>${fmt(r.v5)}</b> · Chênh lệch <b>${fmt(r.v6)}</b> ${r.v6?(r.aPay?'(khách còn phải trả MMK)':'(MMK còn phải trả khách)'):''}`:'Nhập giá trị đơn hàng để tính; để trống thì biên bản để chấm chấm điền tay.';}
+async function exportCT(){
+  const x=hdData(),b=x.b,r=ctCalc(),v=id=>$(id).value.trim();const dn=v('zinNgay')?v('zinNgay').split('-'):null;
+  const dh=x.d[0]?`${x.d[2]} / ${x.d[1]} / ${x.d[0]}`:'…… / …… / 20……';const M=n=>r.ok?fmt(n):'';
+  const tbl=wtbl([{head:true,cells:[{t:'STT'},{t:'Nội dung'},{t:'Số tiền (VNĐ)'}]},
+    {cells:[{t:'1',al:'center'},{t:`Giá trị đơn hàng cải tạo xe số ${v('zinDH')||'………………'} (A trả B)`},{t:M(r.v1),al:'right'}]},
+    {cells:[{t:'2',al:'center'},{t:'Số tiền Bên A đã đặt cọc / tạm ứng (nếu có)'},{t:M(r.v2),al:'right'}]},
+    {cells:[{t:'3',al:'center'},{t:'Bên A còn phải trả trước khi cấn trừ (3 = 1 - 2)'},{t:M(r.v3),al:'right'}]},
+    {cells:[{t:'4',al:'center'},{t:`Tiền mua lại phụ tùng zin theo HĐ ${x.so}/HĐML-MMK (B trả A)`},{t:fmt(b.tong),al:'right'}]},
+    {cells:[{t:'5',al:'center',b:true},{t:'Số tiền cấn trừ (= số nhỏ hơn giữa mục 3 và mục 4)',b:true},{t:M(r.v5),al:'right',b:true}]},
+    {cells:[{t:'6',al:'center',b:true},{paras:[wp(wr('Chênh lệch sau cấn trừ (= |3 - 4|):',{b:true}),{after:0}),wp(wr(`${r.ok&&r.aPay?'☒':'☐'} Bên A còn phải trả Bên B      ${r.ok&&r.bPay?'☒':'☐'} Bên B còn phải trả Bên A`),{after:0})]},{t:M(r.v6),al:'right',b:true}]}],[700,6654,2000]);
+  const body=docHeader(`Số: ${x.so}/BBCT-MMK`)+
+    wp(wr('BIÊN BẢN CẤN TRỪ CÔNG NỢ',{b:true,sz:30}),{al:'center',before:200,after:0})+wp(wr('(Cấn trừ tiền mua lại phụ tùng zin vào đơn hàng cải tạo xe)',{i:true}),{al:'center',after:120})+
+    wp(wr(`- Căn cứ đơn hàng / hợp đồng số ${v('zinDH')||'…………………………'} ngày ${dn?`${dn[2]} / ${dn[1]} / ${dn[0]}`:'…… / …… / 20……'};`,{i:true}),{after:0})+
+    wp(wr(`- Căn cứ Hợp đồng mua bán phụ tùng zin số ${x.so}/HĐML-MMK ngày ${dh};`,{i:true}))+
+    wp(wr(`Hôm nay, ${DATE_BLANK}, tại MMK Việt Nam, chúng tôi gồm:`))+
+    partyA(x,'BÊN A (KHÁCH HÀNG):')+partyB('BÊN B (MMK AUTO):')+
+    wp([L('Biển số xe: ',v('zinBS')),L('      Hiệu / dòng xe: ',v('zinXe'))])+
+    wp(wr('Hai bên đối chiếu và thống nhất cấn trừ công nợ như sau:'),{before:60})+tbl+
+    wp([wr('Số tiền chênh lệch (mục 6) bằng chữ: '),wr(r.ok?(r.v6?docSo(r.v6):'Không đồng'):DOTS+DOTS,{i:r.ok})],{before:60})+
+    wp(wr('Hình thức thanh toán phần chênh lệch: ☐ Tiền mặt   ☐ Chuyển khoản      Thời hạn: '+DOTS))+
+    wp(wr('Cam kết của hai bên:',{b:true}),{before:120,keep:true})+
+    bullet('Kể từ ngày ký, nghĩa vụ trả tiền mua lại phụ tùng của Bên B được coi là hoàn thành và nghĩa vụ thanh toán đơn hàng của Bên A được giảm trừ tương ứng với số tiền cấn trừ.')+
+    bullet('Việc cấn trừ chỉ là phương thức thanh toán, không làm thay đổi giá trị đơn hàng. Hóa đơn của đơn hàng của bên A mua của bên B vẫn được lập theo đúng tổng giá trị tại dòng 1.')+
+    bullet('Hai bên đã đối chiếu và xác nhận các số liệu trên là đúng. Biên bản được lập thành 02 bản có giá trị như nhau, mỗi bên giữ 01 bản.')+
+    wp('',{after:120})+signBlock('ĐẠI DIỆN BÊN A','ĐẠI DIỆN BÊN B');
+  await makeDocx(body,`Bien_ban_can_tru_${slug(x.so)}_${slug(x.tenA)}.docx`);
+}
+async function exportBB(){
+  const x=hdData(),b=x.b,zin=x.loai==='ZIN';
+  const items=b.hh.map((h,i)=>({cells:[{t:i+1,al:'center'},{t:h.ten},{t:h.dvt,al:'center'},{t:fmtQ(h.sl),al:'center'},{t:h.tinh||x.defTinh,al:'center'},{t:''}]}));
+  const tbl=wtbl([{head:true,cells:['STT',zin?'Tên phụ tùng / bộ phận':'Tên hàng hóa, dịch vụ','ĐVT','Số lượng','Tình trạng','Ghi chú'].map(t=>({t}))},...items],[600,3900,800,1000,1600,1454]);
+  const dh=x.d[0]?`${x.d[2]}/${x.d[1]}/${x.d[0]}`:'……/……/20……';
+  const body=docHeader(`Số: ${x.so}/BBBG-MMK`)+
+    wp(wr(zin?'BIÊN BẢN BÀN GIAO PHỤ TÙNG':'BIÊN BẢN BÀN GIAO HÀNG HÓA',{b:true,sz:30}),{al:'center',before:200,after:120})+
+    wp(wr(`- Căn cứ Hợp đồng mua bán số ${x.so}/HĐML-MMK ngày ${dh} giữa ${x.tenA} và ${MMK.ten}.`,{i:true}),{al:'both'})+
+    wp(wr(`Hôm nay, ${DATE_BLANK}, tại ${b.diaDiem||DOTS}, chúng tôi gồm:`),{al:'both'})+
+    partyA(x,'BÊN GIAO (BÊN A):')+partyB('BÊN NHẬN (BÊN B):')+
+    wp(wr(`Hai bên cùng tiến hành bàn giao ${zin?'phụ tùng':'hàng hóa'} theo Hợp đồng nêu trên như sau:`),{before:60})+tbl+
+    wp(wr('Kết luận:',{b:true}),{before:120,keep:true})+
+    bullet(`Bên A đã bàn giao và Bên B đã nhận đủ số lượng, đúng chủng loại, tình trạng ${zin?'phụ tùng':'hàng hóa'} như bảng trên.`)+
+    bullet(`Kể từ thời điểm ký Biên bản này, quyền sở hữu và mọi rủi ro đối với ${zin?'phụ tùng':'hàng hóa'} chuyển sang Bên B. Bên B thanh toán cho Bên A theo Điều 2 của Hợp đồng.`)+
+    bullet('Biên bản được lập thành 02 bản có giá trị pháp lý như nhau, mỗi bên giữ 01 bản.')+
+    wp('',{after:120})+signBlock('ĐẠI DIỆN BÊN GIAO (BÊN A)','ĐẠI DIỆN BÊN NHẬN (BÊN B)');
+  await makeDocx(body,`Bien_ban_ban_giao_${slug(x.so)}_${slug(x.tenA)}.docx`);
+}
 function newBKNo(){const d=new Date();return 'BK'+String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+String(d.getFullYear()).slice(2)+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');}
 function reset1(){
   $('bkSo').value=newBKNo();$('bkNgay').value=todayISO();$('bkCN').value=store.get('cn','CN1');$('bkDiaDiem').value=store.get('diaDiem.'+$('bkCN').value,CN_ADDR[$('bkCN').value]);
   $('bkNguoiLap').value=store.get('nguoiLap','');$('bkDaiDien').value=store.get('daiDien','Nguyễn Bá Cường');
   ['nbTen','nbCCCD','nbSDT','nbDiaChi','nbTenHKD','nbDKKD','ttSTK','ttNH','ttChuTK','ttGhiChu'].forEach(i=>{$(i).value='';$(i).classList.remove('auto');});
   document.querySelector('input[name=nbLoai][value=CN]').checked=true;$('hkdRow').style.display='none';document.querySelector('input[name=ttHT][value=CK]').checked=true;$('ckRow').style.display='';
-  $('hhTable').tBodies[0].innerHTML='';hhRow();t1.files=[];renderThumbs();$('log1').innerHTML='';calc1();
+  $('hdSo').value=$('bkSo').value;delete $('hdSo').dataset.edited;$('hdLoai').value='HH';$('zinRow').style.display='none';['zinBS','zinXe','zinVIN','zinDH','zinNgay','ctGT','ctCoc'].forEach(i=>$(i).value='');$('zinCT').checked=false;$('ctRow').style.display='none';$('btnCT').style.display='none';$('hhTable').tBodies[0].innerHTML='';hhRow();t1.files=[];renderThumbs();$('log1').innerHTML='';calc1();
 }
 
 /* =================================================================
@@ -10888,10 +11061,11 @@ async function loadTemplate(buf,name){
   $('tplInfo').innerHTML=`<b>${esc(name)}</b> · ${t2.ncc.length} nhà cung cấp trong danh sách`;
   t2.rows.forEach(r=>{if(!r.bk)r.ncc=matchNCC(r.mst,r.tenBan).v||r.ncc;});render2();
 }
+function nameSim(a,b){if(!b)return 1;const T=x=>new Set(slug(x).toUpperCase().split('_').filter(w=>w.length>1&&!/^(CONG|TY|TNHH|CP|CO|PHAN|MTV|\d+)$/.test(w)));const A=T(a.replace(/\([^)]*\)\s*$/,'')),B=T(b);if(!B.size)return 1;let k=0;B.forEach(w=>{if(A.has(w))k++;});return k/B.size;}
 function hamming(a,b){if(a.length!==b.length)return 99;let d=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])d++;return d;}
 function matchNCC(mst,ten){
   mst=(mst||'').replace(/\s/g,'');
-  if(mst){const e=t2.ncc.find(n=>n.mst===mst);if(e)return {v:e.v,q:'ok'};const f=t2.ncc.find(n=>n.mst&&hamming(n.mst,mst)===1);if(f)return {v:f.v,q:'fuzzy'};}
+  if(mst){const e=t2.ncc.find(n=>n.mst===mst);if(e)return {v:e.v,q:'ok'};const f=t2.ncc.find(n=>n.mst&&hamming(n.mst,mst)===1&&nameSim(n.v,ten)>=0.6);if(f)return {v:f.v,q:'fuzzy'};}
   if(ten){const k=slug(ten).toUpperCase();const e=t2.ncc.find(n=>n.key.startsWith(k)&&k.length>8);if(e)return {v:e.v,q:'name'};}
   return {v:'',q:'none'};
 }
@@ -11091,6 +11265,13 @@ $('btnToMisa').onclick=()=>{const {E}=check1();if(E.length){alert('Chưa chuyể
   const p={src:'bk',bk:true,so:b.so,ngay:b.ngay,truoc:b.tong,thue:0,tong:b.tong,tenBan:b.ten,mst:'',items:b.hh.map(h=>h.ten)};
   const {row}=addInvoice(p,null);row.dg=`Thanh toán bảng kê thu mua số ${b.so} - ${b.hh[0].ten}${b.hh.length>1?' và hàng hóa khác':''}`;row.ncc=b.loai==='HKD'&&b.tenHKD?b.tenHKD:b.ten;row.ghiChu='Bảng kê 02/TNDN';row.key='BK|'+b.so;
   row.files=t1.files.map(f=>({name:f.name,type:'image/jpeg',url:f.url}));render2();document.querySelector('nav button[data-tab=t2]').click();};
+const ctVis=()=>{const z=$('hdLoai').value==='ZIN';$('zinRow').style.display=z?'':'none';const c=z&&$('zinCT').checked;$('ctRow').style.display=c?'':'none';$('btnCT').style.display=c?'':'none';ctShow();check1();};
+$('hdLoai').onchange=ctVis;$('zinCT').onchange=ctVis;['ctGT','ctCoc'].forEach(i=>{$(i).addEventListener('input',ctShow);$(i).addEventListener('blur',()=>{const v=parseNum($(i).value);if(isFinite(v))$(i).value=fmt(v);ctShow();});});
+$('btnCT').onclick=()=>{if(hdCheck())exportCT().catch(e=>alert('Lỗi: '+e.message));};
+$('bkSo').addEventListener('input',()=>{if(!$('hdSo').dataset.edited)$('hdSo').value=$('bkSo').value;});$('hdSo').addEventListener('input',()=>{$('hdSo').dataset.edited='1';});
+const hdCheck=()=>{const {E}=check1();if(E.length){alert('Chưa tạo được:\n- '+E.join('\n- '));return false;}return true;};
+$('btnHD').onclick=()=>{if(hdCheck())exportHD().catch(e=>alert('Lỗi: '+e.message));};
+$('btnBB').onclick=()=>{if(hdCheck())exportBB().catch(e=>alert('Lỗi: '+e.message));};
 $('btnReset1').onclick=()=>{if(confirm('Xóa toàn bộ thông tin bảng kê đang nhập?'))reset1();};
 $('btnTpl').onclick=()=>$('fileTpl').click();
 $('fileTpl').onchange=async()=>{const f=$('fileTpl').files[0];$('fileTpl').value='';if(!f)return;try{await loadTemplate(await f.arrayBuffer(),f.name);log2(`✓ Dùng mẫu ${esc(f.name)} (${t2.ncc.length} NCC).`);}catch(e){alert(e.message);}};
