@@ -73,7 +73,7 @@ td.num input,input.num{text-align:right}
 #invTable td.w{font-size:12px;line-height:1.5}#invTable input[type=date]{padding:5px 4px}
 details.help{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin-bottom:16px}
 details.help summary{cursor:pointer;font-weight:600}
-details.help li{margin:4px 0}
+details.help li{margin:4px 0}details.help p{margin:10px 0 4px}details.help ul{margin:4px 0}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid #ccc;border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;vertical-align:middle;margin-right:6px}
 @keyframes s{to{transform:rotate(360deg)}}
 /* ---- print ---- */
@@ -110,14 +110,48 @@ details.help li{margin:4px 0}
 <main>
 <!-- ================= TAB 1 ================= -->
 <section class="tab on" id="t1">
-<details class="help"><summary>Hướng dẫn sử dụng (Bảng kê 02/TNDN)</summary>
+<details class="help"><summary>Hướng dẫn sử dụng (Bảng kê 02/TNDN, Hợp đồng, Biên bản)</summary>
+<p><b>A. Khi nào dùng</b></p>
+<ul>
+<li>Mua hàng của <b>cá nhân không kinh doanh</b> hoặc <b>hộ, cá nhân kinh doanh chưa đến ngưỡng phải sử dụng hóa đơn</b> theo quy định.</li>
+<li>Mua lại <b>phụ tùng nguyên bản (zin)</b> tháo ra từ xe của khách hàng khi độ xe.</li>
+</ul>
+<p><b>B. Lập bảng kê</b></p>
 <ol>
-<li>Chỉ lập bảng kê khi mua của <b>cá nhân không kinh doanh</b> hoặc <b>hộ, cá nhân kinh doanh chưa đến ngưỡng phải sử dụng hóa đơn</b> theo quy định.</li>
-<li>Kéo thả vào ô "Đọc từ file": ảnh CCCD (mặt trước), ảnh giấy đăng ký hộ kinh doanh, file Excel/CSV danh sách hàng, báo giá PDF hoặc ảnh. Tool tự điền thông tin.</li>
-<li>Ô nền <span style="background:var(--auto);padding:0 4px">vàng</span> là ô tool tự điền: <b>bắt buộc soát lại</b> trước khi in. Muốn đọc CCCD chính xác nhất, chụp gần, rõ <b>mã QR</b> ở góc trên bên phải thẻ.</li>
-<li>Từ 5 triệu đồng trở lên phải <b>chuyển khoản</b> (Điều 5 Quy chế tài chính).</li>
-<li>Bấm <b>In / Lưu PDF</b> (chọn máy in "Lưu dưới dạng PDF") hoặc <b>Xuất Excel</b>. Bấm <b>Chuyển sang Tổng hợp DNTT</b> để đưa bảng kê vào file nhập khẩu MISA ở tab 2.</li>
-</ol></details>
+<li><b>Thông tin chung:</b> số bảng kê tự sinh (BK + ngày + giờ phút, sửa được). Chọn chi nhánh để tự điền địa chỉ nơi thu mua. Nhập tên người lập (tool nhớ cho lần sau).</li>
+<li><b>Đọc từ file:</b> kéo thả vào ô bên phải để tool tự điền:
+  <ul>
+  <li>Ảnh <b>CCCD</b> mặt trước: chụp gần, rõ <b>mã QR</b> góc trên bên phải để đọc chính xác nhất.</li>
+  <li>Ảnh màn hình <b>VNeID – Thông tin tổ chức/doanh nghiệp</b> hoặc tra cứu MST: tool ưu tiên lấy tên hộ kinh doanh, MST hộ (đuôi -001…) và địa chỉ; tên cá nhân dùng làm chủ hộ.</li>
+  <li>Ảnh <b>giấy đăng ký hộ kinh doanh</b>.</li>
+  <li><b>Phiếu tạm tính, phiếu bán hàng, báo giá</b> (ảnh hoặc PDF), file <b>Excel/CSV</b> danh sách hàng: tool lấy tên hàng, số lượng, đơn giá, ngày, SĐT người bán.</li>
+  </ul></li>
+<li>Ô nền <span style="background:var(--auto);padding:0 4px">vàng</span> là ô tool tự điền: <b>bắt buộc soát lại</b> với giấy tờ gốc.</li>
+<li><b>Người bán:</b> cần có <b>số CCCD hoặc MST</b>. Không có CCCD thì bảng kê ghi MST vào cột Số căn cước.</li>
+<li><b>Hàng hóa:</b> kiểm tra số lượng, đơn giá; cột <b>Tình trạng</b> dùng cho hợp đồng và biên bản (để trống: hàng mua ghi "Mới", phụ tùng zin ghi "Đã qua sử dụng").</li>
+<li><b>Thanh toán:</b> từ <b>5 triệu đồng</b> trở lên bắt buộc <b>chuyển khoản</b> (Điều 5 Quy chế tài chính), ghi số tài khoản, ngân hàng của người bán. Trường hợp cấn trừ đơn hàng độ xe không bị chặn.</li>
+<li>Xem khung <b>Kiểm tra</b>: dòng đỏ phải sửa mới xuất được, dòng vàng cần lưu ý.</li>
+<li>Bấm <b>In / Lưu PDF</b> (chọn "Lưu dưới dạng PDF") hoặc <b>Xuất Excel</b>. Bản in kèm ảnh giấy tờ ở trang sau (bỏ tick nếu không cần).</li>
+</ol>
+<p><b>C. Hợp đồng mua bán, Biên bản bàn giao, Biên bản cấn trừ (thẻ 5, xuất Word)</b></p>
+<ol>
+<li>Chọn <b>loại hợp đồng</b>:
+  <ul>
+  <li><b>Mua bán hàng hóa</b>: mua của cá nhân, hộ kinh doanh.</li>
+  <li><b>Mua lại phụ tùng zin</b>: nhập thêm biển số, dòng xe, số khung (VIN), số và ngày đơn hàng độ xe.</li>
+  </ul></li>
+<li>Số hợp đồng tự lấy theo số bảng kê (…/HĐML-MMK), ngày hợp đồng theo ngày mua. Thông tin người bán, hàng hóa, số tiền, bằng chữ, tài khoản tự điền.</li>
+<li>Bấm <b>Tải Hợp đồng (Word)</b> và <b>Tải Biên bản bàn giao (Word)</b>. Thời hạn thanh toán: <b>ngay sau khi bàn giao hàng</b>.</li>
+<li><b>Cấn trừ đơn hàng độ xe</b> (chỉ với phụ tùng zin): tick "Thanh toán bằng cấn trừ…", nhập <b>giá trị đơn hàng</b> và <b>tiền khách đã đặt cọc</b>. Tool tự tính số cấn trừ và chênh lệch, hợp đồng tự tick "Cấn trừ". Bấm <b>Tải Biên bản cấn trừ (Word)</b>.</li>
+<li>Các mục <b>để trống điền tay</b> khi in: người đại diện, chức vụ, giấy ủy quyền (nếu ký theo ủy quyền), ngày cấp và nơi cấp CCCD, ngày biên bản bàn giao và biên bản cấn trừ, chữ ký hai bên.</li>
+</ol>
+<p><b>D. Đưa vào đề nghị thanh toán</b></p>
+<ol>
+<li>Bấm <b>Chuyển sang Tổng hợp DNTT</b>: bảng kê thành một dòng trong file nhập khẩu MISA ở tab 2 (số bảng kê làm số hóa đơn, thuế bằng 0, ảnh giấy tờ đi kèm).</li>
+<li>Đính kèm bảng kê, hợp đồng, biên bản đã ký vào đề nghị thanh toán trên MISA AMIS Quy trình.</li>
+<li>Bấm <b>Làm mới</b> trước khi lập bảng kê tiếp theo.</li>
+</ol>
+</details>
 <div class="grid2">
 <div>
   <div class="card"><h2><span class="n">1</span>Thông tin chung</h2>
