@@ -161,11 +161,11 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
 <li>Bấm nút <b>Mục 2 – Pháp nhân (công ty)</b> ở đầu trang. Công ty phải xuất <b>hóa đơn GTGT</b> nên không lập bảng kê; tool chỉ tạo Hợp đồng, Biên bản bàn giao và Biên bản cấn trừ (nếu có).</li>
 <li><b>Tra cứu MST:</b> nhập mã số thuế (10 số, chi nhánh 10 số - 3 số) rồi bấm <b>Tra cứu MST</b> hoặc Enter. Tool tự điền <b>tên công ty và địa chỉ trụ sở</b> theo dữ liệu đăng ký thuế (cần Internet) và báo MST đã có trong danh sách NCC trên MISA hay chưa. Nếu không tra được, bấm link mở trang tra cứu của cơ quan thuế để tra tay.</li>
 <li><b>Đọc từ file:</b> ảnh tra cứu MST / VNeID, giấy chứng nhận đăng ký doanh nghiệp, báo giá (ảnh, PDF, Excel) để tự điền tên công ty, MST, địa chỉ, SĐT, số tài khoản và hàng hóa. Đọc được MST mà thiếu tên hoặc địa chỉ thì tool tự tra cứu MST. MST trùng nhà cung cấp trên MISA thì lấy đúng tên trong danh sách.</li>
-<li>Điện thoại, số tài khoản, ngân hàng của bên bán: nhập tay hoặc đọc từ báo giá (dữ liệu tra cứu MST không có các thông tin này).</li>
+<li><b>Người đại diện, chức vụ, email, điện thoại, số tài khoản, ngân hàng</b> của bên bán: nhập tay hoặc tool đọc từ giấy đăng ký doanh nghiệp / báo giá (dữ liệu tra cứu MST không có các thông tin này). Để trống người đại diện thì hợp đồng, biên bản để chấm chấm điền tay.</li>
 <li><b>Hàng hóa:</b> nhập <b>đơn giá chưa thuế</b> và chọn <b>thuế suất GTGT</b> (10%, 8%, 5%, 0%, KCT). Tool tính tiền thuế và tổng thanh toán.</li>
 <li><b>Mua hàng hóa thông thường:</b> hợp đồng để trống <b>thời hạn thanh toán</b> và <b>thời gian bảo hành</b> để điền tay.</li>
 <li><b>Thu lại phụ kiện zin:</b> chọn loại "Mua lại phụ tùng zin", tool tự tick <b>cấn trừ</b> vào đơn hàng của khách tại MMK; nhập giá trị đơn hàng, tiền đặt cọc rồi tải thêm <b>Biên bản cấn trừ công nợ</b>.</li>
-<li>Người đại diện, chức vụ, giấy ủy quyền của hai bên để trống điền tay. Khi nhận hóa đơn, dùng <b>Chức năng 2</b> để tạo file nhập khẩu đề nghị thanh toán.</li>
+<li>Người đại diện, chức vụ bên bán in theo ô đã nhập; bên MMK và giấy ủy quyền hai bên để trống điền tay. Khi nhận hóa đơn, dùng <b>Chức năng 2</b> để tạo file nhập khẩu đề nghị thanh toán.</li>
 </ol>
 </details>
 <div class="modebar" id="modeBar">
@@ -198,6 +198,11 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
       <div class="f"><label>Số điện thoại</label><input id="nbSDT"></div>
     </div>
     <div class="pnOnly hint" id="mstMsg" style="margin:-4px 0 8px"></div>
+    <div class="row pnOnly">
+      <div class="f" style="flex:1.4"><label>Người đại diện</label><input id="nbDaiDien" placeholder="Để trống nếu điền tay khi ký"></div>
+      <div class="f"><label>Chức vụ</label><input id="nbChucVu" placeholder="VD: Giám đốc"></div>
+      <div class="f" style="flex:1.4"><label>Email</label><input id="nbEmail" type="email"></div>
+    </div>
     <div class="row"><div class="f"><label><span class="bkOnly">Địa chỉ</span><span class="pnOnly">Địa chỉ trụ sở</span></label><input id="nbDiaChi"></div></div>
     <div class="row bkOnly" id="hkdRow" style="display:none">
       <div class="f" style="flex:2"><label>Tên hộ kinh doanh</label><input id="nbTenHKD"></div>
@@ -10749,7 +10754,7 @@ function calc1(){
 const isPN=()=>document.body.classList.contains('pn');
 function getBK(){
   const hh=getHH();const truoc=hh.reduce((s,r)=>s+(isFinite(r.tt)?r.tt:0),0),thue=hh.reduce((s,r)=>s+r.thue,0),tong=truoc+thue;
-  return {pn:isPN(),mst:$('nbMST').value.trim(),truoc,thueTien:thue,so:$('bkSo').value.trim(),ngay:$('bkNgay').value,cn:$('bkCN').value,diaDiem:$('bkDiaDiem').value.trim(),nguoiLap:$('bkNguoiLap').value.trim(),daiDien:$('bkDaiDien').value.trim(),
+  return {pn:isPN(),mst:$('nbMST').value.trim(),daiDienA:$('nbDaiDien').value.trim(),chucVuA:$('nbChucVu').value.trim(),email:$('nbEmail').value.trim(),truoc,thueTien:thue,so:$('bkSo').value.trim(),ngay:$('bkNgay').value,cn:$('bkCN').value,diaDiem:$('bkDiaDiem').value.trim(),nguoiLap:$('bkNguoiLap').value.trim(),daiDien:$('bkDaiDien').value.trim(),
     loai:nbLoai(),ten:$('nbTen').value.trim(),cccd:$('nbCCCD').value.replace(/\s/g,''),sdt:$('nbSDT').value.trim(),diaChi:$('nbDiaChi').value.trim(),tenHKD:$('nbTenHKD').value.trim(),dkkd:$('nbDKKD').value.trim(),
     hh,tong,ht:ttHT(),stk:$('ttSTK').value.trim(),nh:$('ttNH').value.trim(),chuTK:$('ttChuTK').value.trim(),ghiChu:$('ttGhiChu').value.trim()};
 }
@@ -10906,6 +10911,9 @@ function parseCompany(t){
     if(!r.mst&&/(m[ãa]\s*s[ốo]\s*(thu[ếeê]|doanh\s*nghi[ệe]p)|\bMST\b|tax\s*code)/iu.test(l)){const d=l.replace(/^.*?(thu[ếeê]|nghi[ệe]p|MST|code)[^:\d]*[:：]?/iu,'').replace(/[\s.]/g,'');const m=d.match(/^(\d{10})(-\d{3})?/);if(m&&m[1]!==MMK.mst)r.mst=m[1]+(m[2]||'');}
     if(!r.diaChi&&/^đ[ịi]a\s*ch[ỉi]/iu.test(l)&&!/Phạm\s*Văn\s*Chiêu|MMK/i.test(l))r.diaChi=l.replace(/^đ[ịi]a\s*ch[ỉi][^:：]*[:：]\s*/iu,'').trim();
     if(!r.sdt&&/(điện\s*thoại|\bđt\b|tel|hotline)/iu.test(l)&&notMMK(l)){const m=l.replace(/[.\s]/g,'').match(/(0\d{9,10})/);if(m)r.sdt=m[1];}
+    if(!r.email){const m=l.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);if(m&&!/mmk/i.test(m[0]))r.email=m[0];}
+    if(!r.daiDien&&/(người\s*đại\s*diện|đại\s*diện\s*theo\s*pháp\s*luật)/iu.test(l)&&notMMK(l)){const u=upperRun(l.replace(/^[^:：]*[:：]/,''));if(u.split(' ').length>=2)r.daiDien=fixName(u);const c=l.match(/chức\s*(vụ|danh)\s*[:：]\s*([\p{L} ]+)/iu);if(c)r.chucVu=c[2].trim();}
+    if(!r.chucVu&&/^chức\s*(vụ|danh)\s*[:：]/iu.test(l))r.chucVu=l.replace(/^[^:：]*[:：]\s*/,'').trim();
     if(!r.stk&&/(s[ốo]\s*t[àa]i\s*kho[ảa]n|\bSTK\b|a\/c)/iu.test(l)){const m=l.match(/(\d[\d\s.]{5,20}\d)/);if(m)r.stk=m[1].replace(/[\s.]/g,'');const n=l.match(/(?:tại|ngân\s*hàng|\bNH)\s*[:：]?\s*(.+)$/iu);if(n)r.nh=n[1].trim();}
   }
   return r;
@@ -10939,7 +10947,7 @@ async function handlePN(text,name,line){
   if(info.mst){const n=t2.ncc.find(n=>n.mst===info.mst);if(n&&(!info.ten||info.auth!==1))info.ten=info.ten||n.v.replace(/\s*\([^)]*\)\s*$/,'');}
   const set=info.auth?setAuto:setIfEmpty;const got=[];
   if(info.ten){set('nbTen',info.ten);got.push('tên công ty');}if(info.mst){set('nbMST',info.mst);got.push('MST');}if(info.diaChi){set('nbDiaChi',info.diaChi);got.push('địa chỉ');}
-  if(info.sdt){setIfEmpty('nbSDT',info.sdt);got.push('SĐT');}if(info.stk){setIfEmpty('ttSTK',info.stk);got.push('số tài khoản');}if(info.nh)setIfEmpty('ttNH',info.nh);
+  if(info.sdt){setIfEmpty('nbSDT',info.sdt);got.push('SĐT');}if(info.email){setIfEmpty('nbEmail',info.email);got.push('email');}if(info.daiDien){setIfEmpty('nbDaiDien',info.daiDien);got.push('người đại diện');}if(info.chucVu)setIfEmpty('nbChucVu',info.chucVu);if(info.stk){setIfEmpty('ttSTK',info.stk);got.push('số tài khoản');}if(info.nh)setIfEmpty('ttNH',info.nh);
   let n=0;if(!isOrg)n=addGoods(goodsFromLines(cleanLines(text)));
   if(info.mst&&(!$('nbTen').value.trim()||!$('nbDiaChi').value.trim()))lookupMST(true);
   calc1();line.innerHTML=(got.length||n)?`✓ ${esc(name)}: ${[...got,n?n+' dòng hàng':''].filter(Boolean).join(', ')} – <b>soát lại</b>.`:`⚠ ${esc(name)}: không đọc được thông tin, vui lòng nhập tay.`;return 'PN';
@@ -11034,7 +11042,8 @@ function partyA(x,label){const b=x.b;if(x.pn)return [
   wp([wr('Tên tổ chức: '),wr(b.ten||DOTS,{b:true})]),
   wp([L('Mã số thuế: ',b.mst,{b:true}),wr('          Điện thoại: '),wr(b.sdt||DOTS)]),
   wp(L('Địa chỉ: ',b.diaChi)),
-  wp(wr('Người đại diện: '+DOTS+DOTS2+' Chức vụ: '+DOTS)),
+  wp([wr('Email: '),wr(b.email||DOTS)]),
+  wp([wr('Người đại diện: '),wr(b.daiDienA||DOTS+DOTS2,{b:!!b.daiDienA}),wr('          Chức vụ: '),wr(b.chucVuA||DOTS)]),
   wp(wr('Theo giấy ủy quyền số: '+DOTS2+' ngày ……/……/20…… (nếu ký theo ủy quyền)')),
   wp([wr('Số tài khoản: '),wr(b.ht==='CK'&&b.stk?b.stk:DOTS),wr(' Ngân hàng: '),wr(b.ht==='CK'&&b.nh?b.nh:DOTS)])].join('');
   return [
@@ -11167,7 +11176,7 @@ function newBKNo(){const d=new Date();return 'BK'+String(d.getDate()).padStart(2
 function reset1(){
   $('bkSo').value=newBKNo();$('bkNgay').value=todayISO();$('bkCN').value=store.get('cn','CN1');$('bkDiaDiem').value=store.get('diaDiem.'+$('bkCN').value,CN_ADDR[$('bkCN').value]);
   $('bkNguoiLap').value=store.get('nguoiLap','');$('bkDaiDien').value=store.get('daiDien','Nguyễn Bá Cường');
-  $('mstMsg').innerHTML='';['nbTen','nbMST','nbCCCD','nbSDT','nbDiaChi','nbTenHKD','nbDKKD','ttSTK','ttNH','ttChuTK','ttGhiChu'].forEach(i=>{$(i).value='';$(i).classList.remove('auto');});
+  $('mstMsg').innerHTML='';['nbTen','nbMST','nbDaiDien','nbChucVu','nbEmail','nbCCCD','nbSDT','nbDiaChi','nbTenHKD','nbDKKD','ttSTK','ttNH','ttChuTK','ttGhiChu'].forEach(i=>{$(i).value='';$(i).classList.remove('auto');});
   document.querySelector('input[name=nbLoai][value=CN]').checked=true;$('hkdRow').style.display='none';document.querySelector('input[name=ttHT][value=CK]').checked=true;$('ckRow').style.display='';
   $('hdSo').value=toHD($('bkSo').value);delete $('hdSo').dataset.edited;$('hdLoai').value='HH';$('zinRow').style.display='none';['zinBS','zinXe','zinVIN','zinDH','zinNgay','ctGT','ctCoc'].forEach(i=>$(i).value='');$('zinCT').checked=false;$('ctRow').style.display='none';$('btnCT').style.display='none';$('hhTable').tBodies[0].innerHTML='';hhRow();t1.files=[];renderThumbs();$('log1').innerHTML='';calc1();
 }
