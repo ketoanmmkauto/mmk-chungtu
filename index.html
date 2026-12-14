@@ -145,7 +145,7 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
   <li><b>Mua bán hàng hóa</b>: mua của cá nhân, hộ kinh doanh.</li>
   <li><b>Mua lại phụ tùng zin</b>: nhập thêm biển số, dòng xe, số khung (VIN), số và ngày đơn hàng độ xe.</li>
   </ul></li>
-<li>Số hợp đồng tự lấy theo số bảng kê (…/HĐML-MMK), ngày hợp đồng theo ngày mua. Thông tin người bán, hàng hóa, số tiền, bằng chữ, tài khoản tự điền.</li>
+<li>Số hợp đồng tự sinh bắt đầu bằng <b>HĐ</b> theo ngày giờ lập (ví dụ HĐ141226-1442/HĐML-MMK); biên bản bàn giao BB…/BBBG-MMK, biên bản cấn trừ CT…/BBCT-MMK. Ngày hợp đồng theo ngày mua. Thông tin người bán, hàng hóa, số tiền, bằng chữ, tài khoản tự điền.</li>
 <li>Bấm <b>Tải Hợp đồng (Word)</b> và <b>Tải Biên bản bàn giao (Word)</b>. Thời hạn thanh toán: <b>ngay sau khi bàn giao hàng</b>.</li>
 <li><b>Cấn trừ đơn hàng độ xe</b> (chỉ với phụ tùng zin): tick "Thanh toán bằng cấn trừ…", nhập <b>giá trị đơn hàng</b> và <b>tiền khách đã đặt cọc</b>. Tool tự tính số cấn trừ và chênh lệch, hợp đồng tự tick "Cấn trừ". Bấm <b>Tải Biên bản cấn trừ (Word)</b>.</li>
 <li>Các mục <b>để trống điền tay</b> khi in: người đại diện, chức vụ, giấy ủy quyền (nếu ký theo ủy quyền), ngày cấp và nơi cấp CCCD, ngày biên bản bàn giao và biên bản cấn trừ, chữ ký hai bên.</li>
@@ -11025,9 +11025,10 @@ function docHeader(soLine){
   return wtbl([{cells:[{paras:[wp(wr('CÔNG TY TNHH TM & DV',{b:true}),{al:'center',after:0}),wp(wr('MMK VIỆT NAM',{b:true}),{al:'center',after:0}),wp(wr(soLine),{al:'center',after:0})]},
     {paras:[wp(wr('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{b:true}),{al:'center',after:0}),wp(wr('Độc lập - Tự do - Hạnh phúc',{b:true,u:true}),{al:'center',after:0})]}]}],[3900,5454],{noBorder:true});
 }
-function hdData(){const b=getBK();const loai=$('hdLoai').value;const so=$('hdSo').value.trim()||b.so;const d=b.ngay?b.ngay.split('-'):['','',''];
+const toHD=s=>String(s||'').replace(/^BK/i,'HĐ');
+function hdData(){const b=getBK();const loai=$('hdLoai').value;const so=$('hdSo').value.trim()||toHD(b.so);const base=so.replace(/^HĐ/i,'');const d=b.ngay?b.ngay.split('-'):['','',''];
   const pn=b.pn,isH=!pn&&b.loai==='HKD';const tenA=isH&&b.tenHKD?b.tenHKD:b.ten;
-  return {pn,b,loai,so,d,isH,tenA,defTinh:loai==='ZIN'?'Đã qua sử dụng':'Mới'};}
+  return {pn,b,loai,so,bbSo:'BB'+base,ctSo:'CT'+base,d,isH,tenA,defTinh:loai==='ZIN'?'Đã qua sử dụng':'Mới'};}
 function partyA(x,label){const b=x.b;if(x.pn)return [
   wp(wr(label,{b:true}),{before:60,keep:true}),
   wp([wr('Tên tổ chức: '),wr(b.ten||DOTS,{b:true})]),
@@ -11127,7 +11128,7 @@ async function exportCT(){
     {cells:[{t:'4',al:'center'},{t:`Tiền mua lại phụ tùng zin theo HĐ ${x.so}/HĐML-MMK (B trả A)`},{t:fmt(b.tong),al:'right'}]},
     {cells:[{t:'5',al:'center',b:true},{t:'Số tiền cấn trừ (= số nhỏ hơn giữa mục 3 và mục 4)',b:true},{t:M(r.v5),al:'right',b:true}]},
     {cells:[{t:'6',al:'center',b:true},{paras:[wp(wr('Chênh lệch sau cấn trừ (= |3 - 4|):',{b:true}),{after:0}),wp(wr(`${r.ok&&r.aPay?'☒':'☐'} Bên A còn phải trả Bên B      ${r.ok&&r.bPay?'☒':'☐'} Bên B còn phải trả Bên A`),{after:0})]},{t:M(r.v6),al:'right',b:true}]}],[700,6654,2000]);
-  const body=docHeader(`Số: ${x.so}/BBCT-MMK`)+
+  const body=docHeader(`Số: ${x.ctSo}/BBCT-MMK`)+
     wp(wr('BIÊN BẢN CẤN TRỪ CÔNG NỢ',{b:true,sz:30}),{al:'center',before:200,after:0})+wp(wr('(Cấn trừ tiền mua lại phụ tùng zin vào đơn hàng cải tạo xe)',{i:true}),{al:'center',after:120})+
     wp(wr(`- Căn cứ đơn hàng / hợp đồng số ${v('zinDH')||'…………………………'} ngày ${dn?`${dn[2]} / ${dn[1]} / ${dn[0]}`:'…… / …… / 20……'};`,{i:true}),{after:0})+
     wp(wr(`- Căn cứ Hợp đồng mua bán phụ tùng zin số ${x.so}/HĐML-MMK ngày ${dh};`,{i:true}))+
@@ -11149,7 +11150,7 @@ async function exportBB(){
   const items=b.hh.map((h,i)=>({cells:[{t:i+1,al:'center'},{t:h.ten},{t:h.dvt,al:'center'},{t:fmtQ(h.sl),al:'center'},{t:h.tinh||x.defTinh,al:'center'},{t:''}]}));
   const tbl=wtbl([{head:true,cells:['STT',zin?'Tên phụ tùng / bộ phận':'Tên hàng hóa, dịch vụ','ĐVT','Số lượng','Tình trạng','Ghi chú'].map(t=>({t}))},...items],[600,3900,800,1000,1600,1454]);
   const dh=x.d[0]?`${x.d[2]}/${x.d[1]}/${x.d[0]}`:'……/……/20……';
-  const body=docHeader(`Số: ${x.so}/BBBG-MMK`)+
+  const body=docHeader(`Số: ${x.bbSo}/BBBG-MMK`)+
     wp(wr(zin?'BIÊN BẢN BÀN GIAO PHỤ TÙNG':'BIÊN BẢN BÀN GIAO HÀNG HÓA',{b:true,sz:30}),{al:'center',before:200,after:120})+
     wp(wr(`- Căn cứ Hợp đồng mua bán số ${x.so}/HĐML-MMK ngày ${dh} giữa ${x.tenA} và ${MMK.ten}.`,{i:true}),{al:'both'})+
     wp(wr(`Hôm nay, ${DATE_BLANK}, tại ${b.diaDiem||DOTS}, chúng tôi gồm:`),{al:'both'})+
@@ -11168,7 +11169,7 @@ function reset1(){
   $('bkNguoiLap').value=store.get('nguoiLap','');$('bkDaiDien').value=store.get('daiDien','Nguyễn Bá Cường');
   $('mstMsg').innerHTML='';['nbTen','nbMST','nbCCCD','nbSDT','nbDiaChi','nbTenHKD','nbDKKD','ttSTK','ttNH','ttChuTK','ttGhiChu'].forEach(i=>{$(i).value='';$(i).classList.remove('auto');});
   document.querySelector('input[name=nbLoai][value=CN]').checked=true;$('hkdRow').style.display='none';document.querySelector('input[name=ttHT][value=CK]').checked=true;$('ckRow').style.display='';
-  $('hdSo').value=$('bkSo').value;delete $('hdSo').dataset.edited;$('hdLoai').value='HH';$('zinRow').style.display='none';['zinBS','zinXe','zinVIN','zinDH','zinNgay','ctGT','ctCoc'].forEach(i=>$(i).value='');$('zinCT').checked=false;$('ctRow').style.display='none';$('btnCT').style.display='none';$('hhTable').tBodies[0].innerHTML='';hhRow();t1.files=[];renderThumbs();$('log1').innerHTML='';calc1();
+  $('hdSo').value=toHD($('bkSo').value);delete $('hdSo').dataset.edited;$('hdLoai').value='HH';$('zinRow').style.display='none';['zinBS','zinXe','zinVIN','zinDH','zinNgay','ctGT','ctCoc'].forEach(i=>$(i).value='');$('zinCT').checked=false;$('ctRow').style.display='none';$('btnCT').style.display='none';$('hhTable').tBodies[0].innerHTML='';hhRow();t1.files=[];renderThumbs();$('log1').innerHTML='';calc1();
 }
 
 /* =================================================================
@@ -11411,7 +11412,7 @@ $('btnToMisa').onclick=()=>{const {E}=check1();if(E.length){alert('Chưa chuyể
 const ctVis=()=>{const z=$('hdLoai').value==='ZIN';$('zinRow').style.display=z?'':'none';const c=z&&$('zinCT').checked;$('ctRow').style.display=c?'':'none';$('btnCT').style.display=c?'':'none';ctShow();check1();};
 $('hdLoai').onchange=()=>{if($('hdLoai').value==='ZIN')$('zinCT').checked=true;ctVis();};$('zinCT').onchange=ctVis;['ctGT','ctCoc'].forEach(i=>{$(i).addEventListener('input',ctShow);$(i).addEventListener('blur',()=>{const v=parseNum($(i).value);if(isFinite(v))$(i).value=fmt(v);ctShow();});});
 $('btnCT').onclick=()=>{if(hdCheck())exportCT().catch(e=>alert('Lỗi: '+e.message));};
-$('bkSo').addEventListener('input',()=>{if(!$('hdSo').dataset.edited)$('hdSo').value=$('bkSo').value;});$('hdSo').addEventListener('input',()=>{$('hdSo').dataset.edited='1';});
+$('bkSo').addEventListener('input',()=>{if(!$('hdSo').dataset.edited)$('hdSo').value=toHD($('bkSo').value);});$('hdSo').addEventListener('input',()=>{$('hdSo').dataset.edited='1';});
 const hdCheck=()=>{const {E}=check1();if(E.length){alert('Chưa tạo được:\n- '+E.join('\n- '));return false;}return true;};
 $('btnHD').onclick=()=>{if(hdCheck())exportHD().catch(e=>alert('Lỗi: '+e.message));};
 $('btnBB').onclick=()=>{if(hdCheck())exportBB().catch(e=>alert('Lỗi: '+e.message));};
