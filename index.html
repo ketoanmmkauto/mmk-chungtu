@@ -111,6 +111,7 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
 <nav>
   <button class="on" data-tab="t1">1. Bảng kê thu mua không có hóa đơn</button>
   <button data-tab="t2">2. Tổng hợp hóa đơn → nhập khẩu MISA</button>
+  <button data-tab="t3">3. Hợp đồng khoán việc</button>
 </nav>
 <main>
 <!-- ================= TAB 1 ================= -->
@@ -318,6 +319,118 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
 </div>
 <datalist id="nccList"></datalist>
 </section>
+<!-- ================= TAB 3 ================= -->
+<section class="tab" id="t3">
+<details class="help"><summary>Hướng dẫn sử dụng (Hợp đồng khoán việc &amp; Biên bản nghiệm thu)</summary>
+<p><b>Khi nào dùng:</b> thuê <b>cá nhân</b> thực hiện một công việc cụ thể, trả thù lao theo kết quả (cộng tác viên quảng cáo, thiết kế, sửa chữa, lắp đặt, dịch vụ…), không phải hợp đồng lao động.</p>
+<ol>
+<li><b>Đọc CCCD:</b> kéo thả ảnh hoặc PDF CCCD <b>mặt trước và mặt sau</b>. Tool điền họ tên, số CCCD, ngày sinh, địa chỉ thường trú (mặt trước, mã QR) và ngày cấp, nơi cấp (mặt sau). <b>Nơi cấp tự điền</b> theo ngày cấp/loại thẻ khi không đọc được mặt sau: cấp từ 01/7/2024 (thẻ Căn cước) – Bộ Công an; CCCD gắn chip cấp 2021–30/6/2024 – Cục Cảnh sát quản lý hành chính về trật tự xã hội; CCCD cấp trước 2021 – Cục Cảnh sát ĐKQL cư trú và DLQG về dân cư. Nhập tay ngày cấp thì nơi cấp cũng tự điền. Ô nền vàng phải soát lại.</li>
+<li>Nhập thêm: nơi ở hiện tại (tick "giống thường trú" nếu trùng), SĐT, email, số tài khoản, ngân hàng.</li>
+<li><b>Công việc:</b> tên công việc/dự án và bảng Thời gian – Nội dung – Kết quả bàn giao (thêm nhiều dòng được).</li>
+<li><b>Thù lao:</b> chọn cách tính: trọn gói, đơn giá × khối lượng, cố định theo tháng, hoặc % trên doanh số/chi phí. Chọn nghiệm thu một lần hay hàng tháng (ngày thanh toán).</li>
+<li><b>Điều khoản tùy chọn:</b> bảo mật &amp; sở hữu trí tuệ (mức phạt %), tài sản/tài khoản Bên A giao, gói điều khoản riêng cho quảng cáo/marketing.</li>
+<li>Bấm <b>Tải Hợp đồng khoán việc (Word)</b>. Số hợp đồng tự sinh theo ngày ký (ví dụ 1512/2026/HĐKV-MMK), sửa được.</li>
+<li><b>Biên bản nghiệm thu:</b> nhập kỳ nghiệm thu và thù lao kỳ này (nếu tính theo % thì nhập số gốc, tool tự tính). Tool tự khấu trừ <b>thuế TNCN 10%</b> khi chi trả từ 5.000.000 VNĐ/lần trở lên, tính số thực nhận và ghi bằng chữ. Ngày biên bản để trống điền tay. Bấm <b>Tải Biên bản nghiệm thu (Word)</b>.</li>
+<li><b>Lưu hồ sơ</b> ra file trên máy để tháng sau <b>Mở hồ sơ</b> lập biên bản tiếp, không phải nhập lại. File hồ sơ có số CCCD, cần lưu ở thư mục riêng của Kế toán.</li>
+</ol></details>
+<div class="grid2">
+<div>
+  <div class="card"><h2><span class="n">1</span>Thông tin hợp đồng</h2>
+    <div class="row">
+      <div class="f"><label>Ngày ký hợp đồng</label><input id="kvNgay" type="date"></div>
+      <div class="f" style="flex:1.4"><label>Số hợp đồng</label><input id="kvSo"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>Danh xưng</label><select id="kvDX"><option>Ông</option><option>Bà</option></select></div>
+      <div class="f" style="flex:2"><label>Người đại diện Bên A</label><input id="kvDaiDien"></div>
+      <div class="f"><label>Chức vụ</label><input id="kvChucVu"></div>
+    </div>
+  </div>
+  <div class="card"><h2><span class="n">2</span>Bên B – Người nhận khoán</h2>
+    <div class="row">
+      <div class="f" style="flex:2"><label>Họ và tên</label><input id="kvTen"></div>
+      <div class="f"><label>Ngày sinh</label><input id="kvNS" placeholder="dd/mm/yyyy"></div>
+      <div class="f"><label>Quốc tịch</label><input id="kvQT" value="Việt Nam"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>Số CCCD</label><input id="kvCCCD" inputmode="numeric"></div>
+      <div class="f"><label>Ngày cấp</label><input id="kvNC" placeholder="dd/mm/yyyy"></div>
+      <div class="f" style="flex:2"><label>Nơi cấp</label><input id="kvNoiCap"></div>
+    </div>
+    <div class="row"><div class="f"><label>Địa chỉ thường trú</label><input id="kvTT"></div></div>
+    <div class="row"><div class="f"><label>Nơi ở hiện tại <label style="display:inline;font-weight:400"><input type="checkbox" id="kvGiongTT" style="width:auto"> giống thường trú</label></label><input id="kvNO"></div></div>
+    <div class="row">
+      <div class="f"><label>Số điện thoại</label><input id="kvSDT"></div>
+      <div class="f" style="flex:1.4"><label>Email</label><input id="kvEmail"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>Số tài khoản</label><input id="kvSTK"></div>
+      <div class="f" style="flex:2"><label>Ngân hàng – chi nhánh</label><input id="kvNH"></div>
+    </div>
+  </div>
+  <div class="card"><h2><span class="n">3</span>Công việc giao khoán</h2>
+    <div class="row"><div class="f"><label>Tên công việc / dự án</label><input id="kvCV" placeholder="VD: Quảng cáo trên nền tảng Facebook và Google"></div></div>
+    <table class="t" id="kvTable"><thead><tr><th style="width:24%">Thời gian / Tiến độ hoàn thành</th><th style="width:38%">Nội dung chi tiết công việc</th><th style="width:34%">Kết quả / Sản phẩm bàn giao</th><th></th></tr></thead><tbody></tbody></table>
+    <div class="actions" style="margin-top:8px"><button class="b sm" id="kvAdd">+ Thêm dòng</button></div>
+  </div>
+  <div class="card"><h2><span class="n">4</span>Thù lao, nghiệm thu, thanh toán</h2>
+    <div class="row">
+      <div class="f"><label>Cách tính thù lao</label><select id="kvKieu"><option value="TRONGOI">Trọn gói (một số tiền)</option><option value="DONGIA">Đơn giá × khối lượng</option><option value="THANG">Cố định theo tháng</option><option value="PHANTRAM">% trên doanh số / chi phí</option></select></div>
+      <div class="f kvK-TRONGOI kvK-THANG"><label>Số tiền (đồng)</label><input id="kvTien" class="num"></div>
+      <div class="f kvK-DONGIA"><label>Đơn giá (đồng)</label><input id="kvDG" class="num"></div>
+      <div class="f kvK-DONGIA"><label>Đơn vị tính</label><input id="kvDVT" placeholder="VD: bài viết, sản phẩm, m²"></div>
+      <div class="f kvK-PHANTRAM" style="flex:.6"><label>Tỷ lệ %</label><input id="kvPT" class="num" value="10"></div>
+    </div>
+    <div class="row kvK-PHANTRAM"><div class="f"><label>% tính trên (căn cứ)</label><input id="kvCanCu" value="tổng chi phí phát sinh quảng cáo thực tế trên nền tảng Facebook và Google của Công ty trong 01 tháng (căn cứ theo đối soát hóa đơn/sao kê chi phí được Bên A xác nhận)"></div></div>
+    <div class="row">
+      <div class="f"><label>Nghiệm thu, thanh toán</label><select id="kvKy"><option value="THANG">Hàng tháng</option><option value="MOTLAN">Một lần khi hoàn thành</option></select></div>
+      <div class="f kvKy-THANG"><label>Ngày thanh toán hàng tháng</label><input id="kvNgayTT" class="num" value="10"></div>
+      <div class="f kvKy-MOTLAN"><label>Thanh toán trong (ngày làm việc) sau nghiệm thu</label><input id="kvSoNgay" class="num" value="05"></div>
+    </div>
+  </div>
+  <div class="card"><h2><span class="n">5</span>Điều khoản tùy chọn</h2>
+    <div class="radios" style="flex-direction:column;gap:6px">
+      <label><input type="checkbox" id="kvBM" checked> Bảo mật thông tin &amp; sở hữu trí tuệ, phạt vi phạm <input id="kvPhat" class="num" value="100" style="width:60px;display:inline-block"> % thù lao tháng/đợt vi phạm</label>
+      <label><input type="checkbox" id="kvTS"> Bên A giao tài sản / tài khoản / công cụ cho Bên B sử dụng (phải bảo quản, hoàn trả)</label>
+      <label><input type="checkbox" id="kvQC"> Gói điều khoản quảng cáo / marketing (Business Manager, Fanpage, chính sách Facebook/Google)</label>
+      <label>Đơn phương chấm dứt phải báo trước <input id="kvBaoTruoc" class="num" value="15" style="width:60px;display:inline-block"> ngày làm việc</label>
+    </div>
+  </div>
+</div>
+<div class="sticky">
+  <div class="card"><h2>Đọc CCCD</h2>
+    <div class="drop" id="drop3"><b>Kéo thả hoặc bấm để chọn</b><br>Ảnh / PDF CCCD mặt trước và mặt sau</div>
+    <input type="file" id="file3" multiple accept="image/*,.pdf" hidden>
+    <div class="log" id="log3"></div>
+  </div>
+  <div class="card"><h2>Hợp đồng</h2><div id="chk3"></div>
+    <div class="actions" style="margin-top:10px"><button class="b p" id="btnKV">Tải Hợp đồng khoán việc (Word)</button></div>
+  </div>
+  <div class="card"><h2>Biên bản nghiệm thu</h2>
+    <div class="row">
+      <div class="f"><label>Kỳ nghiệm thu</label><input id="ntKy" placeholder="VD: tháng 11/2026 hoặc đợt 1"></div>
+      <div class="f"><label>Số biên bản (để trống: …)</label><input id="ntSo"></div>
+    </div>
+    <div class="row">
+      <div class="f kvK-PHANTRAM"><label>Số gốc tính % (đồng)</label><input id="ntGoc" class="num"></div>
+      <div class="f kvK-DONGIA"><label>Khối lượng nghiệm thu</label><input id="ntKL" class="num"></div>
+      <div class="f"><label>Thù lao kỳ này (đồng)</label><input id="ntTien" class="num"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>Tỷ lệ hoàn thành</label><input id="ntTyLe" value="100%"></div>
+      <div class="f"><label>Đánh giá chất lượng</label><input id="ntDG" value="Đạt yêu cầu"></div>
+    </div>
+    <div class="radios"><label><input type="checkbox" id="ntThue"> Khấu trừ thuế TNCN 10%</label></div>
+    <div id="ntKQ" class="hint" style="margin:6px 0"></div>
+    <div class="actions"><button class="b p" id="btnNT">Tải Biên bản nghiệm thu (Word)</button></div>
+  </div>
+  <div class="card"><h2>Hồ sơ</h2>
+    <div class="actions"><button class="b" id="kvSave">Lưu hồ sơ (.json)</button><button class="b" id="kvOpen">Mở hồ sơ…</button><input type="file" id="kvFile" accept=".json" hidden><button class="b" id="kvReset">Làm mới</button></div>
+  </div>
+</div>
+</div>
+</section>
+
 </main>
 <div id="printArea"></div>
 
@@ -10844,7 +10957,7 @@ async function exportXls1(b){
 }
 /* ---- đọc file tab 1 ---- */
 function log1(html){const d=document.createElement('div');d.innerHTML=html;$('log1').prepend(d);return d;}
-function parseCCCDqr(s){const p=s.split('|');if(p.length<6||!/^\d{12}$/.test(p[0]))return null;return {cccd:p[0],ten:p[2],ngaySinh:p[3],diaChi:p[5]};}
+function parseCCCDqr(s){const p=s.split('|');if(p.length<6||!/^\d{12}$/.test(p[0]))return null;const dd=x=>/^\d{8}$/.test(x||'')?x.slice(0,2)+'/'+x.slice(2,4)+'/'+x.slice(4):'';return {cccd:p[0],ten:p[2],ngaySinh:dd(p[3]),diaChi:p[5],ngayCap:dd(p[6])};}
 function parseCCCDText(t){
   const raw=String(t||'').split(/\r?\n/).filter(l=>l.trim());const L=raw.map(l=>l.replace(/\s+/g,' ').trim()),r={};const all=L.join(' ');
   const m=all.match(/(?<!\d)(\d{12})(?!\d)/);if(m)r.cccd=m[1];
@@ -11454,6 +11567,222 @@ async function exportMisa(){
 }
 
 /* =================================================================
+   TAB 3 – HỢP ĐỒNG KHOÁN VIỆC & BIÊN BẢN NGHIỆM THU
+   ================================================================= */
+const KV={dienThoai:'0961286666',chucVu:'Giám đốc',dx:'Ông',nguongTNCN:5000000,nguongTNCNText:'5.000.000 VNĐ/lần',noiKy:'TP. Hồ Chí Minh',kyHieu:'MMK',daiDien:'Nguyễn Bá Cường'};
+const KV_FIELDS=['kvNgay','kvSo','kvDX','kvDaiDien','kvChucVu','kvTen','kvNS','kvQT','kvCCCD','kvNC','kvNoiCap','kvTT','kvNO','kvSDT','kvEmail','kvSTK','kvNH','kvCV','kvKieu','kvTien','kvDG','kvDVT','kvPT','kvCanCu','kvKy','kvNgayTT','kvSoNgay','kvPhat','kvBaoTruoc','ntKy','ntSo','ntGoc','ntKL','ntTien','ntTyLe','ntDG'];
+const KV_CHECKS=['kvGiongTT','kvBM','kvTS','kvQC','ntThue'];
+function kvRow(r={}){const tr=document.createElement('tr');
+  tr.innerHTML=`<td><textarea rows="2" class="kv-tg"></textarea></td><td><textarea rows="2" class="kv-nd"></textarea></td><td><textarea rows="2" class="kv-kq"></textarea></td><td><button class="b sm">✕</button></td>`;
+  tr.querySelector('.kv-tg').value=r.tg||'';tr.querySelector('.kv-nd').value=r.nd||'';tr.querySelector('.kv-kq').value=r.kq||'';
+  tr.querySelector('button').onclick=()=>{tr.remove();if(!$('kvTable').tBodies[0].rows.length)kvRow();kvCheck();};
+  tr.addEventListener('input',kvCheck);$('kvTable').tBodies[0].appendChild(tr);}
+const kvRows=()=>[...$('kvTable').tBodies[0].rows].map(tr=>({tg:tr.querySelector('.kv-tg').value.trim(),nd:tr.querySelector('.kv-nd').value.trim(),kq:tr.querySelector('.kv-kq').value.trim()})).filter(r=>r.tg||r.nd||r.kq);
+const num=id=>parseNum($(id).value);
+function kvSoAuto(){const n=$('kvNgay').value;if(!n)return '';const [y,m,d]=n.split('-');return `${d}${m}/${y}/HĐKV-${KV.kyHieu}`;}
+function kvVis(){const k=$('kvKieu').value,ky=$('kvKy').value;
+  document.querySelectorAll('#t3 [class*="kvK-"]').forEach(e=>e.style.display=e.className.includes('kvK-'+k)?'':'none');
+  document.querySelectorAll('#t3 [class*="kvKy-"]').forEach(e=>e.style.display=e.className.includes('kvKy-'+ky)?'':'none');}
+function ntCalc(){
+  const k=$('kvKieu').value;let tien=num('ntTien');
+  if(k==='PHANTRAM'&&isFinite(num('ntGoc'))&&isFinite(num('kvPT')))tien=Math.round(num('ntGoc')*num('kvPT')/100);
+  if(k==='DONGIA'&&isFinite(num('ntKL'))&&isFinite(num('kvDG')))tien=Math.round(num('ntKL')*num('kvDG'));
+  return tien;}
+function ntShow(fromAuto){
+  const k=$('kvKieu').value;if(k==='PHANTRAM'||k==='DONGIA'){const t=ntCalc();if(isFinite(t))$('ntTien').value=fmt(t);}
+  const t=num('ntTien');if(fromAuto&&isFinite(t))$('ntThue').checked=t>=KV.nguongTNCN;
+  const thue=$('ntThue').checked&&isFinite(t)?Math.round(t*0.1):0;
+  $('ntKQ').innerHTML=isFinite(t)?`Thù lao <b>${fmt(t)}</b> · Thuế TNCN <b>${fmt(thue)}</b> · Thực nhận <b>${fmt(t-thue)}</b>`+(t>=KV.nguongTNCN&&!$('ntThue').checked?' <span style="color:var(--err)">(từ '+esc(KV.nguongTNCNText)+' phải khấu trừ 10%)</span>':''):'Nhập thù lao kỳ này.';
+}
+function kvData(){const v=id=>$(id).value.trim();return {so:v('kvSo')||kvSoAuto(),ngay:v('kvNgay'),dx:v('kvDX'),daiDien:v('kvDaiDien'),chucVu:v('kvChucVu'),ten:v('kvTen').toUpperCase(),ns:v('kvNS'),qt:v('kvQT')||'Việt Nam',cccd:v('kvCCCD').replace(/\s/g,''),nc:v('kvNC'),noiCap:v('kvNoiCap'),tt:v('kvTT'),no:$('kvGiongTT').checked?v('kvTT'):v('kvNO'),sdt:v('kvSDT'),email:v('kvEmail'),stk:v('kvSTK'),nh:v('kvNH'),cv:v('kvCV'),rows:kvRows(),kieu:v('kvKieu'),tien:num('kvTien'),dg:num('kvDG'),dvt:v('kvDVT'),pt:num('kvPT'),canCu:v('kvCanCu'),ky:v('kvKy'),ngayTT:v('kvNgayTT')||'10',soNgay:v('kvSoNgay')||'05',bm:$('kvBM').checked,phat:v('kvPhat')||'100',ts:$('kvTS').checked,qc:$('kvQC').checked,baoTruoc:v('kvBaoTruoc')||'15'};}
+function kvCheck(){const x=kvData(),E=[],W=[];
+  if(!x.ngay)E.push('Chưa có ngày ký hợp đồng.');if(!x.ten)E.push('Chưa có họ tên Bên B.');
+  if(!x.cccd)E.push('Chưa có số CCCD Bên B.');else if(!/^\d{12}$/.test(x.cccd))E.push('Số CCCD phải đủ 12 số.');
+  if(!x.tt)E.push('Chưa có địa chỉ thường trú.');if(!x.cv)E.push('Chưa có tên công việc / dự án.');if(!x.rows.length)E.push('Chưa có nội dung công việc trong bảng.');
+  if((x.kieu==='TRONGOI'||x.kieu==='THANG')&&!isFinite(x.tien))E.push('Chưa nhập số tiền thù lao.');
+  if(x.kieu==='DONGIA'&&(!isFinite(x.dg)||!x.dvt))E.push('Chưa nhập đơn giá và đơn vị tính.');
+  if(x.kieu==='PHANTRAM'&&(!isFinite(x.pt)||!x.canCu))E.push('Chưa nhập tỷ lệ % và căn cứ tính.');
+  if(!x.stk||!x.nh)W.push('Chưa có số tài khoản / ngân hàng của Bên B (thanh toán chuyển khoản).');
+  if(!x.nc||!x.noiCap)W.push('Chưa có ngày cấp / nơi cấp CCCD: thả thêm ảnh mặt sau CCCD hoặc nhập tay.');
+  if(document.querySelector('#t3 .auto'))W.push('Còn ô nền vàng do tool tự điền: soát lại với CCCD gốc.');
+  $('chk3').innerHTML=E.map(s=>`<div class="msg err">${esc(s)}</div>`).join('')+W.map(s=>`<div class="msg warn">${esc(s)}</div>`).join('')+(!E.length&&!W.length?'<div class="msg ok">Đủ thông tin.</div>':'');
+  return {E,W};}
+function kvHeader(dateLine){
+  return wtbl([{cells:[{paras:[wp(wr('CÔNG TY TNHH TM & DV',{b:true}),{al:'center',after:0}),wp(wr('MMK VIỆT NAM',{b:true}),{al:'center',after:0}),wp(wr('----o0o----'),{al:'center',after:0})]},
+    {paras:[wp(wr('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{b:true}),{al:'center',after:0}),wp(wr('Độc lập – Tự do – Hạnh phúc',{b:true}),{al:'center',after:0}),wp(wr('----o0o----'),{al:'center',after:60}),wp(wr(dateLine,{i:true}),{al:'center',after:0})]}]}],[3900,5454],{noBorder:true});}
+const P=(t,o={})=>wp(Array.isArray(t)?t:wr(t),{al:'both',...o});
+const H=t=>wp(wr(t,{b:true}),{before:140,keep:true});
+function benA(label,x){return [wp(wr(label,{b:true}),{before:100,keep:true}),
+  P([wr('Tên tổ chức/doanh nghiệp: '),wr(MMK.ten,{b:true})]),P('Địa chỉ trụ sở: 552 Phạm Văn Chiêu, Phường An Hội Đông, Thành phố Hồ Chí Minh'),
+  P('Điện thoại: '+(KV.dienThoai||DOTS)+'          Mã số thuế: '+MMK.mst),
+  P([wr('Người đại diện pháp luật: '),wr(x.daiDien?(x.dx+' '+x.daiDien.toUpperCase()):DOTS,{b:!!x.daiDien}),wr('          Chức vụ: '+(x.chucVu||DOTS))])].join('');}
+function benB(label,x,full){return [wp(wr(label,{b:true}),{before:100,keep:true}),
+  P([wr('Họ và tên: '),wr(x.ten||DOTS,{b:true}),wr('          Quốc tịch: '+x.qt)]),
+  full?P('Sinh ngày: '+(x.ns||DOTS2)):'',
+  P('Số CCCD/Hộ chiếu: '+(x.cccd||DOTS)+'          Cấp ngày: '+(x.nc||DOTS2)),P('Nơi cấp: '+(x.noiCap||DOTS)),
+  P('Địa chỉ thường trú: '+(x.tt||DOTS)),P('Nơi ở hiện tại: '+(x.no||DOTS)),
+  full?P('Số điện thoại: '+(x.sdt||DOTS2)+'          Email: '+(x.email||DOTS2)):'',
+  P('Thông tin tài khoản ngân hàng:'),P('Số tài khoản: '+(x.stk||DOTS)+'          Tại Ngân hàng: '+(x.nh||DOTS))].join('');}
+function kvThuLaoText(x){
+  const tail=' Thù lao nêu trên là thu nhập trước thuế thu nhập cá nhân (TNCN).';
+  if(x.kieu==='TRONGOI')return `Thù lao cộng tác: Tổng giá trị thù lao khoán trọn gói cho toàn bộ công việc tại Điều 1 là ${fmt(x.tien)} đồng (Bằng chữ: ${docSo(x.tien)}), đã bao gồm mọi chi phí Bên B bỏ ra để thực hiện công việc.`+tail;
+  if(x.kieu==='THANG')return `Thù lao cộng tác: Thù lao cố định là ${fmt(x.tien)} đồng/tháng (Bằng chữ: ${docSo(x.tien)}), được chi trả theo kết quả công việc được nghiệm thu của từng tháng.`+tail;
+  if(x.kieu==='DONGIA')return `Thù lao cộng tác: Giá trị thù lao được tính theo khối lượng công việc thực tế được nghiệm thu nhân với đơn giá ${fmt(x.dg)} đồng/${x.dvt}.`+tail;
+  return `Thù lao cộng tác: Giá trị thù lao được hai bên thỏa thuận tính theo kết quả công việc, bằng ${fmtQ(x.pt)}% trên ${x.canCu}.`+tail;}
+function kvThoiHanTT(x){return x.ky==='THANG'?`Vào ngày ${x.ngayTT} hàng tháng (hoặc ngày làm việc kế tiếp nếu trùng ngày nghỉ/lễ) sau khi hai bên hoàn tất đối soát số liệu và ký kết Biên bản nghiệm thu/Văn bản xác nhận hoàn thành công việc của tháng trước liền kề.`:`Trong vòng ${x.soNgay} ngày làm việc kể từ ngày hai bên ký Biên bản nghiệm thu/Văn bản xác nhận hoàn thành công việc.`;}
+function kvSign(bName,aName){return wtbl([{cells:[{paras:[wp(wr('ĐẠI DIỆN BÊN B',{b:true}),{al:'center',after:0}),wp(wr('(Ký và ghi rõ họ tên)',{i:true}),{al:'center',after:1100}),wp(wr(bName,{b:true}),{al:'center'})]},
+  {paras:[wp(wr('ĐẠI DIỆN BÊN A',{b:true}),{al:'center',after:0}),wp(wr('(Ký tên và đóng dấu)',{i:true}),{al:'center',after:1100}),wp(wr(aName,{b:true}),{al:'center'})]}]}],[4677,4677],{noBorder:true});}
+async function exportKV(){
+  const x=kvData();const [y,m,d]=x.ngay.split('-');const qc=x.qc;
+  let n4=0;const c4=()=>'4.'+(++n4)+'. ';
+  const tbl=wtbl([{head:true,cells:['STT','Thời gian / Tiến độ hoàn thành','Nội dung chi tiết công việc thực hiện','Kết quả / Sản phẩm bàn giao yêu cầu'].map(t=>({t}))},
+    ...x.rows.map((r,i)=>({cells:[{t:i+1,al:'center',va:'top'},{t:r.tg,va:'top'},{t:r.nd,va:'top'},{t:r.kq,va:'top'}]}))],[600,2300,3454,3000]);
+  let b=kvHeader(`${KV.noiKy}, ngày ${d} tháng ${m} năm ${y}`)+
+    wp(wr('HỢP ĐỒNG KHOÁN VIỆC',{b:true,sz:30}),{al:'center',before:240,after:0})+wp(wr('Số: '+x.so,{i:true}),{al:'center',after:160})+
+    wp(wr('- Căn cứ Bộ luật Dân sự năm 2015 và các văn bản hướng dẫn thi hành;',{i:true}),{after:0})+
+    wp(wr('- Căn cứ vào nhu cầu hoạt động kinh doanh của Bên A và năng lực thực hiện của Bên B;',{i:true}),{after:0})+
+    wp(wr('- Căn cứ vào sự thỏa thuận tự nguyện của các Bên.',{i:true}))+
+    P('Chúng tôi gồm các bên dưới đây:')+benA('BÊN A: BÊN GIAO KHOÁN (BÊN GIAO VIỆC)',x)+benB('BÊN B: BÊN NHẬN KHOÁN (BÊN NHẬN VIỆC)',x,true)+
+    P('Sau khi trao đổi và thống nhất, hai bên cùng đồng ý ký kết Hợp đồng khoán việc với các điều khoản cụ thể sau đây:',{before:80})+
+    H('ĐIỀU 1. NỘI DUNG CÔNG VIỆC VÀ TIẾN ĐỘ THỰC HIỆN')+
+    P(`1.1. Bên A đồng ý giao khoán và Bên B đồng ý nhận khoán thực hiện các công việc thuộc nội dung/dự án: ${x.cv}.`)+
+    P('1.2. Phạm vi công việc và tiến độ hoàn thành cụ thể được các bên thống nhất quy định theo bảng dưới đây (hoặc chi tiết theo Phụ lục đính kèm hợp đồng này):')+tbl+
+    P('1.3. Bản chất hợp đồng: Đây là hợp đồng dân sự khoán việc dựa trên kết quả đầu ra. Việc đánh giá và nghiệm thu công việc của Bên B dựa hoàn toàn vào sản phẩm/kết quả bàn giao thực tế, không căn cứ vào số giờ làm việc hay địa điểm thực hiện (trừ trường hợp tính chất công việc đặc thù có thỏa thuận khác bằng văn bản).',{before:80})+
+    P('1.4. Bên B hoàn toàn chủ động về phương pháp, thời gian hoạt động và phương tiện làm việc cá nhân của mình để đảm bảo đạt được mục tiêu và chất lượng công việc như đã cam kết tại hợp đồng này.')+
+    H('ĐIỀU 2. NGHIỆM THU VÀ THÙ LAO')+
+    P('2.1. Biện pháp nghiệm thu: '+(x.ky==='THANG'?'Việc nghiệm thu công việc được thực hiện định kỳ hàng tháng hoặc theo từng giai đoạn căn cứ vào kết quả/sản phẩm thực tế mà Bên B đã hoàn thành.':'Việc nghiệm thu được thực hiện một lần khi Bên B hoàn thành toàn bộ công việc tại Điều 1.')+' Khi hoàn thành, Bên B bàn giao báo cáo/kết quả cho Bên A. Việc nghiệm thu phải được ghi nhận bằng Biên bản nghiệm thu hoặc Văn bản xác nhận hoàn thành công việc có chữ ký của hai bên.')+
+    P('2.2. '+kvThuLaoText(x))+P('2.3. Thời hạn thanh toán: '+kvThoiHanTT(x))+
+    P('2.4. Hình thức thanh toán: Chuyển khoản vào tài khoản ngân hàng do Bên B cung cấp tại phần thông tin ban đầu.')+
+    P(`2.5. Nghĩa vụ thuế: Bên B có nghĩa vụ tự chịu trách nhiệm về các khoản thuế thu nhập cá nhân (TNCN) phát sinh từ nguồn thu nhập này theo pháp luật. Bên A có quyền và có nghĩa vụ thực hiện khấu trừ thuế TNCN của Bên B tại nguồn (mức 10% đối với thu nhập từ ${KV.nguongTNCNText} trở lên hoặc theo quy định hiện hành) trước khi thực hiện chi trả thù lao cho Bên B.`)+
+    H('ĐIỀU 3. QUYỀN VÀ NGHĨA VỤ CỦA BÊN A (BÊN GIAO VIỆC)')+
+    P('3.1. Cung cấp đầy đủ, kịp thời các thông tin, tài liệu'+(qc?', tài khoản quảng cáo':'')+' hoặc công cụ bổ trợ (nếu có thỏa thuận) cần thiết trực tiếp liên quan đến công việc để hỗ trợ Bên B thực hiện nhiệm vụ hiệu quả.')+
+    P('3.2. Có quyền kiểm tra, theo dõi tiến độ thực hiện'+(qc?' và ngân sách quảng cáo':'')+' nhưng không được can thiệp sâu vào phương pháp làm việc nội bộ, thời gian riêng của Bên B, miễn là kết quả công việc đạt yêu cầu đề ra.')+
+    P('3.3. Tổ chức nghiệm thu sản phẩm kịp thời và thực hiện thanh toán thù lao đầy đủ, đúng thời hạn đã cam kết tại Điều 2.')+
+    P(qc?'3.4. Có quyền từ chối nghiệm thu hoặc yêu cầu Bên B điều chỉnh, tối ưu lại chiến dịch nếu việc triển khai không đúng kế hoạch đã thống nhất hoặc vi phạm chính sách nền tảng gây thiệt hại cho Bên A.':'3.4. Có quyền từ chối nghiệm thu hoặc yêu cầu Bên B chỉnh sửa, hoàn thiện nếu kết quả công việc không đúng yêu cầu đã thống nhất hoặc vi phạm quy định gây thiệt hại cho Bên A.')+
+    H('ĐIỀU 4. QUYỀN VÀ NGHĨA VỤ CỦA BÊN B (BÊN NHẬN VIỆC)')+
+    P(c4()+'Trực tiếp thực hiện công việc một cách cẩn trọng, đảm bảo đúng tiến độ, số lượng và chất lượng sản phẩm như đã thỏa thuận; không tự ý giao cho người khác thực hiện thay nếu chưa có sự đồng ý bằng văn bản của Bên A.')+
+    P(c4()+'Tự chịu trách nhiệm toàn bộ về nhân sự bổ trợ (nếu có sử dụng), phương tiện, trang thiết bị, chi phí đi lại và các điều kiện an toàn lao động cần thiết khác để thực hiện công việc.'+(x.ts||qc?' Trường hợp có sử dụng tài khoản/tài sản do Bên A bàn giao phục vụ công việc, Bên B có trách nhiệm bảo quản và hoàn trả nguyên vẹn khi kết thúc hợp đồng.':''))+
+    P(c4()+'Đảm bảo tính trung thực, chính xác và tính hợp pháp (không vi phạm bản quyền, quyền sở hữu trí tuệ của bên thứ ba'+(qc?', tuân thủ chính sách quảng cáo của Facebook/Google':'')+' và pháp luật Việt Nam) đối với mọi nội dung, sản phẩm hoặc kết quả công việc bàn giao cho Bên A.')+
+    P(c4()+'Phối hợp chặt chẽ với người phụ trách của Bên A trong quá trình rà soát, '+(qc?'đối soát chi phí quảng cáo':'đối soát kết quả công việc')+' và tiến hành nghiệm thu công việc.');
+  if(x.bm){const k=c4().trim().replace(/\.$/,'');
+    b+=P(k+'. Bảo mật thông tin và quyền sở hữu trí tuệ:')+
+      P(k+'.1. Cam kết: Biện pháp bảo mật áp dụng tuyệt đối với mọi dữ liệu, tài liệu, dữ liệu khách hàng (data)'+(qc?', tài khoản quảng cáo của Bên A (nếu có)':'')+', file thiết kế, bí mật kinh doanh, hoặc thông tin dự án của Bên A mà Bên B tiếp cận được trong quá trình thực hiện hợp đồng. Bên B không được tiết lộ cho bất kỳ bên thứ ba nào, không được đăng tải lên mạng xã hội/portfolio cá nhân, hoặc sử dụng vì mục đích cá nhân khi chưa được Bên A đồng ý bằng văn bản.')+
+      P(k+'.2. '+(qc?'Quyền sở hữu tài khoản và tài sản số: Business Manager và các tài khoản quảng cáo do Bên B tạo lập thuộc quyền sở hữu của Bên B. Fanpage, dữ liệu khách hàng và nội dung quảng cáo của Bên A thuộc quyền sở hữu của Bên A.':'Quyền sở hữu: Sản phẩm, kết quả công việc đã được nghiệm thu, thanh toán và mọi dữ liệu, tài liệu của Bên A thuộc quyền sở hữu của Bên A.'))+
+      P(k+'.3. Chế tài xử phạt vi phạm: Trường hợp Bên B vi phạm bất kỳ nghĩa vụ bảo mật nào nêu trên, Bên B sẽ phải chịu các chế tài sau:')+
+      P(`- Phạt vi phạm: Chịu khoản phạt vi phạm nghĩa vụ bảo mật bằng ${x.phat}% giá trị thù lao tại ${x.ky==='THANG'?'tháng':'đợt'} phát sinh vi phạm (khoản phạt này độc lập với giá trị thù lao hợp đồng).`,{ind:360})+
+      P('- Khấu trừ thù lao: Bên A có quyền đình chỉ thanh toán hoặc khấu trừ toàn bộ phần thù lao chưa chi trả của hợp đồng này.',{ind:360})+
+      P('- Bồi thường thiệt hại: Bên B có nghĩa vụ bồi thường 100% thiệt hại thực tế phát sinh cho Bên A nếu việc rò rỉ thông tin gây ảnh hưởng đến hoạt động kinh doanh, thương hiệu hoặc làm lộ chiến lược sản phẩm của Bên A ra thị trường. Trường hợp Bên B vi phạm nghĩa vụ bảo mật nhưng không tự nguyện thanh toán tiền phạt vi phạm và bồi thường thiệt hại trong vòng 07 ngày làm việc kể từ ngày Bên A ra thông báo bằng văn bản, Bên A có quyền khởi kiện Bên B ra Tòa án có thẩm quyền để giải quyết theo quy định của pháp luật. Khi đó, Bên B cam kết phải chịu trách nhiệm thanh toán toàn bộ các chi phí phát sinh liên quan đến vụ kiện của Bên A, bao gồm nhưng không giới hạn ở: án phí, lệ phí Tòa án, chi phí thẩm định/xác minh lỗi và chi phí thuê luật sư bảo vệ quyền lợi hợp pháp của Bên A.',{ind:360});}
+  const bg=['toàn bộ kết quả công việc, báo cáo, tài liệu liên quan'];if(qc)bg.push('quyền quản trị Fanpage, dữ liệu khách hàng');if(x.ts||qc)bg.push('tài sản/tài khoản do Bên A cấp (nếu có)');
+  b+=H('ĐIỀU 5. TRÁCH NHIỆM VI PHẠM HỢP ĐỒNG VÀ BỒI THƯỜNG THIỆT HẠI')+
+    P('5.1. Bên nào vi phạm nghiêm trọng các cam kết hoặc nghĩa vụ trong hợp đồng sẽ chịu mức phạt vi phạm theo thỏa thuận cụ thể tại từng điều khoản của hợp đồng này hoặc theo thỏa thuận bằng văn bản của hai bên tại thời điểm phát sinh vi phạm.')+
+    P('5.2. Bồi thường thiệt hại: Bên vi phạm có nghĩa vụ bồi thường toàn bộ thiệt hại thực tế phát sinh trực tiếp do lỗi hành vi vi phạm gây ra cho bên còn lại, bao gồm các tổn thất vật chất, chi phí khắc phục sự cố và khoản lợi ích trực tiếp bị mất đáng lẽ được hưởng.')+
+    P('5.3. Mọi chi phí phát sinh cho việc kiểm tra, xác minh lỗi và đánh giá mức độ thiệt hại thực tế sẽ do bên có lỗi chịu trách nhiệm thanh toán chi trả.')+
+    H('ĐIỀU 6. CHẤM DỨT VÀ THANH LÝ HỢP ĐỒNG')+
+    P('6.1. Hợp đồng chấm dứt tự nhiên khi hết thời hạn thực hiện hoặc khi các bên đã hoàn thành đầy đủ toàn bộ quyền, nghĩa vụ đối ứng với nhau và không có tranh chấp phát sinh.')+
+    P('6.2. Chấm dứt trước hạn theo thỏa thuận: Hai bên có thể lập văn bản thỏa thuận chấm dứt hợp đồng trước thời hạn tại bất kỳ thời điểm nào nếu thấy không còn nhu cầu hoặc điều kiện tiếp tục thực hiện.')+
+    P('6.3. Đơn phương chấm dứt hợp đồng:')+
+    P('- Một bên có quyền đơn phương chấm dứt hợp đồng trước thời hạn mà không phải bồi thường nếu bên kia vi phạm nghiêm trọng nghĩa vụ cốt lõi mà không khắc phục trong vòng 03 (ba) ngày làm việc kể từ ngày nhận được thông báo nhắc nhở bằng văn bản, hoặc khi xảy ra sự kiện bất khả kháng theo quy định của pháp luật.',{ind:360})+
+    P(`- Ngoài trường hợp trên, một bên có quyền đơn phương chấm dứt hợp đồng nhưng phải thông báo trước bằng văn bản cho bên còn lại ít nhất ${x.baoTruoc} ngày làm việc trước ngày dự kiến chấm dứt. Trong thời gian báo trước, Bên B vẫn có trách nhiệm duy trì công việc; khi chấm dứt, Bên B bàn giao lại ${bg.join(', ')} cho Bên A.`,{ind:360})+
+    P(`6.4. Thanh lý hợp đồng tự động: Hợp đồng này được coi là tự động thanh lý mà không cần phải lập thêm Biên bản thanh lý riêng biệt khi đáp ứng đồng thời hai điều kiện: (i) Hợp đồng đã chấm dứt theo một trong các trường hợp quy định tại Điều 6 này và Bên B đã hoàn tất bàn giao ${bg.join(', ')} cho Bên A; và (ii) Bên A đã hoàn tất nghĩa vụ thanh toán toàn bộ thù lao nghiệm thu thực tế phát sinh tính đến thời điểm chấm dứt hợp đồng (sau khi đã khấu trừ thuế TNCN và các khoản phạt/bồi thường nếu có).`)+
+    H('ĐIỀU 7. HIỆU LỰC VÀ ĐIỀU KHOẢN CHUNG')+
+    P('7.1. Hợp đồng này có hiệu lực pháp lý kể từ ngày ký cho đến khi hai bên hoàn tất mọi nghĩa vụ thanh toán, bàn giao công việc theo hợp đồng.')+
+    P('7.2. Mọi sửa đổi, bổ sung hoặc điều chỉnh nội dung của hợp đồng này đều phải được sự đồng ý thống nhất của cả hai bên và được thể hiện bằng hình thức Phụ lục hợp đồng bằng văn bản.')+
+    P('7.3. Mọi tranh chấp phát sinh từ hoặc liên quan đến Hợp đồng này'+(x.bm?' (bao gồm cả tranh chấp về vi phạm bảo mật thông tin)':'')+' trước hết sẽ được hai bên ưu tiên giải quyết thông qua thương lượng, hòa giải trên tinh thần hợp tác. Trong trường hợp các bên không thể đạt được sự thống nhất bằng thương lượng trong vòng 15 ngày kể từ ngày phát sinh tranh chấp, hoặc một trong hai bên từ chối thực hiện nghĩa vụ bồi thường, thì một trong các bên có quyền đưa vụ việc ra giải quyết tại Tòa án nhân dân có thẩm quyền để phân xử theo pháp luật Việt Nam.')+
+    P('7.4. Hợp đồng được lập thành 02 (hai) bản có giá trị pháp lý hoàn toàn như nhau, trong đó Bên A giữ 01 (một) bản và Bên B giữ 01 (một) bản để căn cứ thực hiện.')+
+    wp('',{after:160})+kvSign(x.ten,x.daiDien?x.daiDien.toUpperCase():'');
+  await makeDocx(b,`Hop_dong_khoan_viec_${slug(x.so)}_${slug(x.ten)}.docx`);
+}
+async function exportNT(){
+  const x=kvData();const [y,m,d]=x.ngay.split('-');const yy=String(new Date().getFullYear());
+  const tien=num('ntTien'),thue=$('ntThue').checked&&isFinite(tien)?Math.round(tien*0.1):0,thuc=tien-thue;
+  const ky=$('ntKy').value.trim(),so=$('ntSo').value.trim();
+  const tbl=wtbl([{head:true,cells:['STT','Nội dung công việc/Hạng mục sản phẩm đã thực hiện','Tỷ lệ hoàn thành','Đánh giá chất lượng'].map(t=>({t}))},
+    ...x.rows.map((r,i)=>({cells:[{t:i+1,al:'center',va:'top'},{t:r.nd.replace(/[.;\s]+$/,'')+(r.kq?'; bàn giao: '+r.kq.charAt(0).toLowerCase()+r.kq.slice(1):''),va:'top'},{t:$('ntTyLe').value,al:'center'},{t:$('ntDG').value,al:'center'}]}))],[600,5654,1400,1700]);
+  const DB='……………………';
+  let goc='';if(x.kieu==='PHANTRAM')goc=` (tương đương ${fmtQ(x.pt)}% trên ${x.canCu.replace(/\s*\(căn cứ.*$/,'')}${isFinite(num('ntGoc'))?' là '+fmt(num('ntGoc'))+' VNĐ':''} được hai bên đối soát xác nhận)`;
+  if(x.kieu==='DONGIA'&&isFinite(num('ntKL')))goc=` (khối lượng nghiệm thu ${fmtQ(num('ntKL'))} ${x.dvt} × đơn giá ${fmt(x.dg)} VNĐ)`;
+  let b=kvHeader(`${KV.noiKy}, ngày …. tháng …. năm ${yy}`)+
+    wp(wr('BIÊN BẢN NGHIỆM THU',{b:true,sz:30}),{al:'center',before:240,after:0})+wp(wr(`Số: ${so||'…'}/${yy}/BBNT-${KV.kyHieu}`,{i:true}),{al:'center',after:160})+
+    wp(wr(`- Căn cứ Hợp đồng khoán việc số ${x.so} ký ngày ${d}/${m}/${y} giữa hai Bên;`,{i:true}),{after:0})+
+    wp(wr('- Căn cứ kết quả thực hiện công việc thực tế và sự thỏa thuận thống nhất của hai Bên.',{i:true}))+
+    P(`Hôm nay, ngày …. tháng …. năm ${yy}, tại văn phòng ${MMK.ten}, chúng tôi gồm có:`)+
+    benA('BÊN A: BÊN GIAO KHOÁN',x)+benB('BÊN B: BÊN NHẬN KHOÁN',x,false)+
+    P('Hai Bên cùng thống nhất lập Biên bản nghiệm thu với các nội dung chi tiết sau:',{before:80})+
+    H('ĐIỀU 1: NỘI DUNG NGHIỆM THU CÔNG VIỆC')+
+    P('1.1. Bên A tiến hành rà soát, đánh giá và xác nhận nghiệm thu đối với toàn bộ các hạng mục công việc/sản phẩm mà Bên B đã hoàn thành'+(ky?' trong kỳ '+ky:'')+' theo Hợp đồng đã ký kết, cụ thể như sau:')+tbl+
+    P('1.2. Đánh giá chung: Bên B đã hoàn thành đầy đủ khối lượng, đảm bảo tiến độ và chất lượng sản phẩm bàn giao đáp ứng đúng yêu cầu của Bên A tại Hợp đồng gốc.',{before:80})+
+    H('ĐIỀU 2: GIÁ TRỊ THÙ LAO VÀ PHƯƠNG THỨC THANH TOÁN, KHẤU TRỪ THUẾ')+
+    P(`2.1. Tổng giá trị thù lao nghiệm thu (chưa trừ thuế TNCN): ${isFinite(tien)?fmt(tien):DB} VNĐ${goc}.`)+
+    P(`(Bằng chữ: ${isFinite(tien)?docSo(tien):DB+DB}).`,{ind:360})+
+    P('2.2. Nghĩa vụ thuế thu nhập cá nhân (TNCN):')+
+    (thue?P(`Căn cứ theo quy định của pháp luật thuế hiện hành, Bên A thực hiện khấu trừ 10% thuế TNCN tại nguồn đối với thu nhập của Bên B (áp dụng cho mức chi trả từ ${KV.nguongTNCNText} trở lên), tương ứng với số tiền: ${fmt(thue)} VNĐ. Bên A có trách nhiệm nộp khoản thuế này vào Ngân sách Nhà nước và cung cấp chứng từ khấu trừ thuế TNCN cho Bên B khi có yêu cầu.`,{ind:360})
+         :P(`Mức chi trả lần này dưới ${KV.nguongTNCNText} nên Bên A không khấu trừ thuế TNCN tại nguồn. Bên B tự chịu trách nhiệm kê khai, quyết toán thuế TNCN (nếu có) theo quy định của pháp luật.`,{ind:360}))+
+    P('2.3. Tổng số tiền thực thanh toán (số tiền thực nhận của Bên B):')+
+    P(`Số tiền Bên B thực nhận${thue?' sau khi đã khấu trừ thuế TNCN':''} là: ${isFinite(tien)?fmt(thuc):DB} VNĐ.`,{ind:360})+
+    P(`(Bằng chữ: ${isFinite(tien)?docSo(thuc):DB+DB}).`,{ind:360})+
+    P('2.4. Phương thức thanh toán: Chuyển khoản qua số tài khoản ngân hàng của Bên B đã ghi tại phần thông tin ban đầu.')+
+    P('2.5. Thời hạn thanh toán: '+(x.ky==='THANG'?`Bên A cam kết thanh toán toàn bộ số tiền thực nhận nêu trên cho Bên B vào ngày ${x.ngayTT} của tháng kế tiếp (hoặc theo thời hạn thỏa thuận tại Hợp đồng) kể từ ngày hai Bên ký kết biên bản này.`:`Bên A cam kết thanh toán toàn bộ số tiền thực nhận nêu trên cho Bên B trong vòng ${x.soNgay} ngày làm việc kể từ ngày hai Bên ký kết biên bản này.`))+
+    H('ĐIỀU 3: CAM KẾT CHUNG VÀ HIỆU LỰC THI HÀNH')+
+    P(`3.1. Hai Bên xác nhận số liệu đối soát và kết quả nghiệm thu tại Biên bản này là chính xác, làm căn cứ để Bên A thực hiện thanh toán thù lao${ky?' kỳ '+ky:''} cho Bên B. `+(x.ky==='THANG'?`Hợp đồng khoán việc số ${x.so} ký ngày ${d}/${m}/${y} vẫn tiếp tục có hiệu lực thi hành cho các kỳ tiếp theo theo đúng thời hạn đã thỏa thuận.`:`Sau khi Bên A thanh toán đủ số tiền nêu trên, Hợp đồng khoán việc số ${x.so} được thanh lý theo Điều 6.4 của Hợp đồng.`))+
+    P('3.2. Biên bản này được lập thành 02 (hai) bản có giá trị pháp lý hoàn toàn như nhau, mỗi Bên giữ 01 (một) bản để lưu trữ và thực hiện.')+
+    wp('',{after:160})+kvSign(x.ten,x.daiDien?x.daiDien.toUpperCase():'');
+  await makeDocx(b,`Bien_ban_nghiem_thu_${slug(ky||'ky')}_${slug(x.ten)}.docx`);
+}
+/* ---- đọc CCCD ---- */
+function log3(html){const d=document.createElement('div');d.innerHTML=html;$('log3').prepend(d);return d;}
+function parseCCCDBack(t){const r={};const all=cleanLines(t).join('\n');
+  let m=all.match(/(ngày,?\s*tháng,?\s*năm|date,?\s*month,?\s*year|ngày\s*cấp|date\s*of\s*issue)[^\d]{0,30}(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{4})/iu);
+  if(m)r.ngayCap=`${m[2].padStart(2,'0')}/${m[3].padStart(2,'0')}/${m[4]}`;
+  if(/C[ỤU]C\s*TR[ƯU][ỞO]NG|C[ỤU]C\s*C[ẢA]NH\s*S[ÁA]T|QU[ẢA]N\s*L[ÝY]\s*H[ÀA]NH\s*CH[ÍI]NH/iu.test(all))r.noiCap='Cục Cảnh sát quản lý hành chính về trật tự xã hội';
+  else if(/B[ỘO]\s*C[ÔO]NG\s*AN/iu.test(all))r.noiCap='Bộ Công an';
+  if(!r.ngayCap&&r.noiCap){const d=all.match(/(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/);if(d)r.ngayCap=`${d[1]}/${d[2]}/${d[3]}`;}
+  const ct=all.match(/n[ơo]i\s*c[ưu]\s*tr[úu][^:\n]*[:：]\s*(.+)/iu);if(ct)r.diaChi=ct[1].trim();
+  return r;}
+function noiCapTheo(ngayCap,text){
+  const m=String(ngayCap||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m){const k=+m[3]*10000+ +m[2]*100+ +m[1];
+    if(k>=20240701)return 'Bộ Công an';
+    if(k>=20210101)return 'Cục Cảnh sát quản lý hành chính về trật tự xã hội';
+    return 'Cục Cảnh sát đăng ký, quản lý cư trú và dữ liệu quốc gia về dân cư';}
+  const t=String(text||'');
+  if(/c[aă]n\s*c[ưu][ớo]c\s*c[ôo]ng\s*d[âa]n|citizen\s*identity/iu.test(t))return 'Cục Cảnh sát quản lý hành chính về trật tự xã hội';
+  if(/\bidentity\s*card\b|C[ĂA]N\s*C[ƯU][ỚO]C(?!\s*C[ÔO]NG)/u.test(t))return 'Bộ Công an';
+  return '';}
+function kvNoiCapAuto(text){const e=$('kvNoiCap');if(e.value.trim()&&!e.classList.contains('auto'))return;const v=noiCapTheo($('kvNC').value,text);if(v)setAuto('kvNoiCap',v);}
+function kvApply(r){const set=(id,v)=>{if(v)setAuto(id,v);};set('kvTen',r.ten);set('kvCCCD',r.cccd);set('kvNS',r.ngaySinh);set('kvTT',r.diaChi);set('kvNC',r.ngayCap);set('kvNoiCap',r.noiCap);kvCheck();}
+async function readFile3(file){
+  const line=log3(`<span class="spin"></span>${esc(file.name)}…`);
+  try{const ext=file.name.split('.').pop().toLowerCase();const srcs=[];
+    if(ext==='pdf'){const {pages,text}=await pdfRead(await file.arrayBuffer(),2);
+      if(text.replace(/\s/g,'').length>60)srcs.push({text});else for(const p of pages)srcs.push({cv:await pdfPageCanvas(p.page,2.5)});}
+    else srcs.push({bmp:await fileBitmap(file)});
+    const got=[];
+    for(const s of srcs){const img=s.bmp||s.cv;
+      if(img){const q=tryQR(img);const qr=q&&parseCCCDqr(q);if(qr){kvApply(qr);s._t='căn cước công dân';got.push('mã QR (chính xác)');continue;}}
+      const text=s.text||await ocr(img,'3',h=>line.innerHTML=h);s._t=text;
+      const isBack=/đặc\s*điểm\s*nhân\s*dạng|personal\s*identification|ngón\s*trỏ|C[ỤU]C\s*TR[ƯU][ỞO]NG|B[ỘO]\s*C[ÔO]NG\s*AN|IDVNM/iu.test(text);
+      const isFront=/c[aă]n\s*c[ưu][ớo]c|full\s*name|h[ọo]\s*v[àa]\s*t[êe]n|date\s*of\s*birth/iu.test(text);
+      if(isFront){const r=parseCCCDText(text);const dob=text.match(/(sinh|birth|birf?h|of\s*bir)[^\d]{0,30}(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/iu);if(dob)r.ngaySinh=`${dob[2]}/${dob[3]}/${dob[4]}`;
+        else{const ds=[...text.matchAll(/(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/g)].map(m=>({s:`${m[1]}/${m[2]}/${m[3]}`,y:+m[3]})).filter(o=>o.y>1920&&o.y<=new Date().getFullYear()-14).sort((a,b)=>a.y-b.y);if(ds.length)r.ngaySinh=ds[0].s;}if(!r.ngaySinh&&img){const t2=await ocr(img,'6');const d2=t2.match(/(sinh|birth|birf?h|of\s*bir)[^\d]{0,30}(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/iu);if(d2)r.ngaySinh=`${d2[2]}/${d2[3]}/${d2[4]}`;const r2=parseCCCDText(t2);for(const k of ['ten','cccd','diaChi'])if(!r[k]&&r2[k])r[k]=r2[k];}
+        kvApply(r);got.push('mặt trước');}
+      if(isBack){const r=parseCCCDBack(text);kvApply({ngayCap:r.ngayCap,noiCap:r.noiCap,diaChi:$('kvTT').value?'':r.diaChi});got.push('mặt sau');}
+    }
+    kvNoiCapAuto(srcs.map(x=>x._t||'').join('\n'));
+    const miss=[['kvTen','họ tên'],['kvCCCD','số CCCD'],['kvNS','ngày sinh'],['kvTT','thường trú'],['kvNC','ngày cấp'],['kvNoiCap','nơi cấp']].filter(([i])=>!$(i).value.trim()).map(x=>x[1]);
+    line.innerHTML=got.length?`✓ ${esc(file.name)}: ${got.join(', ')} – <b>soát lại</b>.`+(miss.length?` Còn thiếu: ${miss.join(', ')} (thả thêm mặt còn lại, chụp rõ hơn hoặc nhập tay).`:''):`⚠ ${esc(file.name)}: không nhận ra CCCD, vui lòng nhập tay.`;
+  }catch(e){console.error(e);line.innerHTML=`✕ ${esc(file.name)}: ${esc(/fetch|network|load/i.test(e.message||e)?'không tải được bộ nhận dạng chữ (cần Internet lần đầu).':(e.message||e))}`;}
+}
+function kvReset(){
+  KV_FIELDS.forEach(i=>{$(i).value='';$(i).classList.remove('auto');});KV_CHECKS.forEach(i=>$(i).checked=false);
+  $('kvNgay').value=todayISO();$('kvSo').value=kvSoAuto();delete $('kvSo').dataset.edited;$('kvDX').value=KV.dx||'Ông';$('kvDaiDien').value=KV.daiDien;$('kvChucVu').value=KV.chucVu;$('kvQT').value='Việt Nam';
+  $('kvKieu').value='TRONGOI';$('kvKy').value='THANG';$('kvNgayTT').value='10';$('kvSoNgay').value='05';$('kvPT').value='10';$('kvPhat').value='100';$('kvBaoTruoc').value='15';$('kvBM').checked=true;
+  $('kvCanCu').value='tổng chi phí phát sinh quảng cáo thực tế trên nền tảng Facebook và Google của Công ty trong 01 tháng (căn cứ theo đối soát hóa đơn/sao kê chi phí được Bên A xác nhận)';
+  $('ntTyLe').value='100%';$('ntDG').value='Đạt yêu cầu';$('kvTable').tBodies[0].innerHTML='';kvRow();$('log3').innerHTML='';kvVis();ntShow(true);kvCheck();}
+function kvSave(){const o={v:1,f:{},c:{},rows:kvRows()};KV_FIELDS.forEach(i=>o.f[i]=$(i).value);KV_CHECKS.forEach(i=>o.c[i]=$(i).checked);
+  download(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),`Ho_so_khoan_viec_${slug($('kvSo').value)}_${slug($('kvTen').value)}.json`);}
+async function kvOpen(f){const o=JSON.parse(await f.text());KV_FIELDS.forEach(i=>{if(o.f&&i in o.f){$(i).value=o.f[i];$(i).classList.remove('auto');}});KV_CHECKS.forEach(i=>{if(o.c&&i in o.c)$(i).checked=o.c[i];});
+  $('kvSo').dataset.edited='1';$('kvTable').tBodies[0].innerHTML='';(o.rows&&o.rows.length?o.rows:[{}]).forEach(kvRow);kvVis();ntShow();kvCheck();}
+/* =================================================================
    KHỞI TẠO
    ================================================================= */
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.tab));});
@@ -11494,10 +11823,26 @@ $('btnAddRow').onclick=()=>{t2.rows.push({id:++t2.seq,key:null,src:'tay',dg:'',n
 $('btnClear2').onclick=()=>{if(t2.rows.length&&confirm('Xóa tất cả các dòng?')){t2.rows=[];t2.sel=-1;render2();$('prevBox').innerHTML='<span class="hint">Bấm vào một dòng để xem file gốc.</span>';$('chk2').innerHTML='';}};
 $('btnExport2').onclick=()=>exportMisa().catch(e=>{console.error(e);alert('Lỗi xuất file: '+e.message);});
 $('dateMode').value=store.get('dateMode','date');$('dateMode').onchange=()=>store.set('dateMode',$('dateMode').value);
+dropzone($('drop3'),$('file3'),readFile3);
+$('kvAdd').onclick=()=>kvRow();
+$('kvNC').addEventListener('change',()=>{kvNoiCapAuto('');kvCheck();});$('kvNC').addEventListener('blur',()=>kvNoiCapAuto(''));
+['kvKieu','kvKy'].forEach(i=>$(i).addEventListener('change',()=>{kvVis();ntShow(true);kvCheck();}));
+$('kvNgay').addEventListener('change',()=>{if(!$('kvSo').dataset.edited)$('kvSo').value=kvSoAuto();kvCheck();});$('kvSo').addEventListener('input',()=>{$('kvSo').dataset.edited='1';});
+$('kvGiongTT').addEventListener('change',()=>{if($('kvGiongTT').checked)$('kvNO').value=$('kvTT').value;});$('kvTT').addEventListener('input',()=>{if($('kvGiongTT').checked)$('kvNO').value=$('kvTT').value;});
+['kvTien','kvDG','ntGoc','ntKL','ntTien'].forEach(i=>{$(i).addEventListener('input',()=>ntShow(true));$(i).addEventListener('blur',()=>{const v=parseNum($(i).value);if(isFinite(v))$(i).value=fmt(v);ntShow(true);});});
+$('kvPT').addEventListener('input',()=>ntShow(true));$('ntThue').addEventListener('change',()=>ntShow(false));
+const ntMirror=()=>{const k=$('kvKieu').value;if(k==='TRONGOI'||k==='THANG'){$('ntTien').value=$('kvTien').value;ntShow(true);}};
+$('kvKieu').addEventListener('change',ntMirror);$('kvTien').addEventListener('input',ntMirror);$('kvTien').addEventListener('blur',ntMirror);
+$('t3').addEventListener('input',()=>kvCheck());$('t3').addEventListener('change',()=>kvCheck());
+$('btnKV').onclick=()=>{const {E}=kvCheck();if(E.length){alert('Chưa tạo được:\n- '+E.join('\n- '));return;}exportKV().catch(e=>alert('Lỗi: '+e.message));};
+$('btnNT').onclick=()=>{const {E}=kvCheck();if(E.length){alert('Chưa tạo được:\n- '+E.join('\n- '));return;}const t=num('ntTien');if(!isFinite(t)&&!confirm('Chưa có thù lao kỳ này. Vẫn tạo biên bản để trống số tiền?'))return;exportNT().catch(e=>alert('Lỗi: '+e.message));};
+$('kvSave').onclick=kvSave;$('kvOpen').onclick=()=>$('kvFile').click();$('kvFile').onchange=async()=>{const f=$('kvFile').files[0];$('kvFile').value='';if(f)try{await kvOpen(f);}catch(e){alert('File hồ sơ không hợp lệ.');}};
+$('kvReset').onclick=()=>{if(confirm('Xóa toàn bộ thông tin hợp đồng khoán việc đang nhập?'))kvReset();};
+kvReset();
 reset1();
 loadTemplate(b64ToBuf(TEMPLATE_B64),'Mẫu có sẵn (NHẬP KHẨU Bảng kê chi tiết)').catch(e=>{$('tplInfo').textContent='Lỗi mẫu có sẵn: '+e.message;});
 render2();
-window.__mmk={pdfRead,parseOrgText,parseReceiptHead,ocr,fileBitmap,canvasFrom,parseInvoiceText,parseCCCDText,parseInvoiceXML,docSo,parseNum,goodsFromLines,t2,getBK};
+window.__mmk={parseCCCDBack,kvData,pdfRead,parseOrgText,parseReceiptHead,ocr,fileBitmap,canvasFrom,parseInvoiceText,parseCCCDText,parseInvoiceXML,docSo,parseNum,goodsFromLines,t2,getBK};
 </script>
 </body>
 </html>
