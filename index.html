@@ -10735,6 +10735,16 @@ async function getOCR(log){
     tessLoading=Tesseract.createWorker('vie',1,{workerPath:TESS.worker,corePath:TESS.core,langPath:TESS.lang}).then(async w=>{await w.setParameters({preserve_interword_spaces:'1'});tessWorker=w;return w;}).catch(e=>{tessLoading=null;throw e;}); }
   return tessLoading;
 }
+async function ocrLines(src,psm='3',width){
+  const w=await getOCR();const scale=Math.max(1,Math.min(3,(width||1700)/src.width));const c=canvasFrom(src,{scale,gray:true});
+  await w.setParameters({tessedit_pageseg_mode:psm});const r=await w.recognize(c,{},{text:true,blocks:true});
+  const out=[];(r.data.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>out.push({text:l.text,bbox:l.bbox,words:(l.words||[]).map(x=>({text:x.text,bbox:x.bbox}))}))));
+  return {lines:out,scale,canvas:c};}
+async function ocrDigits(canvas,box){
+  const w=await getOCR();const pad=6;const x=Math.max(0,box.x0-pad),y=Math.max(0,box.y0-pad),W=Math.min(canvas.width-x,box.x1-box.x0+2*pad),Hh=Math.min(canvas.height-y,box.y1-box.y0+2*pad);
+  const c=document.createElement('canvas');const k=Math.max(2,Math.min(4,120/Hh));c.width=Math.round(W*k);c.height=Math.round(Hh*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(canvas,x,y,W,Hh,0,0,c.width,c.height);
+  await w.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:'0123456789/'});
+  try{const r=await w.recognize(c);return (r.data.text||'').trim();}finally{await w.setParameters({tessedit_char_whitelist:''});}}
 async function ocr(src,psm='6',log,width){
   const w=await getOCR(log);
   const scale=Math.max(1,Math.min(3,(width||(psm==='3'?1700:2200))/src.width));
@@ -11738,6 +11748,16 @@ function parseCCCDBack(t){const r={};const all=cleanLines(t).join('\n');
   if(!r.ngayCap&&r.noiCap){const d=all.match(/(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/);if(d)r.ngayCap=`${d[1]}/${d[2]}/${d[3]}`;}
   const ct=all.match(/n[ơo]i\s*c[ưu]\s*tr[úu][^:\n]*[:：]\s*(.+)/iu);if(ct)r.diaChi=ct[1].trim();
   return r;}
+function namTuCCCD(c){c=String(c||'').replace(/\D/g,'');if(c.length!==12)return 0;const cen={0:1900,1:1900,2:2000,3:2000,4:2100,5:2100}[c[3]];return cen?cen+ +c.slice(4,6):0;}
+async function cccdDOB(o,cccd){
+  const y0=namTuCCCD(cccd);const ok=v=>{const m=String(v).match(/(\d{2})\/(\d{2})\/(\d{4})/);if(!m)return '';const d=+m[1],mo=+m[2],y=+m[3];if(d<1||d>31||mo<1||mo>12)return '';if(y0&&y!==y0)return '';if(y<1920||y>new Date().getFullYear())return '';return `${m[1]}/${m[2]}/${m[3]}`;};
+  const crop=async(l,re)=>{const lab=l.words.filter(w=>re.test(w.text)).pop();const x0=lab?lab.bbox.x1:l.bbox.x0;return await ocrDigits(o.canvas,{x0,y0:l.bbox.y0,x1:l.bbox.x1,y1:l.bbox.y1});};
+  for(const l of o.lines){if(/sinh|birth|bi[rt]?h|date\s*of\s*b/i.test(l.text)){
+    const m=l.text.match(/(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/);if(m){const v=ok(`${m[1]}/${m[2]}/${m[3]}`);if(v)return {v};}
+    const v=ok(await crop(l,/sinh|birth|bi[rt]?h|of|date/i));if(v)return {v};}}
+  for(const l of o.lines){if(/gi[áa]\s*tr[ịi]|expiry|đến/i.test(l.text)){const t=await crop(l,/đến|den|expiry|tr[ịi]/i);const m=t.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+    if(m&&y0){return {v:`${m[1]}/${m[2]}/${y0}`,note:'ngày sinh suy từ hạn thẻ và số CCCD – kiểm tra lại'};}}}
+  if(y0)return {v:'',note:''};return {v:''};}
 function noiCapTheo(ngayCap,text){
   const m=String(ngayCap||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if(m){const k=+m[3]*10000+ +m[2]*100+ +m[1];
@@ -11759,11 +11779,12 @@ async function readFile3(file){
     const got=[];
     for(const s of srcs){const img=s.bmp||s.cv;
       if(img){const q=tryQR(img);const qr=q&&parseCCCDqr(q);if(qr){kvApply(qr);s._t='căn cước công dân';got.push('mã QR (chính xác)');continue;}}
-      const text=s.text||await ocr(img,'3',h=>line.innerHTML=h);s._t=text;
+      let o=null;if(!s.text){await getOCR(h=>line.innerHTML=h);o=await ocrLines(img,'3');}
+      const text=s.text||o.lines.map(l=>l.text).join('');s._t=text;
       const isBack=/đặc\s*điểm\s*nhân\s*dạng|personal\s*identification|ngón\s*trỏ|C[ỤU]C\s*TR[ƯU][ỞO]NG|B[ỘO]\s*C[ÔO]NG\s*AN|IDVNM/iu.test(text);
       const isFront=/c[aă]n\s*c[ưu][ớo]c|full\s*name|h[ọo]\s*v[àa]\s*t[êe]n|date\s*of\s*birth/iu.test(text);
       if(isFront){const r=parseCCCDText(text);const dob=text.match(/(sinh|birth|birf?h|of\s*bir)[^\d]{0,30}(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/iu);if(dob)r.ngaySinh=`${dob[2]}/${dob[3]}/${dob[4]}`;
-        else{const ds=[...text.matchAll(/(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/g)].map(m=>({s:`${m[1]}/${m[2]}/${m[3]}`,y:+m[3]})).filter(o=>o.y>1920&&o.y<=new Date().getFullYear()-14).sort((a,b)=>a.y-b.y);if(ds.length)r.ngaySinh=ds[0].s;}if(!r.ngaySinh&&img){const t2=await ocr(img,'6');const d2=t2.match(/(sinh|birth|birf?h|of\s*bir)[^\d]{0,30}(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/iu);if(d2)r.ngaySinh=`${d2[2]}/${d2[3]}/${d2[4]}`;const r2=parseCCCDText(t2);for(const k of ['ten','cccd','diaChi'])if(!r[k]&&r2[k])r[k]=r2[k];}
+        else{const ds=[...text.matchAll(/(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/g)].map(m=>({s:`${m[1]}/${m[2]}/${m[3]}`,y:+m[3]})).filter(o=>o.y>1920&&o.y<=new Date().getFullYear()-14).sort((a,b)=>a.y-b.y);if(ds.length)r.ngaySinh=ds[0].s;}if(o){const dob=await cccdDOB(o,r.cccd||$('kvCCCD').value);if(dob.v){r.ngaySinh=dob.v;if(dob.note)got.push(dob.note);}}
         kvApply(r);got.push('mặt trước');}
       if(isBack){const r=parseCCCDBack(text);kvApply({ngayCap:r.ngayCap,noiCap:r.noiCap,diaChi:$('kvTT').value?'':r.diaChi});got.push('mặt sau');}
     }
@@ -11842,7 +11863,7 @@ kvReset();
 reset1();
 loadTemplate(b64ToBuf(TEMPLATE_B64),'Mẫu có sẵn (NHẬP KHẨU Bảng kê chi tiết)').catch(e=>{$('tplInfo').textContent='Lỗi mẫu có sẵn: '+e.message;});
 render2();
-window.__mmk={parseCCCDBack,kvData,pdfRead,parseOrgText,parseReceiptHead,ocr,fileBitmap,canvasFrom,parseInvoiceText,parseCCCDText,parseInvoiceXML,docSo,parseNum,goodsFromLines,t2,getBK};
+window.__mmk={ocrLines,ocrDigits,parseCCCDBack,kvData,pdfRead,parseOrgText,parseReceiptHead,ocr,fileBitmap,canvasFrom,parseInvoiceText,parseCCCDText,parseInvoiceXML,docSo,parseNum,goodsFromLines,t2,getBK};
 </script>
 </body>
 </html>
