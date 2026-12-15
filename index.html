@@ -10745,6 +10745,28 @@ async function ocrDigits(canvas,box){
   const c=document.createElement('canvas');const k=Math.max(2,Math.min(4,120/Hh));c.width=Math.round(W*k);c.height=Math.round(Hh*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(canvas,x,y,W,Hh,0,0,c.width,c.height);
   await w.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:'0123456789/'});
   try{const r=await w.recognize(c);return (r.data.text||'').trim();}finally{await w.setParameters({tessedit_char_whitelist:''});}}
+async function ocrCrop(canvas,box,psm='7'){
+  const w=await getOCR();const pad=6;const x=Math.max(0,Math.round(box.x0-pad)),y=Math.max(0,Math.round(box.y0-pad)),W=Math.min(canvas.width-x,Math.round(box.x1-box.x0+2*pad)),Hh=Math.min(canvas.height-y,Math.round(box.y1-box.y0+2*pad));
+  if(W<10||Hh<6)return '';const c=document.createElement('canvas');const k=Math.max(1.5,Math.min(4,110/Hh));c.width=Math.round(W*k);c.height=Math.round(Hh*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(canvas,x,y,W,Hh,0,0,c.width,c.height);
+  await w.setParameters({tessedit_pageseg_mode:psm});const r=await w.recognize(c);return (r.data.text||'').replace(/\s+/g,' ').trim();}
+async function cccdAddr(o){
+  const L=o.lines;const i=L.findIndex(l=>/th[ưu][ờo]ng\s*tr[úu]|resid|c[ưu]\s*tr[úu]/iu.test(l.text));if(i<0)return '';
+  const l=L[i],ws=l.words;const iN=ws.findIndex(w=>/^n[ơo]i$/iu.test(w.text));const colX=iN>=0?ws[iN].bbox.x0:l.bbox.x0;
+  const span=list=>list.length?{x0:Math.min(...list.map(w=>w.bbox.x0)),y0:Math.min(...list.map(w=>w.bbox.y0)),x1:Math.max(...list.map(w=>w.bbox.x1)),y1:Math.max(...list.map(w=>w.bbox.y1))}:null;
+  const parts=[];
+  const ri=ws.findIndex(w=>/resid|tr[úu]:|tr[úu]$/iu.test(w.text)&&w.bbox.x0>=colX-5);
+  if(ri>=0){const w=ws[ri];let xs=w.bbox.x1;const m=w.text.match(/^.*?resid[a-zA-Z]*[^\p{L}]*/u);if(m&&m[0].length<w.text.length)xs=w.bbox.x0+(w.bbox.x1-w.bbox.x0)*m[0].length/w.text.length;
+    const rest=ws.slice(ri+1);const box=span([w,...rest]);if(box&&box.x1-xs>20)parts.push(await ocrCrop(o.canvas,{x0:Math.max(w.bbox.x0,xs-60),y0:box.y0,x1:Math.min(o.canvas.width,box.x1+40),y1:box.y1}));}
+  for(let k=i+1;k<Math.min(L.length,i+3);k++){const n=L[k];if(/đặc\s*điểm|nhân\s*dạng|personal|ngón/iu.test(n.text))break;
+    const vw=n.words.filter(w=>w.bbox.x0>=colX-12&&/\p{L}{2}|\d/u.test(w.text));const box=span(vw);if(!box)continue;box.x1=Math.min(o.canvas.width,box.x1+40);
+    parts.push(await ocrCrop(o.canvas,box));}
+  const clean=t=>{let x=String(t||'').replace(/[|_~`'"“”‘’©®°›‹<>{}\[\];]/g,' ').replace(/\s+/g,' ').trim();
+    x=x.replace(/^.*?resid[a-z]*\s*[:.]?\s*/iu,'').replace(/^.*?th[ưu][ờo]ng\s*tr[úu]\s*[:.\/]?\s*(place\s*of\s*\S*)?\s*/iu,'');
+    x=x.replace(/\bT[^h\sô]ôn\b/gu,'Thôn');
+    x=x.replace(/^.*?\d{2}\s*\/\s*\d{2}\s*\/\s*\d{4}\s*/,'');const tk=x.split(' ');while(tk.length&&!/^\p{Lu}[\p{Ll}\d]*,?$|^\d+[\w\/-]*,?$/u.test(tk[0]))tk.shift();
+    return tk.join(' ').replace(/[^\p{L}\d,./\- ]/gu,' ').replace(/\s+/g,' ').replace(/[\s,.\-]+$/,'').trim();};
+  const out=parts.map(clean).filter(t=>/\p{L}{2}/u.test(t));
+  return out.join(', ').replace(/\s*,\s*/g,', ').replace(/(,\s*)+/g,', ');}
 async function ocr(src,psm='6',log,width){
   const w=await getOCR(log);
   const scale=Math.max(1,Math.min(3,(width||(psm==='3'?1700:2200))/src.width));
@@ -11121,10 +11143,11 @@ async function readFile1(file){
       const q=tryQR(bmp);const qr=q&&parseCCCDqr(q);
       if(qr){applySeller(qr);line.innerHTML=`✓ ${esc(file.name)}: đọc <b>mã QR CCCD</b> (chính xác).`;return;}
       line.innerHTML=`<span class="spin"></span>${esc(file.name)}: đang nhận dạng chữ…`;
-      let text=await ocr(bmp,'3',s=>line.innerHTML=s);
+      await getOCR(s=>line.innerHTML=s);const o=await ocrLines(bmp,'3');let text=o.lines.map(l=>l.text).join('');
       const isDoc=/c[aă]n\s*c[ưu][ớo]c|citizen|identity|full\s*name|h[ọo]\s*v[àa]\s*t[êe]n|giấy\s*chứng\s*nhận\s*đăng\s*ký/i.test(text);
       if(!isDoc){line.innerHTML=`<span class="spin"></span>${esc(file.name)}: đang đọc bảng hàng…`;text=await ocr(bmp,'6');}
-      await handleText1(text,file.name,line);
+      const kind=await handleText1(text,file.name,line);
+      if(kind==='CCCD'){const ad=await cccdAddr(o);if(ad&&ad.split(' ').length>=3)setAuto('nbDiaChi',ad);check1();}
       return;}
     line.innerHTML=`⚠ ${esc(file.name)}: định dạng chưa hỗ trợ.`;
   }catch(e){console.error(e);line.innerHTML=`✕ ${esc(file.name)}: ${esc(/fetch|network|load/i.test(e.message||e)?'không tải được bộ nhận dạng chữ (cần Internet lần đầu).':(e.message||e))}`;}
@@ -11784,7 +11807,7 @@ async function readFile3(file){
       const isBack=/đặc\s*điểm\s*nhân\s*dạng|personal\s*identification|ngón\s*trỏ|C[ỤU]C\s*TR[ƯU][ỞO]NG|B[ỘO]\s*C[ÔO]NG\s*AN|IDVNM/iu.test(text);
       const isFront=/c[aă]n\s*c[ưu][ớo]c|full\s*name|h[ọo]\s*v[àa]\s*t[êe]n|date\s*of\s*birth/iu.test(text);
       if(isFront){const r=parseCCCDText(text);const dob=text.match(/(sinh|birth|birf?h|of\s*bir)[^\d]{0,30}(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/iu);if(dob)r.ngaySinh=`${dob[2]}/${dob[3]}/${dob[4]}`;
-        else{const ds=[...text.matchAll(/(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/g)].map(m=>({s:`${m[1]}/${m[2]}/${m[3]}`,y:+m[3]})).filter(o=>o.y>1920&&o.y<=new Date().getFullYear()-14).sort((a,b)=>a.y-b.y);if(ds.length)r.ngaySinh=ds[0].s;}if(o){const dob=await cccdDOB(o,r.cccd||$('kvCCCD').value);if(dob.v){r.ngaySinh=dob.v;if(dob.note)got.push(dob.note);}}
+        else{const ds=[...text.matchAll(/(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/g)].map(m=>({s:`${m[1]}/${m[2]}/${m[3]}`,y:+m[3]})).filter(o=>o.y>1920&&o.y<=new Date().getFullYear()-14).sort((a,b)=>a.y-b.y);if(ds.length)r.ngaySinh=ds[0].s;}if(o){const ad=await cccdAddr(o);if(ad&&ad.split(' ').length>=3)r.diaChi=ad;const dob=await cccdDOB(o,r.cccd||$('kvCCCD').value);if(dob.v){r.ngaySinh=dob.v;if(dob.note)got.push(dob.note);}}
         kvApply(r);got.push('mặt trước');}
       if(isBack){const r=parseCCCDBack(text);kvApply({ngayCap:r.ngayCap,noiCap:r.noiCap,diaChi:$('kvTT').value?'':r.diaChi});got.push('mặt sau');}
     }
