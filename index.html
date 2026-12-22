@@ -113,7 +113,7 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
 <nav>
   <button class="on" data-tab="t1">1. Bảng kê thu mua không có hóa đơn</button>
   <button data-tab="t2">2. Tổng hợp hóa đơn → nhập khẩu MISA</button>
-  <button data-tab="t3">3. Hợp đồng khoán việc</button>
+  <button data-tab="t3">3. Hợp đồng khoán việc/môi giới</button>
 </nav>
 <main>
 <!-- ================= TAB 1 ================= -->
@@ -338,14 +338,14 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
 <p><b>Hợp đồng môi giới (cộng tác viên giới thiệu khách – sale hãng, gara…)</b></p>
 <ol>
 <li>Bấm nút <b>Hợp đồng môi giới</b> ở đầu trang. Đọc CCCD và nhập thông tin Bên B như trên.</li>
-<li><b>Mức hoa hồng</b> theo thông báo chi giới thiệu: <b>tối đa 5%</b> khi CTV chỉ định mang xe tới, Sale MMK không mất nhiều thời gian tư vấn; <b>2%</b> khi Sale MMK phải tư vấn. Sửa được tỷ lệ và cơ sở tính (mặc định: doanh thu đơn hàng chưa thuế GTGT, khách đã thanh toán đủ).</li>
+<li><b>Mức hoa hồng</b> theo thông báo chi giới thiệu: <b>tối đa 5%</b> khi CTV chỉ định mang xe tới, Sale MMK không mất nhiều thời gian tư vấn; <b>2%</b> khi Sale MMK phải tư vấn. Sửa được tỷ lệ và cơ sở tính (mặc định: doanh số đơn hàng thực tế khách hàng đã thanh toán đủ cho MMK).</li>
 <li>Bấm <b>Tải Hợp đồng môi giới (Word)</b> – số dạng 2212/2026/HĐMG-MMK.</li>
-<li>Mỗi kỳ đối soát: nhập <b>danh sách đơn hàng</b> giới thiệu thành công (ngày, số đơn, khách hàng/biển số, doanh thu, mức 5%/2%, Sale phụ trách). Tool tính hoa hồng từng đơn, tổng, <b>thuế TNCN 10%</b> khi chi trả từ 5.000.000 VNĐ/lần trở lên, <b>thực nhận = tổng hoa hồng − thuế TNCN</b>.</li>
+<li>Mỗi kỳ đối soát: nhập <b>danh sách đơn hàng</b> giới thiệu thành công (ngày, số đơn, khách hàng/biển số, doanh số, mức 5%/2%, Sale phụ trách). Tool tính hoa hồng từng đơn, tổng, <b>thuế TNCN 10%</b> khi chi trả từ 5.000.000 VNĐ/lần trở lên, <b>thực nhận = tổng hoa hồng − thuế TNCN</b>.</li>
 <li>Sale phụ trách phải gửi đủ thông tin CTV và <b>ảnh chụp hội thoại trao đổi với CTV</b> cho từng đơn để kèm biên bản. Bấm <b>Tải Biên bản xác nhận hoa hồng (Word)</b>: ngày để trống, ký 3 bên (CTV, Sale phụ trách xác nhận, đại diện công ty). Công ty chi bằng chuyển khoản từ tài khoản công ty.</li>
 </ol></details>
 <div class="modebar" id="kvMode">
   <button class="on" data-m="kv"><b>Hợp đồng khoán việc</b><span>Thuê cá nhân làm một công việc, nghiệm thu theo kết quả</span></button>
-  <button data-m="mg"><b>Hợp đồng môi giới</b><span>CTV giới thiệu khách, hoa hồng % trên doanh thu đơn hàng</span></button>
+  <button data-m="mg"><b>Hợp đồng môi giới</b><span>CTV giới thiệu khách, hoa hồng % trên doanh số đơn hàng</span></button>
 </div>
 <div class="grid2">
 <div>
@@ -415,7 +415,7 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
       <div class="f"><label>Mức 1: CTV chỉ định mang xe tới, Sale không phải tư vấn nhiều (%)</label><input id="mgPT1" class="num" value="5"></div>
       <div class="f"><label>Mức 2: Sale MMK phải tư vấn (%)</label><input id="mgPT2" class="num" value="2"></div>
     </div>
-    <div class="row"><div class="f"><label>Cơ sở tính hoa hồng</label><input id="mgCoSo" value="doanh thu đơn hàng thực tế khách hàng đã thanh toán đủ cho Bên A (sau chiết khấu, giảm giá; không bao gồm thuế GTGT)"></div></div>
+    <div class="row"><div class="f"><label>Cơ sở tính hoa hồng</label><input id="mgCoSo" value="doanh số đơn hàng thực tế khách hàng đã thanh toán đủ cho Bên A"></div></div>
     <div class="row">
       <div class="f"><label>Đối soát, chi trả</label><select id="mgKy"><option value="THANG">Hàng tháng</option><option value="DON">Theo từng đơn hàng</option></select></div>
       <div class="f mgKy-THANG"><label>Ngày chi trả hàng tháng</label><input id="mgNgayTT" class="num" value="10"></div>
@@ -424,9 +424,9 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
     </div>
   </div>
   <div class="card mgOnly"><h2><span class="n">4</span>Đơn hàng giới thiệu thành công (kỳ đối soát)</h2>
-    <table class="t" id="mgTable"><thead><tr><th style="width:12%">Ngày</th><th style="width:13%">Số đơn / HĐ</th><th style="width:20%">Khách hàng / Biển số</th><th style="width:15%">Doanh thu tính HH</th><th style="width:9%">Mức</th><th style="width:13%">Sale phụ trách</th><th style="width:14%">Hoa hồng</th><th></th></tr></thead><tbody></tbody></table>
+    <table class="t" id="mgTable"><thead><tr><th style="width:12%">Ngày</th><th style="width:13%">Số đơn / HĐ</th><th style="width:20%">Khách hàng / Biển số</th><th style="width:15%">Doanh số tính HH</th><th style="width:9%">Mức</th><th style="width:13%">Sale phụ trách</th><th style="width:14%">Hoa hồng</th><th></th></tr></thead><tbody></tbody></table>
     <div class="actions" style="margin-top:8px"><button class="b sm" id="mgAdd">+ Thêm đơn</button></div>
-    <div class="tot">Doanh thu: <b id="mgDT" style="font-size:15px">0</b> · Tổng hoa hồng: <b id="mgHH">0</b></div>
+    <div class="tot">Doanh số: <b id="mgDT" style="font-size:15px">0</b> · Tổng hoa hồng: <b id="mgHH">0</b></div>
   </div>
 </div>
 <div class="sticky">
@@ -11806,7 +11806,7 @@ async function exportNT(){
 /* ---- HỢP ĐỒNG MÔI GIỚI ---- */
 const isMG=()=>$('t3').classList.contains('mg');
 const MG_FIELDS=['mgPT1','mgPT2','mgCoSo','mgKy','mgNgayTT','mgSoNgay','mgThoiHan','xnKy','xnSo'];
-const MG_DEF={mgPT1:'5',mgPT2:'2',mgCoSo:'doanh thu đơn hàng thực tế khách hàng đã thanh toán đủ cho Bên A (sau chiết khấu, giảm giá; không bao gồm thuế GTGT)',mgKy:'THANG',mgNgayTT:'10',mgSoNgay:'05',mgThoiHan:'12',xnKy:'',xnSo:''};
+const MG_DEF={mgPT1:'5',mgPT2:'2',mgCoSo:'doanh số đơn hàng thực tế khách hàng đã thanh toán đủ cho Bên A',mgKy:'THANG',mgNgayTT:'10',mgSoNgay:'05',mgThoiHan:'12',xnKy:'',xnSo:''};
 function mgRow(r={}){const tr=document.createElement('tr');
   tr.innerHTML=`<td><input type="date" class="mg-ngay"></td><td><input class="mg-so"></td><td><input class="mg-kh"></td><td class="num"><input class="mg-dt num"></td><td><select class="mg-muc"><option value="1"></option><option value="2"></option></select></td><td><input class="mg-sale"></td><td class="num"><input class="mg-hh num" readonly tabindex="-1" style="background:#f6f5f1"></td><td><button class="b sm">✕</button></td>`;
   const q=c=>tr.querySelector(c);q('.mg-ngay').value=r.ngay||'';q('.mg-so').value=r.so||'';q('.mg-kh').value=r.kh||'';q('.mg-dt').value=isFinite(parseNum(r.dt))?fmt(parseNum(r.dt)):'';q('.mg-muc').value=r.muc||'1';q('.mg-sale').value=r.sale||'';
@@ -11855,9 +11855,9 @@ async function exportMG(){
     P('2.2. Đơn hàng được tính hoa hồng là đơn hàng đã được Bên A thực hiện, bàn giao cho khách hàng và khách hàng đã thanh toán đủ cho Bên A. Đơn hàng bị hủy, trả lại, hoàn tiền hoặc chưa thanh toán đủ thì chưa được tính hoa hồng; trường hợp đã chi trả, Bên A được khấu trừ vào kỳ chi trả sau hoặc yêu cầu Bên B hoàn trả.')+
     P('2.3. Việc ghi nhận khách hàng do Bên B giới thiệu và mức hoa hồng áp dụng cho từng đơn hàng được Bên A xác định căn cứ hồ sơ ghi nhận của nhân viên kinh doanh phụ trách, bảo đảm khách quan, minh bạch.')+
     H('ĐIỀU 3. MỨC HOA HỒNG')+
-    P(`3.1. Hoa hồng được tính trên ${coSo} (sau đây gọi là "doanh thu đơn hàng"), tối đa không quá ${p1}% doanh thu đơn hàng, cụ thể:`)+
-    P(`a) Mức ${p1}% doanh thu đơn hàng: khi Bên B chỉ định khách hàng mang xe tới Bên A, khách hàng đã có quyết định sử dụng dịch vụ mà nhân viên kinh doanh của Bên A không phải mất nhiều thời gian tư vấn;`,{ind:360})+
-    P(`b) Mức ${p2}% doanh thu đơn hàng: khi nhân viên kinh doanh của Bên A phải trực tiếp tư vấn để khách hàng quyết định sử dụng dịch vụ.`,{ind:360})+
+    P(`3.1. Hoa hồng được tính trên ${coSo} (sau đây gọi là "doanh số đơn hàng"), tối đa không quá ${p1}% doanh số đơn hàng, cụ thể:`)+
+    P(`a) Mức ${p1}% doanh số đơn hàng: khi Bên B chỉ định khách hàng mang xe tới Bên A, khách hàng đã có quyết định sử dụng dịch vụ mà nhân viên kinh doanh của Bên A không phải mất nhiều thời gian tư vấn;`,{ind:360})+
+    P(`b) Mức ${p2}% doanh số đơn hàng: khi nhân viên kinh doanh của Bên A phải trực tiếp tư vấn để khách hàng quyết định sử dụng dịch vụ.`,{ind:360})+
     P(`3.2. Hoa hồng là thu nhập trước thuế thu nhập cá nhân (TNCN). Bên A thực hiện khấu trừ thuế TNCN của Bên B tại nguồn (mức 10% đối với khoản chi trả từ ${KV.nguongTNCNText} trở lên hoặc theo quy định hiện hành). Số tiền thực nhận của Bên B = Tổng hoa hồng − Thuế TNCN.`)+
     P('3.3. Ngoài hoa hồng nêu trên, Bên A không có nghĩa vụ chi trả thêm bất kỳ khoản chi phí nào khác cho Bên B (đi lại, liên lạc, tiếp khách…), trừ khi có thỏa thuận khác bằng văn bản.')+
     H('ĐIỀU 4. ĐỐI SOÁT VÀ THANH TOÁN')+
@@ -11887,13 +11887,13 @@ async function exportMG(){
 async function exportXN(){
   const x=kvData();const [y,m,d]=x.ngay.split('-');const yy=String(new Date().getFullYear());const {R,dt,hh}=mgCalc(false);const thue=$('xnThue').checked?Math.round(hh*0.1):0;
   const ky=$('xnKy').value.trim(),so=$('xnSo').value.trim();const vn=s=>s?isoToVN(s):'';
-  const tbl=wtbl([{head:true,cells:['STT','Ngày','Số đơn hàng / HĐ','Khách hàng / Biển số xe','Doanh thu tính hoa hồng (VNĐ)','Tỷ lệ','Hoa hồng (VNĐ)','Sale phụ trách'].map(t=>({t}))},
+  const tbl=wtbl([{head:true,cells:['STT','Ngày','Số đơn hàng / HĐ','Khách hàng / Biển số xe','Doanh số tính hoa hồng (VNĐ)','Tỷ lệ','Hoa hồng (VNĐ)','Sale phụ trách'].map(t=>({t}))},
     ...R.map((r,i)=>({cells:[{t:i+1,al:'center'},{t:vn(r.ngay),al:'center'},{t:r.so,al:'center'},{t:r.kh},{t:fmt(r.dt),al:'right'},{t:fmtQ(r.pt)+'%',al:'center'},{t:fmt(r.hh),al:'right'},{t:r.sale}]})),
     {cells:[{t:'TỔNG CỘNG',b:true,al:'center',span:4},{t:fmt(dt),b:true,al:'right'},{t:''},{t:fmt(hh),b:true,al:'right'},{t:''}]}],[450,1150,1100,1954,1500,650,1400,1150]);
   const b=kvHeader(`${KV.noiKy}, ngày …. tháng …. năm ${yy}`)+
     wp(wr('BIÊN BẢN XÁC NHẬN HOA HỒNG MÔI GIỚI',{b:true,sz:30}),{al:'center',before:240,after:0})+wp(wr(`Số: ${so||'…'}/${yy}/BBHH-${KV.kyHieu}`,{i:true}),{al:'center',after:160})+
     wp(wr(`- Căn cứ Hợp đồng môi giới số ${x.so} ký ngày ${d}/${m}/${y} giữa hai Bên;`,{i:true}),{after:0})+
-    wp(wr('- Căn cứ hồ sơ ghi nhận khách hàng của nhân viên kinh doanh phụ trách và số liệu doanh thu đơn hàng thực tế.',{i:true}))+
+    wp(wr('- Căn cứ hồ sơ ghi nhận khách hàng của nhân viên kinh doanh phụ trách và số liệu doanh số đơn hàng thực tế.',{i:true}))+
     P(`Hôm nay, ngày …. tháng …. năm ${yy}, tại văn phòng ${MMK.ten}, chúng tôi gồm có:`)+
     benA('BÊN A: BÊN SỬ DỤNG DỊCH VỤ MÔI GIỚI',x)+benB('BÊN B: BÊN MÔI GIỚI (CỘNG TÁC VIÊN)',x,false)+
     P('Hai Bên cùng đối soát và thống nhất xác nhận hoa hồng môi giới với các nội dung sau:',{before:80})+
