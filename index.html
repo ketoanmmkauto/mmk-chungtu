@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MMK – Công cụ chứng từ thanh toán</title>
+<title>MMK – Công cụ lập hồ sơ chứng từ Mua hàng - Bán hàng</title>
 <style>
 :root{--ink:#14213D;--paper:#F7F6F2;--acc:#B8500F;--line:#d9d6cc;--muted:#6b6f7a;--ok:#1f7a4d;--warn:#b7791f;--err:#b42318;--auto:#fff4c2}
 *{box-sizing:border-box}
@@ -81,6 +81,7 @@ details.help li{margin:4px 0}details.help p{margin:10px 0 4px}details.help ul{ma
 .modebar button b{display:block;font-size:15px}.modebar button span{font-size:12px;color:var(--muted)}
 .modebar button.on{border-color:var(--acc);background:#fff7ef}
 body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!important}
+#t4.ct .cnOnly{display:none!important}#t4:not(.ct) .ctOnly{display:none!important}#bhTable textarea{width:100%;box-sizing:border-box;font:inherit;padding:5px 6px;border:1px solid #cfcac0;border-radius:6px;resize:vertical}#bhTable td input{padding:5px 6px}
 #t3.mg .kvOnly{display:none!important}#t3:not(.mg) .mgOnly{display:none!important}
 #mgTable td input{padding:5px 6px}#mgTable td select{padding:5px 4px}
 /* ---- print ---- */
@@ -107,13 +108,14 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
 <body>
 <header>
   <img src="data:image/png;base64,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" alt="MMK">
-  <h1>Công cụ chứng từ thanh toán</h1>
-  <span class="priv">Dữ liệu chỉ xử lý trên máy này, không gửi đi đâu.</span>
+  <h1>Công cụ lập hồ sơ chứng từ Mua hàng - Bán hàng</h1>
+  <span class="priv">Dữ liệu nội bộ thuộc sở hữu của MMK, không chia sẻ ra bên ngoài nếu không được phép.</span>
 </header>
 <nav>
-  <button class="on" data-tab="t1">1. Bảng kê thu mua không có hóa đơn</button>
-  <button data-tab="t2">2. Tổng hợp hóa đơn → nhập khẩu MISA</button>
-  <button data-tab="t3">3. Hợp đồng khoán việc/môi giới</button>
+  <button class="on" data-tab="t1">1. Lập chứng từ mua hàng</button>
+  <button data-tab="t3">2. Hợp đồng khoán việc/môi giới</button>
+  <button data-tab="t4">3. Hợp đồng bán hàng – dịch vụ</button>
+  <button data-tab="t2">4. Tổng hợp hóa đơn → nhập khẩu MISA</button>
 </nav>
 <main>
 <!-- ================= TAB 1 ================= -->
@@ -155,7 +157,7 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
 </ol>
 <p><b>D. Đưa vào đề nghị thanh toán</b></p>
 <ol>
-<li>Bấm <b>Chuyển sang Tổng hợp DNTT</b>: bảng kê thành một dòng trong file nhập khẩu MISA ở tab 2 (số bảng kê làm số hóa đơn, thuế bằng 0, ảnh giấy tờ đi kèm).</li>
+<li>Bấm <b>Chuyển sang Tổng hợp DNTT</b>: bảng kê thành một dòng trong file nhập khẩu MISA ở mục 4 (số bảng kê làm số hóa đơn, thuế bằng 0, ảnh giấy tờ đi kèm).</li>
 <li>Đính kèm bảng kê, hợp đồng, biên bản đã ký vào đề nghị thanh toán trên MISA AMIS Quy trình.</li>
 <li>Bấm <b>Làm mới</b> trước khi lập bảng kê tiếp theo.</li>
 </ol>
@@ -168,7 +170,7 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
 <li><b>Hàng hóa:</b> nhập <b>đơn giá chưa thuế</b> và chọn <b>thuế suất GTGT</b> (10%, 8%, 5%, 0%, KCT). Tool tính tiền thuế và tổng thanh toán.</li>
 <li><b>Mua hàng hóa thông thường:</b> hợp đồng để trống <b>thời hạn thanh toán</b> và <b>thời gian bảo hành</b> để điền tay.</li>
 <li><b>Thu lại phụ kiện zin:</b> chọn loại "Mua lại phụ tùng zin", tool tự tick <b>cấn trừ</b> vào đơn hàng của khách tại MMK; nhập giá trị đơn hàng, tiền đặt cọc rồi tải thêm <b>Biên bản cấn trừ công nợ</b>.</li>
-<li>Người đại diện, chức vụ bên bán in theo ô đã nhập; bên MMK và giấy ủy quyền hai bên để trống điền tay. Khi nhận hóa đơn, dùng <b>Chức năng 2</b> để tạo file nhập khẩu đề nghị thanh toán.</li>
+<li>Người đại diện, chức vụ bên bán in theo ô đã nhập; bên MMK và giấy ủy quyền hai bên để trống điền tay. Khi nhận hóa đơn, dùng <b>mục 4 (Tổng hợp hóa đơn)</b> để tạo file nhập khẩu đề nghị thanh toán.</li>
 </ol>
 </details>
 <div class="modebar" id="modeBar">
@@ -467,6 +469,111 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
   </div>
   <div class="card"><h2>Hồ sơ</h2>
     <div class="actions"><button class="b" id="kvSave">Lưu hồ sơ (.json)</button><button class="b" id="kvOpen">Mở hồ sơ…</button><input type="file" id="kvFile" accept=".json" hidden><button class="b" id="kvReset">Làm mới</button></div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="tab" id="t4">
+<details class="help"><summary>Hướng dẫn sử dụng (Hợp đồng dịch vụ – bán hàng, Phụ lục 01, Biên bản nghiệm thu và bàn giao)</summary>
+<p><b>Khi nào dùng:</b> bán hàng hóa, lắp đặt, nâng cấp xe cho khách <b>cá nhân</b> hoặc <b>công ty</b> cần hợp đồng.</p>
+<ol>
+<li>Chọn loại khách: <b>Cá nhân</b> hoặc <b>Công ty</b>. Với khách công ty, khi đọc được MST từ ảnh/PDF, tool <b>ưu tiên tra cứu MST</b> để lấy tên, địa chỉ chính xác (ảnh mờ vẫn đúng); không có Internet thì giữ thông tin đọc từ file.</li>
+<li><b>Đọc file:</b> kéo thả <b>báo giá</b> (ảnh/PDF in từ KiotViet, file Excel) – tool điền Phụ lục hàng hóa, mã đơn hàng, SĐT, biển số xe, tổng tiền; <b>CCCD</b> mặt trước, mặt sau (ảnh/PDF) cho khách cá nhân; <b>giấy ĐK doanh nghiệp</b> hoặc ảnh tra cứu MST cho khách công ty. Khách công ty chỉ cần nhập MST rồi bấm <b>Tra cứu MST</b>. Ô nền vàng phải soát lại.</li>
+<li><b>Phụ lục 01:</b> sửa, thêm, xóa dòng được; cột <b>Bảo hành</b> ghi thời hạn từng hạng mục (nếu có). Mặc định <b>giá báo giá đã gồm VAT</b>: tool tách ngược đơn giá chưa thuế và thuế GTGT (8% đến hết 31/12/2026, từ 2027 tự chuyển 10%, sửa được) để tổng hợp đồng bằng đúng tổng thanh toán trên báo giá. Bỏ tick nếu giá báo giá chưa gồm VAT.</li>
+<li><b>Thanh toán:</b> <b>đặt cọc theo %</b> (đợt 1 khi ký hợp đồng, đợt 2 sau khi lắp đặt xong) hoặc <b>thanh toán 1 lần</b> sau khi hoàn thành lắp đặt. Tiền cọc tự tính, sửa được.</li>
+<li><b>Số hợp đồng</b> tự sinh dạng 2412-001/2026/HĐDV-MMK, số thứ tự tăng mỗi lần tải hợp đồng <b>trên máy này</b>; nhiều người cùng lập trong ngày thì kiểm tra trùng số. Biên bản lấy cùng số, đuôi BBNT.</li>
+<li>Bấm <b>Tải Hợp đồng + Phụ lục (Word)</b>. Khi giao xe, bấm <b>Tải Biên bản nghiệm thu và bàn giao (Word)</b> – ngày biên bản để trống điền tay. Bấm <b>Lưu hồ sơ</b> để lần sau mở lại lập biên bản, không phải nhập lại.</li>
+</ol></details>
+<div class="modebar" id="bhMode">
+  <button class="on" data-m="cn"><b>Khách cá nhân</b><span>Đọc CCCD (ảnh/PDF)</span></button>
+  <button data-m="ct"><b>Khách công ty</b><span>Đọc giấy ĐKDN, tra cứu MST</span></button>
+</div>
+<div class="grid2">
+<div>
+  <div class="card"><h2><span class="n">1</span>Thông tin hợp đồng</h2>
+    <div class="row">
+      <div class="f"><label>Ngày ký hợp đồng</label><input id="bhNgay" type="date"></div>
+      <div class="f" style="flex:1.4"><label>Số hợp đồng</label><input id="bhSo"></div>
+    </div>
+    <div class="row"><div class="f"><label>Về việc cung cấp dịch vụ</label><input id="bhVe" value="lắp đặt và yêu cầu nâng cấp xe"></div></div>
+    <div class="row">
+      <div class="f"><label>Người đại diện Bên A</label><input id="bhDaiDien"></div>
+      <div class="f"><label>Chức danh</label><input id="bhChucVu"></div>
+    </div>
+  </div>
+  <div class="card"><h2><span class="n">2</span>Bên B – Khách hàng</h2>
+    <div class="cnOnly">
+      <div class="row">
+        <div class="f" style="flex:2"><label>Họ và tên</label><input id="bhTen"></div>
+        <div class="f"><label>Ngày sinh</label><input id="bhNS" placeholder="dd/mm/yyyy"></div>
+      </div>
+      <div class="row">
+        <div class="f"><label>Số CCCD</label><input id="bhCCCD" inputmode="numeric"></div>
+        <div class="f"><label>Ngày cấp</label><input id="bhNC" placeholder="dd/mm/yyyy"></div>
+        <div class="f" style="flex:2"><label>Nơi cấp</label><input id="bhNoiCap"></div>
+      </div>
+      <div class="row"><div class="f"><label>Địa chỉ</label><input id="bhDC"></div></div>
+    </div>
+    <div class="ctOnly">
+      <div class="row">
+        <div class="f"><label>Mã số thuế</label><input id="bhMST" inputmode="numeric"></div>
+        <div class="f" style="flex:0 0 auto;align-self:flex-end"><button class="b" id="bhBtnMST">Tra cứu MST</button></div>
+      </div>
+      <div id="bhMstMsg" class="hint" style="margin:-4px 0 8px"></div>
+      <div class="row"><div class="f"><label>Tên công ty</label><input id="bhCtTen"></div></div>
+      <div class="row"><div class="f"><label>Địa chỉ</label><input id="bhCtDC"></div></div>
+      <div class="row">
+        <div class="f"><label>Người đại diện (để trống: không ghi)</label><input id="bhCtDaiDien"></div>
+        <div class="f"><label>Chức vụ</label><input id="bhCtChucVu"></div>
+      </div>
+      <div class="row"><div class="f"><label>Email</label><input id="bhEmail"></div></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>Số điện thoại</label><input id="bhSDT"></div>
+      <div class="f"><label>Xe / biển số (nếu có)</label><input id="bhXe" placeholder="VD: Lexus LX600 – 60B-667.77"></div>
+      <div class="f"><label>Số báo giá / đơn hàng</label><input id="bhMaDon"></div>
+    </div>
+  </div>
+  <div class="card"><h2><span class="n">3</span>Phụ lục 01 – Hàng hóa, dịch vụ</h2>
+    <table class="t" id="bhTable"><thead><tr><th style="width:40%">Tên hàng hóa, dịch vụ</th><th style="width:8%">ĐVT</th><th style="width:8%">SL</th><th style="width:15%">Đơn giá (báo giá)</th><th style="width:15%">Thành tiền</th><th style="width:11%">Bảo hành</th><th></th></tr></thead><tbody></tbody></table>
+    <div class="actions" style="margin-top:8px"><button class="b sm" id="bhAdd">+ Thêm dòng</button></div>
+    <div class="row" style="margin-top:8px">
+      <div class="f" style="flex:2"><label><input type="checkbox" id="bhGomVAT" checked style="width:auto"> Giá trên báo giá <b>đã gồm VAT</b> (tách ngược)</label></div>
+      <div class="f"><label>Thuế suất GTGT</label><select id="bhVAT"><option value="8">8%</option><option value="10">10%</option><option value="5">5%</option><option value="0">0%</option></select></div>
+      <div class="f"><label>Chiết khấu (đồng)</label><input id="bhCK" class="num"></div>
+    </div>
+    <div class="tot" id="bhTot"></div>
+  </div>
+  <div class="card"><h2><span class="n">4</span>Thanh toán, thời gian, bảo hành</h2>
+    <div class="radios"><label><input type="radio" name="bhTT" value="COC" checked> Đặt cọc theo %</label><label><input type="radio" name="bhTT" value="MOTLAN"> Thanh toán 1 lần khi hoàn thành lắp đặt</label></div>
+    <div class="row bhCoc">
+      <div class="f"><label>Tỷ lệ cọc (%)</label><input id="bhPT" class="num" value="30"></div>
+      <div class="f"><label>Đợt 1 – tạm ứng (đồng)</label><input id="bhCoc" class="num"></div>
+      <div class="f"><label>Đợt 2 – còn lại</label><input id="bhCon" readonly tabindex="-1" style="background:#f6f5f1"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>Thời gian đặt hàng (ngày, để trống: chấm chấm)</label><input id="bhDatHang" class="num"></div>
+      <div class="f"><label>Thời gian thi công (ngày kể từ ngày nhận xe)</label><input id="bhThiCong" class="num"></div>
+    </div>
+    <div class="row"><div class="f"><label>Điều khoản bảo hành bổ sung (để trống: theo chính sách bảo hành của MMK)</label><input id="bhBHThem"></div></div>
+  </div>
+</div>
+<div class="sticky">
+  <div class="card"><h2>Đọc file</h2>
+    <div class="drop" id="drop4"><b>Kéo thả hoặc bấm để chọn</b><br>Báo giá (ảnh/PDF/Excel), CCCD hoặc giấy ĐK doanh nghiệp</div>
+    <input type="file" id="file4" multiple accept="image/*,.pdf,.xlsx,.xls,.csv" hidden>
+    <div class="log" id="log4"></div>
+  </div>
+  <div class="card"><h2>Hợp đồng</h2><div id="chk4"></div>
+    <div class="actions" style="margin-top:10px"><button class="b p" id="btnBH">Tải Hợp đồng + Phụ lục (Word)</button></div>
+  </div>
+  <div class="card"><h2>Biên bản nghiệm thu và bàn giao</h2>
+    <div class="row"><div class="f"><label>Số biên bản</label><input id="bbSo4"></div></div>
+    <div class="actions"><button class="b p" id="btnBB4">Tải Biên bản nghiệm thu và bàn giao (Word)</button></div>
+  </div>
+  <div class="card"><h2>Hồ sơ</h2>
+    <div class="actions"><button class="b" id="bhSave">Lưu hồ sơ (.json)</button><button class="b" id="bhOpen">Mở hồ sơ…</button><input type="file" id="bhFile" accept=".json" hidden><button class="b" id="bhReset">Làm mới</button></div>
   </div>
 </div>
 </div>
@@ -10825,7 +10932,7 @@ async function pdfRead(buf,maxPages=3){
     for(const it of items){const L=lines.find(l=>Math.abs(l.y-it.y)<3);if(L)L.it.push(it);else lines.push({y:it.y,it:[it]});}
     lines.sort((a,b)=>b.y-a.y);
     const text=lines.map(l=>{l.it.sort((a,b)=>a.x-b.x);let s='',end=null;for(const i of l.it){if(end!=null&&i.x-end>2)s+=' ';s+=i.s;end=i.x+i.w;}return s.replace(/\s+/g,' ').trim();}).join('\n');
-    pages.push({page,text});
+    pages.push({page,text,items});
   }
   return {pdf,pages,text:pages.map(p=>p.text).join('\n')};
 }
@@ -10957,7 +11064,7 @@ function check1(){
     if(b.tong>=NGUONG_CK&&b.ht==='TM'&&!isCT())E.push('Tổng từ 5 triệu đồng trở lên: bắt buộc thanh toán chuyển khoản.');
     if(b.ht==='CK'&&!isCT()&&(!b.stk||!b.nh))W.push('Chuyển khoản: nên ghi số tài khoản và ngân hàng của công ty bên bán.');
     if(document.querySelector('#t1 .auto'))W.push('Còn ô nền vàng do tool tự điền: soát lại với giấy tờ gốc.');
-    W.push('Công ty bên bán phải xuất hóa đơn GTGT điện tử cho MMK; khi có hóa đơn, dùng Chức năng 2 để làm đề nghị thanh toán.');
+    W.push('Công ty bên bán phải xuất hóa đơn GTGT điện tử cho MMK; khi có hóa đơn, dùng mục 4 (Tổng hợp hóa đơn) để làm đề nghị thanh toán.');
     $('chk1').innerHTML=E.map(s=>`<div class="msg err">${esc(s)}</div>`).join('')+W.map(s=>`<div class="msg warn">${esc(s)}</div>`).join('');
     return {E,W};
   }
@@ -11110,7 +11217,6 @@ async function lookupMST(auto){
   if(!/^\d{10}(-\d{3})?$/.test(m)){if(!auto)msg.innerHTML='<span style="color:var(--err)">Nhập MST 10 số (hoặc 10 số - 3 số với chi nhánh) rồi bấm Tra cứu.</span>';return;}
   const link=`<a href="https://tracuunnt.gdt.gov.vn/tcnnt/mstdn.jsp" target="_blank" rel="noopener">trang tra cứu của cơ quan thuế</a>`;
   if(m.slice(0,10)===MMK.mst){msg.innerHTML='<span style="color:var(--err)">Đây là MST của MMK, nhập MST của công ty bên bán.</span>';return;}
-  ['nbTen','nbDiaChi'].forEach(id=>{if($(id).classList.contains('auto')){$(id).value='';$(id).classList.remove('auto');}});
   const n=t2.ncc.find(x=>x.mst===m);
   $('btnMST').disabled=true;msg.innerHTML='<span class="spin"></span>Đang tra cứu MST '+m+'…';
   try{
@@ -11136,7 +11242,7 @@ async function handlePN(text,name,line){
   if(info.ten){set('nbTen',info.ten);got.push('tên công ty');}if(info.mst){set('nbMST',info.mst);got.push('MST');}if(info.diaChi){set('nbDiaChi',info.diaChi);got.push('địa chỉ');}
   if(info.sdt){setIfEmpty('nbSDT',info.sdt);got.push('SĐT');}if(info.email){setIfEmpty('nbEmail',info.email);got.push('email');}if(info.daiDien){setIfEmpty('nbDaiDien',info.daiDien);got.push('người đại diện');}if(info.chucVu)setIfEmpty('nbChucVu',info.chucVu);if(info.stk){setIfEmpty('ttSTK',info.stk);got.push('số tài khoản');}if(info.nh)setIfEmpty('ttNH',info.nh);
   let n=0;if(!isOrg)n=addGoods(goodsFromLines(cleanLines(text)));
-  if(info.mst&&(!$('nbTen').value.trim()||!$('nbDiaChi').value.trim()))lookupMST(true);
+  if(/^\d{10}(-\d{3})?$/.test(info.mst||''))lookupMST(true);
   calc1();line.innerHTML=(got.length||n)?`✓ ${esc(name)}: ${[...got,n?n+' dòng hàng':''].filter(Boolean).join(', ')} – <b>soát lại</b>.`:`⚠ ${esc(name)}: không đọc được thông tin, vui lòng nhập tay.`;return 'PN';
 }
 async function handleText1(text,name,line){
@@ -11946,25 +12052,28 @@ function noiCapTheo(ngayCap,text){
   return '';}
 function kvNoiCapAuto(text){const e=$('kvNoiCap');if(e.value.trim()&&!e.classList.contains('auto'))return;const v=noiCapTheo($('kvNC').value,text);if(v)setAuto('kvNoiCap',v);}
 function kvApply(r){const set=(id,v)=>{if(v)setAuto(id,v);};set('kvTen',r.ten);set('kvCCCD',r.cccd);set('kvNS',r.ngaySinh);set('kvTT',r.diaChi);set('kvNC',r.ngayCap);set('kvNoiCap',r.noiCap);kvCheck();}
+async function readCCCDSrcs(srcs,line,F){const got=[];
+  for(const s of srcs){const img=s.bmp||s.cv;
+    if(img){const q=tryQR(img);const qr=q&&parseCCCDqr(q);if(qr){F.apply(qr);s._t='căn cước công dân';got.push('mã QR (chính xác)');continue;}}
+    let o=s.o||null;if(!s.text&&!o){await getOCR(h=>line.innerHTML=h);o=await ocrLines(img,'3');}
+    const text=s.text||o.lines.map(l=>l.text).join('');s._t=text;
+    const isBack=/đặc\s*điểm\s*nhân\s*dạng|personal\s*identification|ngón\s*trỏ|C[ỤU]C\s*TR[ƯU][ỞO]NG|B[ỘO]\s*C[ÔO]NG\s*AN|IDVNM/iu.test(text);
+    const isFront=/c[aă]n\s*c[ưu][ớo]c|full\s*name|h[ọo]\s*v[àa]\s*t[êe]n|date\s*of\s*birth/iu.test(text);
+    if(isFront){const r=parseCCCDText(text);const dob=text.match(/(sinh|birth|birf?h|of\s*bir)[^\d]{0,30}(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/iu);if(dob)r.ngaySinh=`${dob[2]}/${dob[3]}/${dob[4]}`;
+      else{const ds=[...text.matchAll(/(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/g)].map(m=>({s:`${m[1]}/${m[2]}/${m[3]}`,y:+m[3]})).filter(o=>o.y>1920&&o.y<=new Date().getFullYear()-14).sort((a,b)=>a.y-b.y);if(ds.length)r.ngaySinh=ds[0].s;}
+      if(o){const ad=await cccdAddr(o);if(ad&&ad.split(' ').length>=3)r.diaChi=ad;const dob=await cccdDOB(o,r.cccd||F.cccd());if(dob.v){r.ngaySinh=dob.v;if(dob.note)got.push(dob.note);}}
+      F.apply(r);got.push('mặt trước');}
+    if(isBack){const r=parseCCCDBack(text);F.apply({ngayCap:r.ngayCap,noiCap:r.noiCap,diaChi:F.hasAddr()?'':r.diaChi});got.push('mặt sau');}
+  }
+  const all=srcs.map(x=>x._t||'').join('\n');F.noiCap(all);return {got,text:all};}
+const KV_CCCD={apply:r=>kvApply(r),cccd:()=>$('kvCCCD').value,hasAddr:()=>!!$('kvTT').value,noiCap:t=>kvNoiCapAuto(t)};
 async function readFile3(file){
   const line=log3(`<span class="spin"></span>${esc(file.name)}…`);
   try{const ext=file.name.split('.').pop().toLowerCase();const srcs=[];
     if(ext==='pdf'){const {pages,text}=await pdfRead(await file.arrayBuffer(),2);
       if(text.replace(/\s/g,'').length>60)srcs.push({text});else for(const p of pages)srcs.push({cv:await pdfPageCanvas(p.page,2.5)});}
     else srcs.push({bmp:await fileBitmap(file)});
-    const got=[];
-    for(const s of srcs){const img=s.bmp||s.cv;
-      if(img){const q=tryQR(img);const qr=q&&parseCCCDqr(q);if(qr){kvApply(qr);s._t='căn cước công dân';got.push('mã QR (chính xác)');continue;}}
-      let o=null;if(!s.text){await getOCR(h=>line.innerHTML=h);o=await ocrLines(img,'3');}
-      const text=s.text||o.lines.map(l=>l.text).join('');s._t=text;
-      const isBack=/đặc\s*điểm\s*nhân\s*dạng|personal\s*identification|ngón\s*trỏ|C[ỤU]C\s*TR[ƯU][ỞO]NG|B[ỘO]\s*C[ÔO]NG\s*AN|IDVNM/iu.test(text);
-      const isFront=/c[aă]n\s*c[ưu][ớo]c|full\s*name|h[ọo]\s*v[àa]\s*t[êe]n|date\s*of\s*birth/iu.test(text);
-      if(isFront){const r=parseCCCDText(text);const dob=text.match(/(sinh|birth|birf?h|of\s*bir)[^\d]{0,30}(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/iu);if(dob)r.ngaySinh=`${dob[2]}/${dob[3]}/${dob[4]}`;
-        else{const ds=[...text.matchAll(/(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})/g)].map(m=>({s:`${m[1]}/${m[2]}/${m[3]}`,y:+m[3]})).filter(o=>o.y>1920&&o.y<=new Date().getFullYear()-14).sort((a,b)=>a.y-b.y);if(ds.length)r.ngaySinh=ds[0].s;}if(o){const ad=await cccdAddr(o);if(ad&&ad.split(' ').length>=3)r.diaChi=ad;const dob=await cccdDOB(o,r.cccd||$('kvCCCD').value);if(dob.v){r.ngaySinh=dob.v;if(dob.note)got.push(dob.note);}}
-        kvApply(r);got.push('mặt trước');}
-      if(isBack){const r=parseCCCDBack(text);kvApply({ngayCap:r.ngayCap,noiCap:r.noiCap,diaChi:$('kvTT').value?'':r.diaChi});got.push('mặt sau');}
-    }
-    kvNoiCapAuto(srcs.map(x=>x._t||'').join('\n'));
+    const {got}=await readCCCDSrcs(srcs,line,KV_CCCD);
     const miss=[['kvTen','họ tên'],['kvCCCD','số CCCD'],['kvNS','ngày sinh'],['kvTT','thường trú'],['kvNC','ngày cấp'],['kvNoiCap','nơi cấp']].filter(([i])=>!$(i).value.trim()).map(x=>x[1]);
     line.innerHTML=got.length?`✓ ${esc(file.name)}: ${got.join(', ')} – <b>soát lại</b>.`+(miss.length?` Còn thiếu: ${miss.join(', ')} (thả thêm mặt còn lại, chụp rõ hơn hoặc nhập tay).`:''):`⚠ ${esc(file.name)}: không nhận ra CCCD, vui lòng nhập tay.`;
   }catch(e){console.error(e);line.innerHTML=`✕ ${esc(file.name)}: ${esc(/fetch|network|load/i.test(e.message||e)?'không tải được bộ nhận dạng chữ (cần Internet lần đầu).':(e.message||e))}`;}
@@ -12045,7 +12154,341 @@ kvReset();
 reset1();
 loadTemplate(b64ToBuf(TEMPLATE_B64),'Mẫu có sẵn (NHẬP KHẨU Bảng kê chi tiết)').catch(e=>{$('tplInfo').textContent='Lỗi mẫu có sẵn: '+e.message;});
 render2();
-window.__mmk={ocrLines,ocrDigits,parseCCCDBack,kvData,pdfRead,parseOrgText,parseReceiptHead,ocr,fileBitmap,canvasFrom,parseInvoiceText,parseCCCDText,parseInvoiceXML,docSo,parseNum,goodsFromLines,t2,getBK};
+/* =================================================================
+   TAB 4 – HỢP ĐỒNG DỊCH VỤ / BÁN HÀNG
+   ================================================================= */
+const BH={stk:'117691766666',nh:'Ngân hàng VietinBank – CN9 – PGD Cây Trâm, Thành phố Hồ Chí Minh',dt:'08 1800 5522'};
+const isKhCT=()=>$('t4').classList.contains('ct');
+const bhKey=d=>'mmkTool_bhSeq_'+d;
+function bhSoAuto(){const v=$('bhNgay').value;if(!v)return '';const [y,m,d]=v.split('-');let n=1;try{n=(+localStorage.getItem(bhKey(v))||0)+1;}catch(e){}return `${d}${m}-${String(n).padStart(3,'0')}/${y}/HĐDV-${KV.kyHieu}`;}
+function bhSeqUse(){const v=$('bhNgay').value;const m=$('bhSo').value.match(/^(\d{4})-(\d{1,4})\//);if(!v||!m)return;try{if(+m[2]>(+localStorage.getItem(bhKey(v))||0))localStorage.setItem(bhKey(v),String(+m[2]));}catch(e){}}
+const bbFromSo=s=>String(s||'').replace(/HĐDV/i,'BBNT');
+function bhSyncSo(){if(!$('bhSo').dataset.edited)$('bhSo').value=bhSoAuto();if(!$('bbSo4').dataset.edited)$('bbSo4').value=bbFromSo($('bhSo').value);}
+function bhVatAuto(){if($('bhVAT').dataset.edited)return;const y=+($('bhNgay').value||'').slice(0,4);$('bhVAT').value=y&&y>=2027?'10':'8';}
+const fmtD=n=>isFinite(n)?Number(n).toLocaleString('vi-VN',{maximumFractionDigits:2}):'';
+function bhRow(r={}){const tr=document.createElement('tr');
+  tr.innerHTML=`<td><textarea class="bh-ten" rows="2"></textarea></td><td><input class="bh-dvt"></td><td class="num"><input class="bh-sl num"></td><td class="num"><input class="bh-dg num"></td><td class="num"><input class="bh-tt num" readonly tabindex="-1" style="background:#f6f5f1"></td><td><input class="bh-bh"></td><td><button class="b sm">✕</button></td>`;
+  const q=c=>tr.querySelector(c);q('.bh-ten').value=r.ten||'';q('.bh-dvt').value=r.dvt||'';q('.bh-sl').value=isFinite(parseNum(r.sl))?fmtQ(parseNum(r.sl)):'';q('.bh-dg').value=isFinite(parseNum(r.dg))?fmt(parseNum(r.dg),2):'';q('.bh-bh').value=r.bh||'';
+  if(r.auto)tr.querySelectorAll('textarea,input:not(.bh-tt):not(.bh-bh)').forEach(i=>i.classList.add('auto'));
+  q('button').onclick=()=>{tr.remove();if(!$('bhTable').tBodies[0].rows.length)bhRow();bhCalc();};
+  tr.addEventListener('input',()=>bhCalc());q('.bh-dg').addEventListener('blur',()=>{const v=parseNum(q('.bh-dg').value);if(isFinite(v))q('.bh-dg').value=fmt(v,2);});
+  $('bhTable').tBodies[0].appendChild(tr);bhCalc();}
+function bhRows(){return [...$('bhTable').tBodies[0].rows].map(tr=>{const q=c=>tr.querySelector(c).value.trim();const sl=parseNum(q('.bh-sl')),dg=parseNum(q('.bh-dg'));
+  return {ten:q('.bh-ten').replace(/\s+/g,' '),dvt:q('.bh-dvt'),sl,dg,tt:isFinite(sl)&&isFinite(dg)?Math.round(sl*dg):NaN,bh:q('.bh-bh')};}).filter(r=>r.ten||isFinite(r.dg));}
+function bhCalc(){
+  [...$('bhTable').tBodies[0].rows].forEach(tr=>{const sl=parseNum(tr.querySelector('.bh-sl').value),dg=parseNum(tr.querySelector('.bh-dg').value);tr.querySelector('.bh-tt').value=isFinite(sl)&&isFinite(dg)?fmt(Math.round(sl*dg)):'';});
+  const R=bhRows(),r=+$('bhVAT').value,gom=$('bhGomVAT').checked,ck=parseNum($('bhCK').value)||0;
+  const sumG=R.reduce((a,x)=>a+(isFinite(x.tt)?x.tt:0),0);let lines,ckN,net,vat,tong;
+  if(gom){lines=R.map(x=>{const t=isFinite(x.tt)?Math.round(x.tt/(1+r/100)):NaN;return {...x,ttN:t,dgN:x.sl?t/x.sl:t};});ckN=Math.round(ck/(1+r/100));tong=sumG-ck;net=lines.reduce((a,x)=>a+(isFinite(x.ttN)?x.ttN:0),0)-ckN;vat=tong-net;}
+  else{lines=R.map(x=>({...x,ttN:x.tt,dgN:x.dg}));ckN=ck;net=sumG-ck;vat=Math.round(net*r/100);tong=net+vat;}
+  const pt=parseNum($('bhPT').value),coc0=isFinite(pt)?Math.round(tong*pt/100/1000)*1000:NaN;
+  if(!$('bhCoc').dataset.edited)$('bhCoc').value=isFinite(coc0)&&tong?fmt(coc0):'';
+  const coc=parseNum($('bhCoc').value);$('bhCon').value=isFinite(coc)?fmt(tong-coc):'';
+  const bg=+$('bhTable').dataset.tongBG||0;
+  $('bhTot').innerHTML=R.length?`Tiền hàng chưa thuế: <b>${fmt(net)}</b> · Thuế GTGT ${r}%: <b>${fmt(vat)}</b> · Tổng hợp đồng: <b style="font-size:15px">${fmt(tong)}</b>`+(bg&&Math.abs(bg-tong)>1?` <span style="color:var(--err)">(tổng trên báo giá ${fmt(bg)})</span>`:''):'';
+  return {lines,ck,ckN,net,vat,tong,r,gom,coc,pt};}
+function bhData(){const v=id=>$(id).value.trim();const ct=isKhCT();const c=bhCalc();
+  return {ct,ngay:v('bhNgay'),so:v('bhSo')||bhSoAuto(),bbSo:v('bbSo4')||bbFromSo(v('bhSo')||bhSoAuto()),ve:v('bhVe')||'lắp đặt và yêu cầu nâng cấp xe',daiDien:v('bhDaiDien'),chucVu:v('bhChucVu'),
+    ten:ct?v('bhCtTen').toUpperCase():v('bhTen').toUpperCase(),ns:v('bhNS'),cccd:v('bhCCCD').replace(/\s/g,''),nc:v('bhNC'),noiCap:v('bhNoiCap'),dc:ct?v('bhCtDC'):v('bhDC'),
+    mst:v('bhMST').replace(/\s/g,''),ctDaiDien:v('bhCtDaiDien'),ctChucVu:v('bhCtChucVu'),email:v('bhEmail'),sdt:v('bhSDT'),xe:v('bhXe'),maDon:v('bhMaDon'),
+    tt:document.querySelector('input[name=bhTT]:checked').value,datHang:v('bhDatHang'),thiCong:v('bhThiCong'),bhThem:v('bhBHThem'),...c};}
+function bhCheck(){const x=bhData(),E=[],W=[];
+  if(!x.ngay)E.push('Chưa có ngày ký hợp đồng.');if(!x.so)E.push('Chưa có số hợp đồng.');
+  if(x.ct){if(!x.ten)E.push('Chưa có tên công ty Bên B.');if(!/^\d{10}(-\d{3})?$/.test(x.mst))E.push('MST Bên B phải 10 số (hoặc 10 số - 3 số).');if(!x.dc)E.push('Chưa có địa chỉ công ty Bên B.');}
+  else{if(!x.ten)E.push('Chưa có họ tên Bên B.');if(!x.cccd)W.push('Chưa có số CCCD Bên B.');else if(!/^\d{12}$/.test(x.cccd))E.push('Số CCCD phải đủ 12 số.');if(!x.dc)W.push('Chưa có địa chỉ Bên B.');}
+  if(!x.lines.length)E.push('Phụ lục chưa có hàng hóa, dịch vụ.');else if(x.lines.some(l=>!isFinite(l.tt)))E.push('Có dòng hàng thiếu số lượng hoặc đơn giá.');
+  if(!(x.tong>0))E.push('Tổng giá trị hợp đồng phải lớn hơn 0.');
+  if(x.tt==='COC'){if(!isFinite(x.coc)||x.coc<=0)E.push('Chưa có số tiền đặt cọc đợt 1.');else if(x.coc>=x.tong)E.push('Tiền cọc phải nhỏ hơn tổng giá trị hợp đồng.');}
+  if(document.querySelector('#t4 .auto'))W.push('Còn ô nền vàng do tool tự điền: soát lại với chứng từ gốc.');
+  if(!x.daiDien)W.push('Chưa có người đại diện Bên A.');
+  $('chk4').innerHTML=E.map(s=>`<div class="msg err">${esc(s)}</div>`).join('')+W.map(s=>`<div class="msg warn">${esc(s)}</div>`).join('')+(!E.length&&!W.length?'<div class="msg ok">Đủ thông tin.</div>':'');return {E,W};}
+function bhHeader(left3,right3){return wtbl([{cells:[{paras:[wp(wr('CÔNG TY TNHH TM & DV',{b:true}),{al:'center',after:0}),wp(wr('MMK VIỆT NAM',{b:true}),{al:'center',after:0}),wp(wr(left3),{al:'center',after:0})]},
+  {paras:[wp(wr('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{b:true}),{al:'center',after:0}),wp(wr('Độc lập – Tự do – Hạnh phúc',{b:true}),{al:'center',after:0}),wp(wr(right3,{i:true}),{al:'center',after:0})]}]}],[3900,5454],{noBorder:true});}
+function bhBenA(x,bb){return [wp([wr('BÊN A: '+MMK.ten,{b:true})],{before:100,keep:true}),
+  P([wr('Đại diện: '),wr(x.daiDien?x.daiDien.toUpperCase():DOTS,{b:!!x.daiDien}),wr('          Chức danh: '+(x.chucVu||DOTS2))]),
+  P('Mã số thuế: '+MMK.mst),bb?'':P('Số tài khoản: '+(BH.stk||DOTS)+' tại '+(BH.nh||DOTS)),P('Điện thoại: '+(BH.dt||KV.dienThoai||DOTS)),P('Địa chỉ: 552 Phạm Văn Chiêu, Phường An Hội Đông, Thành phố Hồ Chí Minh')].join('');}
+function bhBenB(x){const o=[wp([wr('BÊN B: '+(x.ten||DOTS),{b:true})],{before:100,keep:true})];
+  if(x.ct){if(x.ctDaiDien)o.push(P([wr('Đại diện: '),wr(x.ctDaiDien.toUpperCase(),{b:true}),wr('          Chức danh: '+(x.ctChucVu||DOTS2))]));
+    o.push(P('Địa chỉ: '+(x.dc||DOTS)),P('MST: '+(x.mst||DOTS)));if(x.sdt||x.email)o.push(P([x.sdt?'Điện thoại: '+x.sdt:'',x.email?'Email: '+x.email:''].filter(Boolean).join('          ')));}
+  else{o.push(P('Ngày sinh: '+(x.ns||DOTS2)),P('Địa chỉ: '+(x.dc||DOTS)),P('CCCD: '+(x.cccd||DOTS)+(x.nc?'          Cấp ngày: '+x.nc:'')+(x.noiCap?'          Nơi cấp: '+x.noiCap:'')));if(x.sdt)o.push(P('Điện thoại: '+x.sdt));}
+  return o.join('');}
+function bhSign(x){const bName=x.ct?(x.ctDaiDien||'').toUpperCase():x.ten;
+  return wtbl([{cells:[{paras:[wp(wr('ĐẠI DIỆN BÊN A',{b:true}),{al:'center',after:1300}),wp(wr(x.daiDien?x.daiDien.toUpperCase():'',{b:true}),{al:'center'})]},{paras:[wp(wr('ĐẠI DIỆN BÊN B',{b:true}),{al:'center',after:1300}),wp(wr(bName,{b:true}),{al:'center'})]}]}],[4677,4677],{noBorder:true});}
+function bhTable(x){const hasBH=x.lines.some(l=>l.bh);const W=hasBH?[600,3254,650,800,1450,1500,1100]:[600,3904,700,800,1600,1750];const n=W.length;
+  const tot=(t,v)=>({cells:[{t,b:true,span:n-(hasBH?2:1)},{t:v,b:true,al:'right'},...(hasBH?[{t:''}]:[])]});
+  const z=a=>a.map(c=>({sz:22,...c}));
+  return wtbl([{head:true,cells:z(['STT','TÊN HÀNG HÓA, DỊCH VỤ','ĐVT','SỐ\nLƯỢNG','ĐƠN GIÁ','THÀNH TIỀN',...(hasBH?['BẢO HÀNH']:[])].map(t=>({t})))},
+    ...x.lines.map((l,i)=>({cells:z([{t:i+1,al:'center'},{t:l.ten},{t:l.dvt,al:'center'},{t:fmtQ(l.sl),al:'center'},{t:fmtD(l.dgN),al:'right'},{t:fmt(l.ttN),al:'right'},...(hasBH?[{t:l.bh,al:'center'}]:[])])})),
+    ...(x.ck?[tot('CHIẾT KHẤU','-'+fmt(x.ckN))]:[]),tot('CỘNG TIỀN HÀNG',fmt(x.net)),tot('THUẾ VAT ('+x.r+'%)',fmt(x.vat)),tot('TỔNG CỘNG',fmt(x.tong)),
+    {cells:[{t:'Số tiền bằng chữ: '+docSo(x.tong)+'./.',i:true,span:n}]}],W);}
+const bhXeTxt=x=>x.xe?` (xe ${x.xe})`:'';
+async function exportBH(){const x=bhData();const [y,m,d]=x.ngay.split('-');const T=fmt(x.tong)+' VNĐ (Bằng chữ: '+docSo(x.tong)+'./.)';const ngay=n=>n?n+' ngày':'........ngày';
+  let b=bhHeader('Số: '+x.so,`${KV.noiKy}, ngày ${d} tháng ${m} năm ${y}`)+
+    wp(wr('HỢP ĐỒNG DỊCH VỤ',{b:true,sz:30}),{al:'center',before:240,after:0})+wp(wr('Về việc cung cấp dịch vụ: '+x.ve,{i:true}),{al:'center',after:160})+
+    wp(wr('Căn cứ Bộ Luật Dân Sự năm 2015 số 91/2015/QH13;',{i:true}),{after:0})+wp(wr('Căn cứ Luật Thương Mại năm 2005 số 36/2005/QH11;',{i:true}),{after:0})+wp(wr('Căn cứ vào khả năng và nhu cầu của hai bên;',{i:true}))+
+    P(`Hôm nay, ngày ${d} tháng ${m} năm ${y}, tại ${MMK.ten}, chúng tôi gồm:`)+bhBenA(x)+bhBenB(x)+
+    P('Hai bên thoả thuận, tiến hành kiểm tra, đánh dấu xác nhận và đồng ý ký kết Hợp đồng với các điều khoản như sau:',{before:80})+
+    H('Điều 1. Thực hiện Hợp đồng và thời hạn thanh toán')+
+    P(`1. Bên A giao lắp đặt các hàng hóa và cung cấp dịch vụ nâng cấp xe cho Bên B${bhXeTxt(x)} theo các hạng mục chi tiết kiêm yêu cầu lắp đặt tại Phụ lục 01 đính kèm Hợp đồng này${x.maDon?' (theo Báo giá kiêm yêu cầu lắp đặt số '+x.maDon+')':''}.`)+
+    P('2. Giá trị hợp đồng: '+T)+
+    P('Giá trị Hợp đồng trên đây đã bao gồm thuế suất VAT, thuế, phí, lệ phí và các chi phí khác có liên quan đến việc thực hiện Hợp đồng này.')+
+    P('Giá nêu trên là cố định, không thay đổi trong quá trình cung cấp Dịch vụ. Trường hợp phát sinh thêm chi phí, Bên A sẽ thông báo cho Bên B và phải được sự đồng ý trước của Bên B bằng văn bản hoặc email mới thực hiện và có giá trị thanh toán.')+
+    P('3. Thời hạn thanh toán:')+
+    (x.tt==='COC'?P(`- Đợt 1: Bên B sẽ thanh toán số tiền tạm ứng cho Bên A là ${fmt(x.coc)} VNĐ (Số tiền bằng chữ: ${docSo(x.coc)}./.), tương đương ${fmtQ(x.pt)}% giá trị Hợp đồng, vào tài khoản Bên A ngay sau khi ký Hợp đồng và Bên A sẽ tiến hành đặt hàng, sản xuất các hạng mục liên quan tới Phụ lục Hợp đồng này.`)+
+      P(`- Đợt 2: Bên B sẽ thanh toán số tiền còn lại ${fmt(x.tong-x.coc)} VNĐ (Số tiền bằng chữ: ${docSo(x.tong-x.coc)}./.) và phần phát sinh thực tế (nếu có) vào tài khoản Bên A sau khi Bên A hoàn thành lắp đặt cho Bên B. Khoản thanh toán này sẽ không được hoàn trả.`)
+     :P(`- Số tiền ${T} và phần phát sinh thực tế (nếu có) sẽ được thanh toán vào tài khoản Bên A sau khi Bên A hoàn thành lắp đặt cho Bên B. Khoản thanh toán này sẽ không được hoàn trả.`))+
+    P('Chứng từ thanh toán:')+P('- Bên A sẽ xuất hóa đơn hợp lệ cho Bên B;',{ind:360})+P('- Biên bản nghiệm thu bàn giao từ Bên A khớp với hóa đơn.',{ind:360})+
+    P('4. Thời gian đặt hàng: '+ngay(x.datHang)+'.')+P('5. Thời gian thi công: '+ngay(x.thiCong)+' kể từ ngày nhận xe.')+
+    P('Biên bản nghiệm thu sẽ được ký ngay sau khi kết thúc dịch vụ. Trong thời gian thực hiện triển khai Dịch vụ, hai bên chủ động thương lượng, giải quyết các vấn đề phát sinh (nếu có). Nếu hết thời hạn thực hiện Dịch vụ, Bên A đã thực hiện đầy đủ các hạng mục được mô tả chi tiết trong Phụ lục đính kèm theo đúng tiến độ, chất lượng đảm bảo đúng theo yêu cầu của Bên B thì hai Bên sẽ tiến hành nghiệm thu các hạng mục và cùng nhau ký Biên bản nghiệm thu.')+
+    P('Trong trường hợp có điều chỉnh, phát sinh hạng mục, Bên A chỉ thực hiện khi nhận được sự đồng ý bằng email/văn bản của Bên B và Bên B có trách nhiệm ký vào Bảng Nghiệm thu – Phần Hạng mục bổ sung phát sinh (nếu có).')+
+    H('Điều 2. Quyền và nghĩa vụ của Bên A')+P('1. Quyền của Bên A')+
+    P('a) Yêu cầu Bên B cung cấp thông tin, tài liệu và phương tiện để thực hiện công việc.')+
+    P('b) Được thay đổi điều kiện dịch vụ vì lợi ích của Bên B mà không nhất thiết phải chờ ý kiến của Bên B nếu việc chờ ý kiến sẽ gây thiệt hại cho Bên B, nhưng Bên A phải báo ngay cho Bên B.')+
+    P('c) Yêu cầu Bên B thanh toán Hợp đồng.')+P('2. Nghĩa vụ của Bên A')+
+    P('a) Thực hiện công việc đúng chất lượng, số lượng, thời hạn, địa điểm thỏa thuận tại Hợp đồng này.')+
+    P('b) Bảo quản và phải giao lại cho Bên B tài liệu và phương tiện được giao sau khi hoàn thành công việc (nếu có).')+
+    P('c) Báo ngay cho Bên B về việc thông tin, tài liệu không đầy đủ, phương tiện không bảo đảm chất lượng để hoàn thành công việc.')+
+    P('d) Hỗ trợ Bên B giữ bí mật thông tin mà mình biết được trong thời gian thực hiện công việc.')+
+    H('Điều 3. Quyền và nghĩa vụ của Bên B')+P('1. Quyền của Bên B')+
+    P('a) Yêu cầu Bên A thực hiện công việc theo đúng chất lượng, số lượng, thời hạn thỏa thuận tại Hợp đồng này và Phụ lục (Báo giá).')+
+    P('b) Trường hợp Bên A vi phạm nghiêm trọng nghĩa vụ thì Bên B có quyền đơn phương chấm dứt thực hiện Hợp đồng và yêu cầu bồi thường thiệt hại.')+
+    P('2. Nghĩa vụ của Bên B')+
+    P('a) Cung cấp cho Bên A thông tin, tài liệu và các phương tiện cần thiết để thực hiện công việc, nếu có thỏa thuận hoặc việc thực hiện công việc đòi hỏi.')+
+    P('b) Thanh toán Hợp đồng đầy đủ cho Bên A sau khi hoàn thành nghiệm thu, trước thời điểm bàn giao xe.')+
+    P('c) Hỗ trợ Bên A giữ bí mật thông tin mà mình biết được trong thời gian thực hiện công việc.')+
+    H('Điều 4. Bất khả kháng và giải quyết tranh chấp')+
+    P('1. “Trường hợp bất khả kháng” nghĩa là bất kỳ sự kiện nào dưới đây ngăn trở nhà sản xuất sản xuất ra hoặc giao sản phẩm được nêu trong Hợp đồng này: bất kỳ cuộc chiến, sự nổi loạn, sự khởi nghĩa hoặc sự bất ổn dân sự nào; bất kỳ sự đình công, phong toả hoặc tranh chấp lao động nào; bất kỳ hoả hoạn, lũ lụt hoặc thiên tai; bất kỳ sự thiếu hụt nhân lực, nguyên vật liệu, phương tiện vận chuyển hoặc tiện ích nào; bất kỳ sự trì hoãn và/hoặc sự chậm trễ cung cấp nguyên vật liệu nào từ nhà cung cấp đến Bên A; bất kỳ sắc lệnh, nghị định, quy định nào của chính phủ; bất kỳ hoàn cảnh tương tự nào vượt ra khỏi tầm kiểm soát hợp lý của Bên bị ảnh hưởng và bên đó không thể tránh khỏi cho dù đã thực hiện biện pháp thích hợp.')+
+    P('2. Khi xảy ra sự kiện bất khả kháng, Bên bị tác động bởi trường hợp bất khả kháng phải không chậm trễ, thông báo cho bên kia tình trạng thực tế, đề xuất phương án xử lý và nỗ lực giảm thiểu tổn thất, thiệt hại đến mức thấp nhất có thể. Bên bị tác động bởi trường hợp bất khả kháng không thực hiện được nghĩa vụ của mình sẽ không bị coi là vi phạm nghĩa vụ theo Hợp đồng và cũng không phải là cơ sở để chấm dứt Hợp đồng này.')+
+    P('3. Hai bên cam kết thực hiện đầy đủ những điều đã ghi trên Hợp đồng này. Nếu có khó khăn, vướng mắc phải cùng nhau bàn bạc giải quyết trên tinh thần hợp tác, nếu bên nào vi phạm phải chịu hoàn toàn trách nhiệm trước pháp luật. Trong trường hợp hai bên không tự thương lượng những khó khăn vướng mắc, hai bên sẽ thống nhất đưa ra Tòa án có thẩm quyền nơi ký Hợp đồng để giải quyết. Quyết định của Tòa án có giá trị bắt buộc cho cả hai bên. Mọi án phí do bên thua kiện chịu.')+
+    P('4. Hợp đồng này không thể bị hủy bỏ nếu không có thỏa thuận bằng văn bản của các bên. Trong trường hợp hủy Hợp đồng, trách nhiệm liên quan tới phạt vi phạm và bồi thường thiệt hại được bảo lưu.')+
+    H('Điều 5. Các điều khoản chung')+
+    P('1. Bên A và Bên B đồng ý đã hiểu rõ quyền, nghĩa vụ, lợi ích hợp pháp của mình và hậu quả pháp lý của việc giao kết Hợp đồng này.')+
+    P('2. Bên A và Bên B đồng ý thực hiện theo đúng các điều khoản trong Hợp đồng này và không nêu thêm điều kiện gì khác.')+
+    P('3. Bên A cam kết hỗ trợ, đồng hành cùng Bên B trong quá trình vận hành xe 07 (bảy) ngày đầu. Sau 07 (bảy) ngày kể từ ngày giao xe mà hai bên không có ý kiến gì thì Hợp đồng được tự động thanh lý, việc bảo hành sản phẩm dịch vụ được thực hiện theo chính sách bán hàng và bảo hành của Bên A'+(x.lines.some(l=>l.bh)?'; thời hạn bảo hành từng hạng mục ghi tại Phụ lục 01':'')+'.'+(x.bhThem?' '+x.bhThem.replace(/\.?$/,'.'):''))+
+    P('4. Hợp đồng mặc nhiên thanh lý khi các bên đã thực hiện đầy đủ quyền và nghĩa vụ của nhau thì Hợp đồng sẽ hoàn thành và được coi là chấm dứt Hợp đồng.')+
+    P('5. Hợp đồng này được lập thành hai (02) bản, mỗi bên giữ một (01) bản và có giá trị pháp lý như nhau.')+
+    wp('',{after:120})+bhSign(x)+
+    wp(wr('PHỤ LỤC 01',{b:true,sz:28}),{al:'center',pb:true,after:0})+wp(wr('Đính kèm hợp đồng số: '+x.so,{i:true}),{al:'center',after:120})+
+    P([wr('Hạng mục thực hiện',{b:true}),wr(x.maDon?` (theo Báo giá kiêm yêu cầu lắp đặt số ${x.maDon})`:''),wr(':')])+bhTable(x)+wp('',{after:160})+bhSign(x);
+  bhSeqUse();
+  await makeDocx(b,`Hop_dong_${slug(x.so)}_${slug(x.ten)}.docx`);
+  if(!$('bhSo').dataset.edited){$('bhSo').dataset.edited='1';}
+}
+async function exportBB4(){const x=bhData();const [y,m,d]=x.ngay.split('-');const yy=String(new Date().getFullYear());
+  const b=bhHeader('----o0o----','----o0o----')+
+    wp(wr('BIÊN BẢN NGHIỆM THU VÀ BÀN GIAO',{b:true,sz:30}),{al:'center',before:240,after:0})+wp(wr('Số: '+x.bbSo,{i:true}),{al:'center',after:160})+
+    P(`Căn cứ theo Hợp đồng dịch vụ số: ${x.so} đã ký ngày ${d}/${m}/${y} giữa hai bên.`,{})+
+    P(`Hôm nay, ngày …. tháng …. năm ${yy}, chúng tôi gồm có:`)+bhBenA(x,true)+bhBenB(x)+
+    P(`Bên A giao lắp đặt các hàng hóa và cung cấp dịch vụ nâng cấp xe cho Bên B${bhXeTxt(x)} theo các hạng mục tại báo giá kiêm yêu cầu lắp đặt${x.maDon?' số '+x.maDon:''} (đính kèm) như sau:`,{before:80})+bhTable(x)+
+    P('Sau khi kiểm tra, xem xét, hai bên đồng ý xác nhận:',{before:120})+
+    ['Bên A đã cung cấp hoàn tất các mặt hàng theo đúng hợp đồng nêu trên.','Từ lúc tiến hành bàn giao đến nay các sản phẩm đều không có hư hỏng và có thể tiến hành thanh toán.','Bên A chính thức bàn giao cho Bên B kể từ ngày hoàn tất thanh toán và nâng cấp.','Bên A đã hướng dẫn cho Bên B cách vận hành và các thao tác sửa chữa.','Bên B có trách nhiệm bảo quản và sử dụng hàng hóa theo đúng kỹ thuật và tiêu chuẩn.','Biên bản nghiệm thu bàn giao được lập thành hai (02) bản, mỗi bên giữ một (01) bản đều có giá trị như nhau.','Thời hạn bảo hành theo chi tiết nêu trên (nếu có) và chính sách bảo hành của Bên A; kể từ khi Bên B thông báo, Bên A sẽ có mặt xử lý hoàn tất bảo hành.']
+      .map((t,i)=>P(`${i+1}. ${t}`,{ind:360,hang:360})).join('')+
+    wp('',{after:160})+bhSign(x);
+  await makeDocx(b,`Bien_ban_nghiem_thu_ban_giao_${slug(x.bbSo)}_${slug(x.ten)}.docx`);
+}
+/* ---- báo giá PDF có lớp chữ: dựng lại bảng theo tọa độ (phiếu in máy tính / điện thoại) ---- */
+const VN_V='aăâeêioôơuưyàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ';
+const VN_SYL=new RegExp(`^(ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdđghklmnpqrstvx])?([${VN_V}]{1,3})(ng|nh|ch|[cmnpt])?$`,'iu');
+function vnSyl(w){const m=String(w).toLowerCase().match(VN_SYL);if(!m)return false;if(m[3]&&/[iyou]$/u.test(m[2].normalize('NFD').replace(/[\u0300-\u036f]/g,''))&&!/^(uy|uo|ươ|uô|iê|yê)$/u.test(m[2].normalize('NFD').replace(/[\u0300-\u0302\u0306\u0309\u031b\u0323]/g,'').normalize('NFC'))&&!/(uy|ươ|uô|iê|yê)$/u.test(m[2].toLowerCase()))return false;return true;}
+const hasV=w=>new RegExp(`[${VN_V}]`,'iu').test(w);
+function joinFrags(fr){if(!fr.length)return '';const mw=Math.max(...fr.map(f=>f.w));let s=fr[0].s;
+  for(let i=1;i<fr.length;i++){const a=fr[i-1],b=fr[i];const at=a.s.trim().split(/\s+/).pop(),bt=b.s.trim().split(/\s+/)[0];let glue=' ';
+    if(a.w>=mw*0.7){ if(/[-/]$/.test(at))glue=''; else if(!hasV(bt)&&/^\p{L}+$/u.test(bt))glue=''; else if(!hasV(at)||/^\d/.test(at)||/^\d/.test(bt))glue=' '; else if(/^\p{L}+$/u.test(at)&&!vnSyl(at))glue=''; }
+    else if(!hasV(bt)&&/^\p{L}{1,2}$/u.test(bt)&&a.w>=mw*0.5)glue='';
+    s+=glue+b.s;}
+  return s.replace(/\s+/g,' ').trim();}
+function pdfWords(items){const it=items.filter(i=>i.s&&i.s.trim()).slice().sort((a,b)=>b.y-a.y||a.x-b.x);const rows=[];
+  for(const i of it){let r=rows.find(r=>Math.abs(r.y-i.y)<1.2);if(!r){r={y:i.y,a:[]};rows.push(r);}r.a.push(i);}
+  const W=[];for(const r of rows){r.a.sort((a,b)=>a.x-b.x);let cur=null;
+    for(const i of r.a){const sp=/^\s|\s$/.test(i.s);const t=i.s.trim();
+      if(cur&&i.x-(cur.x+cur.w)<0.9&&!cur.sp){cur.s+=t;cur.w=i.x+i.w-cur.x;cur.sp=/\s$/.test(i.s);}
+      else{if(cur)W.push(cur);cur={s:t,x:i.x,y:r.y,w:i.w,sp:/\s$/.test(i.s)};}}
+    if(cur)W.push(cur);}
+  // tách các mảnh có khoảng trắng bên trong thành từ (giữ x gần đúng)
+  return W.flatMap(w=>{const p=w.s.split(/\s+/);if(p.length<2)return [w];const cw=w.w/w.s.length;let x=w.x,o=[];for(const t of p){o.push({s:t,x,y:w.y,w:t.length*cw});x+=(t.length+1)*cw;}return o;});}
+function wordsText(W){const rows=[];for(const w of W.slice().sort((a,b)=>b.y-a.y||a.x-b.x)){let r=rows.find(r=>Math.abs(r.y-w.y)<2.5);if(!r){r={y:w.y,a:[]};rows.push(r);}r.a.push(w);}
+  return rows.sort((a,b)=>b.y-a.y).map(r=>r.a.sort((a,b)=>a.x-b.x).map(w=>w.s).join(' ')).join('\n');}
+function bgFromItems(items){items=pdfWords(items);
+  const MONEY=/^\d{1,3}([.,]\d{3})+$/;const it=items.filter(i=>i.s).map(i=>({...i,s:i.s.trim()})).filter(i=>i.s);
+  const hT=it.find(i=>/^T[êe]n(\s*h[àa]ng)?$/iu.test(i.s));if(!hT)return null;
+  const endY=Math.max(-1e9,...it.filter(i=>i.y<hT.y-4&&/^(T[ổo]ng|ĐH\s*đ[ãa]|Ti[ềe]n\s*h[àa]ng)/iu.test(i.s)).map(i=>i.y));
+  const HW=it.filter(i=>Math.abs(i.y-hT.y)<16&&/^(T[êe]n|h[àa]ng|ĐVT|S[ốo]|l[ưu][ợo]ng|SL|Đ[ơo]n|gi[áa]|Th[àa]nh|ti[ềe]n|M[ãa]|TT|STT|K[ýy]|nh[ậa]n|xu[ấa]t|kho)$/iu.test(i.s));const startY=Math.min(...HW.map(i=>i.y))-1;
+  const T=it.filter(i=>i.y<startY&&i.y>endY+1);
+  const nums=T.filter(i=>MONEY.test(i.s)).sort((a,b)=>b.y-a.y||a.x-b.x);
+  const rows=[];for(const n of nums){let r=rows.find(r=>Math.abs(r.y-n.y)<2.5);if(!r){r={y:n.y,n:[]};rows.push(r);}r.n.push(n);}
+  const R=[];for(const r of rows){r.n.sort((a,b)=>a.x-b.x);if(r.n.length<2)continue;const dgI=r.n[r.n.length-2],ttI=r.n[r.n.length-1];
+    const same=T.filter(i=>Math.abs(i.y-r.y)<2.5&&i.x<dgI.x-1).sort((a,b)=>b.x-a.x);const q=same.find(i=>/^\d+([.,]\d+)?$/.test(i.s));if(!q)continue;
+    const dv=same.find(i=>i.x<q.x-1&&/\p{L}/u.test(i.s));const stt=same.filter(i=>/^\d{1,3}$/.test(i.s)&&i!==q).sort((a,b)=>a.x-b.x)[0];
+    R.push({y:r.y,sl:parseNum(q.s),dg:parseNum(dgI.s),tt:parseNum(ttI.s),dvt:dv?dv.s:'',dvtX:dv?dv.x:q.x,sttX:stt?stt.x:-1e9});}
+  if(!R.length)return null;
+  const dvtX=Math.min(...R.map(r=>r.dvtX)),sttX=Math.max(...R.map(r=>r.sttX));
+  const cand=T.filter(i=>i.x>sttX+2&&i.x<dvtX-1&&!MONEY.test(i.s));
+  const xs=[...new Set(cand.map(i=>Math.round(i.x)))].sort((a,b)=>a-b);const cl=[];for(const x of xs){const c=cl.find(c=>Math.abs(c-x)<3);if(!c)cl.push(x);}
+  const nameX=cl.filter(x=>x<=hT.x+2).pop()??cl[0];if(nameX==null)return null;
+  const fr=cand.filter(i=>Math.abs(i.x-nameX)<3).sort((a,b)=>b.y-a.y);
+  // gán mảnh tên vào dòng: giữa 2 dòng liền kề, cắt tại khoảng trống lớn nhất
+  R.sort((a,b)=>b.y-a.y);const blocks=R.map(()=>[]);let cut=[];
+  for(let k=0;k<R.length-1;k++){const mid=fr.map((f,i)=>i).filter(i=>fr[i].y<=R[k].y+0.5&&fr[i].y>=R[k+1].y-0.5);
+    if(!mid.length){cut.push(fr.findIndex(f=>f.y<R[k].y));continue;}let best=mid[0],bg=-1;
+    for(let j=mid[0];j<=mid[mid.length-1]+1&&j<=fr.length;j++){const up=j===0?R[k].y:Math.min(fr[j-1].y,R[k].y+50),dn=j>=fr.length?R[k+1].y:fr[j].y;const g=(j>mid[0]&&j<=mid[mid.length-1])?(fr[j-1].y-fr[j].y):(j===mid[0]?R[k].y-fr[j].y:fr[j-1].y-R[k+1].y);if(g>bg){bg=g;best=j;}}
+    cut.push(best);}
+  let k=0;fr.forEach((f,i)=>{while(k<cut.length&&cut[k]>=0&&i>=cut[k])k++;blocks[k].push(f);});
+  return R.map((r,i)=>({ten:joinFrags(blocks[i]||[]),dvt:r.dvt,sl:r.sl,dg:r.dg,tt:r.tt}));
+}
+function bgPages(pages){const i=pages.findIndex(p=>/B[ẢA]NG\s*B[ÁA]O\s*GI[ÁA]/iu.test(p.text));if(i<0)return pages;const o=[pages[i]];
+  for(let j=i+1;j<pages.length&&!/PHI[ẾE]U\s*(KI[ỂE]M\s*TRA|KH[ẢA]O\s*S[ÁA]T)|THEO\s*D[ÕO]I\s*TI[ẾE]N|B[ẢA]NG\s*B[ÁA]O\s*GI[ÁA]/iu.test(pages[j].text);j++)o.push(pages[j]);return o;}
+/* ---- đọc báo giá ---- */
+function parseBaoGia(t){const L=cleanLines(t),r={items:[]};let inT=false,cur=null,pend=[];
+  const JUNK=/https?:|kiotviet|^\d{1,2}:\d{2}\b|^\d+\s*\/\s*\d+$|đơn\s*hàng\s*-\s*đặt|^[|☐□\[\]()\s_.\-]*$/i;
+  const flush=()=>{if(pend.length){if(cur)cur.ten+=' '+pend.join(' ');pend=[];}};
+  const join=(a,b)=>a?(a+(/^[a-zà-ỹđ]/.test(b)&&!/[-–:,]$/.test(a)&&!/\s-\s/.test(a)&&a.split(' ').length<=4?' - ':' ')+b):b;
+  for(const raw of L){const l=raw.replace(/[☐□|]/g,' ').replace(/\s+/g,' ').trim();
+    if(!r.maDon){const m=l.match(/m[ãa]\s*đ[ơo]n\s*h[àa]ng\s*[:：]?\s*([A-Z0-9]{1,5}-?#?\d{3,}|[A-Z]{1,4}\s?\d{3,})/iu);if(m)r.maDon=m[1].replace(/\s/g,'');}
+    if(!r.items.length&&!cur&&/^kh[áa]ch\s*h[àa]ng\s*[:：]/iu.test(l)){inT=true;pend=[];}
+    if(!r.kh&&/^kh[áa]ch\s*h[àa]ng\s*[:：]/iu.test(l))r.kh=l.replace(/^kh[áa]ch\s*h[àa]ng\s*[:：]\s*/iu,'').replace(/\s*(S[ĐD]T|ĐT|Điện\s*thoại|Ngu[ồo]n|Nh[âa]n\s*vi[êe]n)\b.*$/iu,'').trim();
+    if(!r.sdt&&/s[đd]t\s*[:：]/iu.test(l)&&!/email|web|mmkauto|@/i.test(l)){const m=l.replace(/[.\s]/g,'').match(/S[ĐD]T[:：]?(0\d{9,10})/iu);if(m)r.sdt=m[1];}
+    if(!r.xe){const m=l.match(/\b(\d{2}[A-Z]{1,2}\d?)\s?-\s?(\d{3}\.?\d{2}|\d{4,5})\b/);if(m&&!/m[ãa]\s*đ[ơo]n/i.test(l))r.xe=m[1]+'-'+m[2];}
+    if(/t[êe]n\s*h[àa]ng/i.test(l)&&/(đ[ơo]n\s*gi[áa]|th[àa]nh\s*ti[ềe]n|đvt|s[ốo]\s*l)/i.test(l)){inT=true;pend=[];continue;}
+    if(/t[ổo]ng\s*c[ộo]ng/i.test(l)){if(inT){flush();inT=false;}const v=lastMoney(l);if(isFinite(v))r.tongHang=v;continue;}
+    if(/chi[ếe]t\s*kh[ấa]u/i.test(l)&&!inT){const m=l.match(/[\d.,]+\s*$/);r.ck=m?parseNum(m[0])||0:0;continue;}
+    if(/t[ổo]ng\s*thanh\s*to[áa]n/i.test(l)){if(inT){flush();inT=false;}const v=lastMoney(l);if(isFinite(v))r.tong=v;continue;}
+    if(inT&&/^(ĐH\s*đ[ãa]|c[òo]n\s*ph[ảa]i\s*thu|ti[ềe]n\s*h[àa]ng|l[ưu]u\s*[ýy]|b[ằa]ng\s*ch[ữu]|đ[ãa]\s*(đ[ặa]t\s*c[ọo]c|thanh\s*to[áa]n))/iu.test(l)){flush();inT=false;continue;}
+    if(!inT||JUNK.test(l))continue;
+    if(/^((s[ốo]\s*)?l[ưu][ợo]ng|kho|k[ýy]\s*nh[ậa]n|xu[ấa]t)(\s+(kho|l[ưu][ợo]ng|xu[ấa]t|nh[ậa]n))*$/iu.test(l)){pend=[];continue;}
+    if(/^kh[áa]ch\s*h[àa]ng|^(đ[ịi]a\s*ch[ỉi]|thanh\s*to[áa]n|ngu[ồo]n|s[đd]t)\s*[:：]/iu.test(l))continue;
+    const g=goodsFromLines([l.replace(/^\d{1,3}\s+(?=[A-Z]{1,4}\d{3,}\b)/,'').replace(/^[A-Z]{1,4}\d{3,}\s+/,'')])[0];
+    if(g&&/\d[\d.,]{3,}\s+\d[\d.,]{3,}\s*$/.test(l)){let ten=g.ten.replace(/^\d{1,3}\s+/,'').replace(/^[A-Z]{1,4}\d{3,}\s*/,'').trim();
+      const lead=pend.reduce((a,b)=>join(a,b),'');pend=[];if(!/\p{L}{2}/u.test(ten))ten='';
+      cur={ten:lead?join(lead,ten):ten,dvt:g.dvt,sl:g.sl,dg:g.dg};r.items.push(cur);continue;}
+    {const l2=l.replace(/[|\[\]{}]+/g,' ').replace(/[\s.]+$/,'');const m=l2.match(/^(.*?\p{L}.*?)\s+(\d{1,3}(?:[.,]\d{3})+)\s+(\d{1,3}(?:[.,]\d{3})+)$/u);
+      if(m){const dg=parseNum(m[2]),tt=parseNum(m[3]);let head=m[1].trim(),sl=tt/dg,dvt='';const q=head.match(/\s(\p{L}{1,6})\s+(\d+(?:[.,]\d+)?)$/u);
+        if(q&&Math.abs(parseNum(q[2])*dg-tt)<=2){dvt=q[1];sl=parseNum(q[2]);head=head.slice(0,q.index);}
+        if(dg>0&&Math.abs(sl-Math.round(sl))<0.001){head=head.replace(/^\d{1,3}\s+/,'').replace(/^[A-Z]{1,4}(?:-[A-Z0-9]{1,6}){1,3}\s+|^[A-Z]{1,4}\d{3,}\s+/,'').trim();const lead=pend.reduce((a,b)=>join(a,b),'');pend=[];
+          cur={ten:lead?join(lead,head):head,dvt,sl:Math.round(sl),dg};r.items.push(cur);continue;}}}
+    if(!/\p{L}/u.test(l)&&!/^\d{1,3}$/.test(l))continue;
+    if(/[|\]\[&\\\/@]/.test(raw)){if(!cur)pend=[];continue;}
+    if(!/\p{L}{2}/u.test(l)&&!/^\d{1,3}$/.test(l))continue;
+    if(pend.length)pend.push(l);
+    else if(cur&&(/^[a-zà-ỹđ\-–(]/.test(l)||/^\d{1,3}$/.test(l)||(cur&&!pend.length&&!/[.)]$/.test(cur.ten)&&/^[^\p{Ll}]+$/u.test(l)&&/^[^\p{Ll}]+$/u.test(cur.ten.slice(-12)))))cur.ten=join(cur.ten,l);
+    else pend.push(l);
+  }
+  flush();r.items.forEach(i=>i.ten=i.ten.replace(/\s+/g,' ').replace(/\s+-\s*$/,'').trim());return r;}
+function bhApplyBG(r,name,line){
+  const n=r.items.length;if(n){const body=$('bhTable').tBodies[0];if(bhRows().length===0)body.innerHTML='';const DVT=/^(c[áa]i|chai|b[ộo]|l[ầa]n|xe|c[ặa]p|h[ộo]p|l[íi]t|g[óo]i|cu[ộo]n|t[ấa]m|m[ée]t|m2?|kg|lon|b[ìi]nh|can|đ[ôo]i|chi[ếe]c|th[ùu]ng|v[ỉi]|c[ôo]ng|gi[ờo]|b[ịi]ch|t[úu]i|s[ợo]i|ống|cây|thanh|t[ấa]m|bánh|ly|hũ|tuýp|lọ|gói|set|pcs)$/iu;r.items.forEach(i=>{if(i.dvt&&!DVT.test(i.dvt.trim()))i.dvt='';const m=(i.ten||'').match(/\bBH\s*(\d{1,2})\s*TH[ÁA]NG/iu);bhRow({...i,bh:m?m[1]+' tháng':'',auto:1});});}
+  if(isFinite(r.ck)&&r.ck)setAuto('bhCK',fmt(r.ck));if(r.maDon)setAuto('bhMaDon',r.maDon);if(r.sdt)setIfEmpty('bhSDT',r.sdt);if(r.xe)setIfEmpty('bhXe',r.xe);
+  if(isFinite(r.tong))$('bhTable').dataset.tongBG=r.tong;else if(isFinite(r.tongHang))$('bhTable').dataset.tongBG=r.tongHang-(r.ck||0);
+  const c=bhCalc();bhCheck();
+  let msg=n?`✓ ${esc(name)}: báo giá${r.maDon?' '+esc(r.maDon):''} – ${n} dòng hàng${r.kh?', khách: '+esc(r.kh):''} – <b>soát lại tên hàng</b>.`:`⚠ ${esc(name)}: không tách được dòng hàng, vui lòng nhập tay.`;
+  const bg=+$('bhTable').dataset.tongBG||0;if(n&&bg&&Math.abs(bg-c.tong)>1)msg+=` <span style="color:var(--err)">Tổng báo giá ${fmt(bg)} ≠ tổng tính ${fmt(c.tong)}: kiểm tra số lượng, đơn giá, tick "đã gồm VAT".</span>`;
+  line.innerHTML=msg;}
+/* ---- khách công ty ---- */
+const isGarbled=t=>{const L=(t.match(/\p{L}/gu)||[]).length;const bad=(t.match(/[\u0400-\u04FF\u0300-\u036f\u0370-\u03FF]/g)||[]).length;return L>0&&bad/L>0.04;};
+function parseKhachCT(t){const L=cleanLines(t).map(l=>l.replace(/^[^\p{L}]{1,4}(?=(M[ãa]|Đ[ịi]a|Ng[ưu]|T[êe]n|T[ìi]nh|Đi[ệe]n|Ch[ứu]c))/u,'')),r={};const up=s=>upperRun(s.replace(/^[^:：]*[:：]\s*/,''));
+  const LOAI=/^C[ÔO]NG\s*TY\s*(TR[ÁA]CH\s*NHI[ỆE]M\s*H[ỮU]U\s*H[ẠA]N|C[ỔO]\s*PH[ẦA]N|H[ỢO]P\s*DANH)(\s*(M[ỘO]T|HAI)\s*TH[ÀA]NH\s*VI[ÊE]N(\s*TR[ỞO]\s*L[ÊE]N)?)?$/i;
+  let dd=-1;
+  for(let i=0;i<L.length;i++){const l=L[i];
+    if(!r.ten&&/t[êe]n\s*c[ôo]ng\s*ty\s*vi[ếe]t\s*b[ằa]ng\s*ti[ếe]ng\s*vi[ệe]t/iu.test(l)){const v=up(l);if(v)r.ten=v;}
+    if(!r.mst){const m=l.replace(/[\s.]/g,'').match(/m[ãa]s[ốo](doanhnghi[ệe]p|thu[ếeê]|DN)[^\d]{0,6}(\d{10}(-\d{3})?)/iu);if(m)r.mst=m[2];}
+    if(!r.diaChi&&/đ[ịi]a\s*ch[ỉi]\s*tr[ụu]\s*s[ởo]/iu.test(l)){let v=l.replace(/^.*?ch[íi]nh\s*[:：]?\s*/iu,'').replace(/^\d+\.\s*/,'');let j=i+1;while(!/\p{L}{2}/u.test(v)&&j<L.length)v=L[j++];
+      while(j<L.length&&!/đi[ệe]n\s*tho[ạa]i|^\d+\.|fax|website/iu.test(L[j])&&v.length<140&&/Vi[ệe]t\s*$/u.test(v)){v+=' '+L[j++];}r.diaChi=v.trim();}
+    if(/^đ[ịi]a\s*ch[ỉi](?!\s*(thu[ếe]|li[êe]n|tr[ụu]))\s*[:：]?\s*\S/iu.test(l)&&!r.dcTC)r.dcTC=l.replace(/^đ[ịi]a\s*ch[ỉi]\s*[:：]?\s*/iu,'');
+    if(/^đ[ịi]a\s*ch[ỉi]\s*thu[ếe]/iu.test(l)&&!r.dcThue)r.dcThue=l.replace(/^đ[ịi]a\s*ch[ỉi]\s*thu[ếe]\s*[:：]?\s*/iu,'');
+    if(!r.sdt&&/đi[ệe]n\s*tho[ạa]i/iu.test(l)){const m=l.replace(/[.\s]/g,'').match(/(0\d{9,10})/);if(m)r.sdt=m[1];}
+    if(/ng[ưu][ờo]i\s*đ[ạa]i\s*di[ệe]n\s*theo\s*ph[áa]p\s*lu[ậa]t/iu.test(l))dd=i;
+    if(/h[ọo],?\s*ch[ữu]\s*đ[ệe]m\s*v[àa]\s*t[êe]n/iu.test(l)){const v=fixName(upperRun(l.replace(/^.*?t[êe]n\s*[:：]?/iu,'').replace(/gi[ớo]i\s*t[íi]nh.*$/iu,'')));if(v.split(' ').length>=2){if(dd>=0&&i>dd)r.daiDien=v;else r.chuSH=r.chuSH||v;}}
+    if(!r.daiDien&&/^ng[ưu][ờo]i\s*đ[ạa]i\s*di[ệe]n\s*[:：]?\s*\p{Lu}/iu.test(l)&&!/theo\s*ph[áa]p/iu.test(l)){const v=fixName(upperRun(l.replace(/^ng[ưu][ờo]i\s*đ[ạa]i\s*di[ệe]n\s*[:：]?/iu,'')));if(v.split(' ').length>=2)r.daiDien=v;}
+    if(!r.chucVu&&/ch[ứu]c\s*(danh|v[ụu])\s*[:：]?\s*\p{L}/iu.test(l)){const v=l.replace(/^.*?ch[ứu]c\s*(danh|v[ụu])\s*[:：]?\s*/iu,'').trim();if(v.length<40)r.chucVu=v.charAt(0).toUpperCase()+v.slice(1);}
+  }
+  if(!r.ten){const h=L.find(l=>/^(C[ÔO]NG\s*TY|CHI\s*NH[ÁA]NH|DOANH\s*NGHI[ỆE]P|H[ỢO]P\s*T[ÁA]C\s*X[ÃA])\b/u.test(l)&&!LOAI.test(l.trim())&&upperRun(l).length>8);if(h)r.ten=upperRun(h);}
+  r.diaChi=(r.diaChi||r.dcTC||r.dcThue||'').replace(/\s+/g,' ').replace(/Th[àa]nh\s*ph[ôóòo]\b/gu,'Thành phố').replace(/H[ôòóo]\s*Ch[íi]\s*Minh/gu,'Hồ Chí Minh').replace(/,?\s*Vi[ệe]t\s*Nam\s*$/iu,'').trim();
+  if(!r.daiDien&&r.chuSH)r.daiDien=r.chuSH;
+  return r;}
+async function mstFetch(m){const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),12000);
+  const r=await fetch('https://api.vietqr.io/v2/business/'+encodeURIComponent(m),{signal:ctl.signal});clearTimeout(to);const j=await r.json();return j&&j.code==='00'&&j.data&&j.data.name?j.data:null;}
+async function bhLookupMST(auto){const m=$('bhMST').value.replace(/\s/g,'');const msg=$('bhMstMsg');
+  if(!/^\d{10}(-\d{3})?$/.test(m)){if(!auto)msg.innerHTML='<span style="color:var(--err)">Nhập MST 10 số (hoặc 10 số - 3 số) rồi bấm Tra cứu.</span>';return;}
+  const link=`<a href="https://tracuunnt.gdt.gov.vn/tcnnt/mstdn.jsp" target="_blank" rel="noopener">trang tra cứu của cơ quan thuế</a>`;
+  $('bhBtnMST').disabled=true;msg.innerHTML='<span class="spin"></span>Đang tra cứu MST '+m+'…';
+  try{const d=await mstFetch(m);if(d){const put=(id,v)=>{const e=$(id);if(v&&(!auto||!e.value.trim()||e.classList.contains('auto')))setAuto(id,v);};put('bhCtTen',d.name);put('bhCtDC',d.address);msg.innerHTML=`✓ ${auto?'Đã ưu tiên dữ liệu tra cứu MST cho tên, địa chỉ':'Đã điền theo dữ liệu tra cứu MST'}: <b>${esc(d.name)}</b>. Soát lại, có thể đối chiếu trên ${link}.`;}
+    else msg.innerHTML=`<span style="color:var(--err)">Không tìm thấy MST ${m}.</span> Kiểm tra lại số hoặc tra trên ${link}.`;}
+  catch(e){msg.innerHTML=`<span style="color:var(--err)">Không kết nối được dịch vụ tra cứu (cần Internet).</span> ${auto?'Đang giữ thông tin đọc từ file, soát kỹ hoặc ':''}tra thủ công trên ${link}.`;}
+  finally{$('bhBtnMST').disabled=false;bhCheck();}}
+function bhApplyOrg(text,name,line){let info={};
+  if(/t[êe]n\s*t[ổo]\s*ch[ứu]c|têntổ/iu.test(text)){const org=parseOrgText(text);const o=org.find(o=>/^\d{10}/.test(o.mst))||org[0];if(o)info={ten:o.ten,mst:o.mst,diaChi:o.diaChi};}
+  if(!info.ten||!info.mst){const k=parseKhachCT(text);for(const f of ['ten','mst','diaChi','daiDien','chucVu','sdt'])if(!info[f]&&k[f])info[f]=k[f];}
+  setKhMode('ct');const got=[];
+  if(info.ten){setAuto('bhCtTen',info.ten);got.push('tên công ty');}if(info.mst){setAuto('bhMST',info.mst);got.push('MST');}if(info.diaChi){setAuto('bhCtDC',info.diaChi);got.push('địa chỉ');}
+  if(info.daiDien){setAuto('bhCtDaiDien',info.daiDien);got.push('người đại diện');}if(info.chucVu)setAuto('bhCtChucVu',info.chucVu);if(info.sdt)setIfEmpty('bhSDT',info.sdt);if(info.email)setIfEmpty('bhEmail',info.email);
+  const tc=/^\d{10}(-\d{3})?$/.test(info.mst||'');if(tc)bhLookupMST(true);
+  bhCheck();line.innerHTML=got.length?`✓ ${esc(name)}: thông tin công ty (${got.join(', ')})${tc?', đang tra cứu MST để lấy tên, địa chỉ chính xác':''} – <b>soát lại</b>.`:`⚠ ${esc(name)}: không đọc được thông tin công ty, nhập MST rồi bấm Tra cứu MST.`;}
+/* ---- khách cá nhân: CCCD ---- */
+const BH_CCCD={apply:r=>{const set=(id,v)=>{if(v)setAuto(id,v);};set('bhTen',r.ten);set('bhCCCD',r.cccd);set('bhNS',r.ngaySinh);set('bhDC',r.diaChi);set('bhNC',r.ngayCap);set('bhNoiCap',r.noiCap);bhCheck();},
+  cccd:()=>$('bhCCCD').value,hasAddr:()=>!!$('bhDC').value,
+  noiCap:text=>{const e=$('bhNoiCap');if(e.value.trim()&&!e.classList.contains('auto'))return;const v=noiCapTheo($('bhNC').value,text);if(v)setAuto('bhNoiCap',v);}};
+function log4(html){const d=document.createElement('div');d.innerHTML=html;$('log4').prepend(d);return d;}
+const isBaoGia=t=>/b[áa]o\s*gi[áa]|m[ãa]\s*đ[ơo]n\s*h[àa]ng|th[àa]nh\s*ti[ềe]n|đ[ơo]n\s*gi[áa]/iu.test(t);
+const isCCCDt=t=>/c[aă]n\s*c[ưu][ớo]c|citizen|identity|full\s*name|date\s*of\s*birth|đặc\s*điểm\s*nhân\s*dạng|personal\s*identification|ngón\s*trỏ|IDVNM/iu.test(t);
+const isOrgT=t=>/m[ãa]\s*s[ốo]\s*thu[ếe]|đ[ịi]a\s*ch[ỉi]\s*thu[ếe]|ng[ưu][ờo]i\s*đ[ạa]i\s*di[ệe]n|t[êe]n\s*qu[ốo]c\s*t[ếe]|giấy\s*chứng\s*nhận\s*đăng\s*ký\s*doanh\s*nghiệp|t[êe]n\s*t[ổo]\s*ch[ứu]c|m[ãa]\s*s[ốo]\s*thu[ếe]\s*t[ổo]|têntổ|m[ãa]\s*s[ốo]\s*doanh\s*nghi[ệe]p/iu.test(t);
+async function readFile4(file){
+  const line=log4(`<span class="spin"></span>${esc(file.name)}…`);
+  try{const ext=file.name.split('.').pop().toLowerCase();
+    if(['xlsx','xls','csv'].includes(ext)){const wb=XLSX.read(await file.arrayBuffer(),{type:'array',raw:false});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''});
+      const txt=rows.slice(0,15).map(r=>r.join(' ')).join('\n');const g=goodsFromSheet(rows);const head=parseBaoGia(txt);head.items=g;bhApplyBG(head,file.name,line);return;}
+    let srcs=[];
+    if(ext==='pdf'){const {pages,text}=await pdfRead(await file.arrayBuffer(),10);
+      if(text.replace(/\s/g,'').length>60&&!isGarbled(text)){
+        if(isBaoGia(text)&&!isCCCDt(text)){const P=bgPages(pages);const t=P.map(p=>wordsText(pdfWords(p.items))).join('\n');const r=parseBaoGia(t);let g=null;try{g=bgFromItems(P.flatMap((p,k)=>p.items.map(i=>({...i,y:i.y-k*2000}))));}catch(e){console.warn(e);}
+          if(g&&g.length&&g.every(x=>x.ten)&&g.length>=r.items.length)r.items=g;bhApplyBG(r,file.name,line);return;}
+        if(isOrgT(text)&&!isCCCDt(text)){bhApplyOrg(text,file.name,line);return;}
+        srcs.push({text});}
+      else for(const p of pages)srcs.push({cv:await pdfPageCanvas(p.page,2.5)});}
+    else srcs.push({bmp:await fileBitmap(file)});
+    const img0=srcs[0].bmp||srcs[0].cv;
+    if(img0&&!srcs[0].text){const q=tryQR(img0);const qr=q&&parseCCCDqr(q);
+      if(!qr){await getOCR(h=>line.innerHTML=h);const o=await ocrLines(img0,'3');const t=o.lines.map(l=>l.text).join('');
+        if(!isCCCDt(t)&&isOrgT(t)&&!/b[áa]o\s*gi[áa]|th[àa]nh\s*ti[ềe]n/iu.test(t)){line.innerHTML=`<span class="spin"></span>${esc(file.name)}: đang đọc thông tin công ty…`;const t6=await ocr(img0,'6');bhApplyOrg(t+'\n'+t6,file.name,line);return;}
+        if(!isCCCDt(t)){line.innerHTML=`<span class="spin"></span>${esc(file.name)}: đang đọc bảng báo giá…`;const pt=[];let hit=-1;
+          for(let k=0;k<srcs.length;k++){if(hit>=0&&/t[ổo]ng\s*thanh\s*to[áa]n/iu.test(pt[hit].text))break;if(srcs.length>1)line.innerHTML=`<span class="spin"></span>${esc(file.name)}: đang đọc trang ${k+1}/${srcs.length}…`;
+            const tx=await ocr(srcs[k].bmp||srcs[k].cv,'6');pt.push({text:tx});if(hit<0&&/B[ẢA]NG\s*B[ÁA]O\s*GI[ÁA]|th[àa]nh\s*ti[ềe]n/iu.test(tx))hit=k;}
+          bhApplyBG(parseBaoGia(bgPages(pt).map(p=>p.text).join('\n')),file.name,line);return;}
+        srcs[0].o=o;srcs[0].t0=t;}}
+    setKhMode('cn');const {got,text}=await readCCCDSrcs(srcs,line,BH_CCCD);
+    const miss=[['bhTen','họ tên'],['bhCCCD','số CCCD'],['bhNS','ngày sinh'],['bhDC','địa chỉ']].filter(([i])=>!$(i).value.trim()).map(x=>x[1]);
+    line.innerHTML=got.length?`✓ ${esc(file.name)}: CCCD ${got.join(', ')} – <b>soát lại</b>.`+(miss.length?` Còn thiếu: ${miss.join(', ')}.`:''):`⚠ ${esc(file.name)}: không nhận ra báo giá/CCCD/giấy ĐKDN, vui lòng nhập tay.`;
+  }catch(e){console.error(e);line.innerHTML=`✕ ${esc(file.name)}: ${esc(/fetch|network|load/i.test(e.message||e)?'không tải được bộ nhận dạng chữ (cần Internet lần đầu).':(e.message||e))}`;}
+}
+/* ---- chế độ, lưu, mở ---- */
+function setKhMode(m){$('t4').classList.toggle('ct',m==='ct');document.querySelectorAll('#bhMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));bhCheck();}
+function bhTTVis(){const coc=document.querySelector('input[name=bhTT]:checked').value==='COC';document.querySelectorAll('#t4 .bhCoc').forEach(e=>e.style.display=coc?'':'none');}
+const BH_FIELDS=['bhNgay','bhSo','bhVe','bhDaiDien','bhChucVu','bhTen','bhNS','bhCCCD','bhNC','bhNoiCap','bhDC','bhMST','bhCtTen','bhCtDC','bhCtDaiDien','bhCtChucVu','bhEmail','bhSDT','bhXe','bhMaDon','bhVAT','bhCK','bhPT','bhCoc','bhDatHang','bhThiCong','bhBHThem','bbSo4'];
+function bhSave(){const o={v:1,mode:isKhCT()?'ct':'cn',f:{},gom:$('bhGomVAT').checked,tt:document.querySelector('input[name=bhTT]:checked').value,coc:!!$('bhCoc').dataset.edited,rows:bhRows().map(r=>({ten:r.ten,dvt:r.dvt,sl:isFinite(r.sl)?r.sl:'',dg:isFinite(r.dg)?r.dg:'',bh:r.bh}))};BH_FIELDS.forEach(i=>o.f[i]=$(i).value);
+  download(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),`Ho_so_hop_dong_${slug($('bhSo').value)}_${slug(isKhCT()?$('bhCtTen').value:$('bhTen').value)}.json`);}
+async function bhOpen(f){const o=JSON.parse(await f.text());setKhMode(o.mode||'cn');BH_FIELDS.forEach(i=>{if(o.f&&i in o.f)$(i).value=o.f[i];});['bhSo','bbSo4','bhVAT'].forEach(i=>$(i).dataset.edited='1');
+  if(o.coc)$('bhCoc').dataset.edited='1';else delete $('bhCoc').dataset.edited;$('bhGomVAT').checked=o.gom!==false;document.querySelector(`input[name=bhTT][value=${o.tt==='MOTLAN'?'MOTLAN':'COC'}]`).checked=true;bhTTVis();
+  $('bhTable').tBodies[0].innerHTML='';delete $('bhTable').dataset.tongBG;(o.rows&&o.rows.length?o.rows:[{}]).forEach(bhRow);document.querySelectorAll('#t4 .auto').forEach(e=>e.classList.remove('auto'));bhCalc();bhCheck();}
+function bhReset(ask){if(ask&&!confirm('Xóa toàn bộ thông tin hợp đồng đang nhập?'))return;
+  BH_FIELDS.forEach(i=>{$(i).value='';$(i).classList.remove('auto');});['bhSo','bbSo4','bhVAT','bhCoc'].forEach(i=>delete $(i).dataset.edited);
+  $('bhNgay').value=todayISO();$('bhVe').value='lắp đặt và yêu cầu nâng cấp xe';$('bhDaiDien').value=KV.daiDien.toUpperCase();$('bhChucVu').value=KV.chucVu;$('bhPT').value='30';$('bhGomVAT').checked=true;
+  document.querySelector('input[name=bhTT][value=COC]').checked=true;bhTTVis();bhVatAuto();bhSyncSo();$('bhMstMsg').innerHTML='';$('log4').innerHTML='';
+  $('bhTable').tBodies[0].innerHTML='';delete $('bhTable').dataset.tongBG;bhRow();setKhMode('cn');}
+document.querySelectorAll('#bhMode button').forEach(b=>b.onclick=()=>setKhMode(b.dataset.m));
+$('bhAdd').onclick=()=>bhRow();$('bhBtnMST').onclick=()=>bhLookupMST(false);
+$('bhNgay').addEventListener('change',()=>{bhVatAuto();bhSyncSo();bhCalc();bhCheck();});
+$('bhSo').addEventListener('input',()=>{$('bhSo').dataset.edited='1';if(!$('bbSo4').dataset.edited)$('bbSo4').value=bbFromSo($('bhSo').value);});$('bbSo4').addEventListener('input',()=>$('bbSo4').dataset.edited='1');
+$('bhVAT').addEventListener('change',()=>{$('bhVAT').dataset.edited='1';bhCalc();});$('bhGomVAT').addEventListener('change',()=>bhCalc());
+['bhCK','bhPT'].forEach(i=>$(i).addEventListener('input',()=>bhCalc()));$('bhPT').addEventListener('input',()=>delete $('bhCoc').dataset.edited);
+$('bhCoc').addEventListener('input',()=>{$('bhCoc').dataset.edited='1';bhCalc();});
+['bhCK','bhCoc'].forEach(i=>$(i).addEventListener('blur',()=>{const v=parseNum($(i).value);if(isFinite(v))$(i).value=fmt(v);}));
+document.querySelectorAll('input[name=bhTT]').forEach(r=>r.addEventListener('change',()=>{bhTTVis();bhCheck();}));
+document.querySelectorAll('#t4 .card input,#t4 .card select').forEach(e=>e.addEventListener('input',()=>bhCheck()));
+$('bhMST').addEventListener('blur',()=>{if(/^\d{10}(-\d{3})?$/.test($('bhMST').value.trim())&&!$('bhCtTen').value.trim())bhLookupMST(true);});
+$('btnBH').onclick=()=>{const {E}=bhCheck();if(E.length){alert('Chưa tạo được:\n- '+E.join('\n- '));return;}exportBH().catch(e=>alert('Lỗi: '+e.message));};
+$('btnBB4').onclick=()=>{const {E}=bhCheck();if(E.length){alert('Chưa tạo được:\n- '+E.join('\n- '));return;}exportBB4().catch(e=>alert('Lỗi: '+e.message));};
+$('bhSave').onclick=bhSave;$('bhOpen').onclick=()=>$('bhFile').click();$('bhFile').onchange=e=>{if(e.target.files[0])bhOpen(e.target.files[0]);e.target.value='';};$('bhReset').onclick=()=>bhReset(true);
+dropzone($('drop4'),$('file4'),readFile4);
+bhReset(false);
+
+window.__mmk={parseBaoGia,bgFromItems,joinFrags,vnSyl,parseKhachCT,isGarbled,bhData,ocrLines,ocrDigits,parseCCCDBack,kvData,pdfRead,parseOrgText,parseReceiptHead,ocr,fileBitmap,canvasFrom,parseInvoiceText,parseCCCDText,parseInvoiceXML,docSo,parseNum,goodsFromLines,t2,getBK};
 </script>
 </body>
 </html>
