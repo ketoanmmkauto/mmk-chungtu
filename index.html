@@ -481,7 +481,8 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
 <li>Chọn loại khách: <b>Cá nhân</b> hoặc <b>Công ty</b>. Với khách công ty, khi đọc được MST từ ảnh/PDF, tool <b>ưu tiên tra cứu MST</b> để lấy tên, địa chỉ chính xác (ảnh mờ vẫn đúng); không có Internet thì giữ thông tin đọc từ file.</li>
 <li><b>Đọc file:</b> kéo thả <b>báo giá</b> (ảnh/PDF in từ KiotViet, file Excel) – tool điền Phụ lục hàng hóa, mã đơn hàng, SĐT, biển số xe, tổng tiền; <b>CCCD</b> mặt trước, mặt sau (ảnh/PDF) cho khách cá nhân; <b>giấy ĐK doanh nghiệp</b> hoặc ảnh tra cứu MST cho khách công ty. Khách công ty chỉ cần nhập MST rồi bấm <b>Tra cứu MST</b>. Ô nền vàng phải soát lại.</li>
 <li><b>Phụ lục 01:</b> sửa, thêm, xóa dòng được; cột <b>Bảo hành</b> ghi thời hạn từng hạng mục (nếu có). Mặc định <b>giá báo giá đã gồm VAT</b>: tool tách ngược đơn giá chưa thuế và thuế GTGT (8% đến hết 31/12/2026, từ 2027 tự chuyển 10%, sửa được) để tổng hợp đồng bằng đúng tổng thanh toán trên báo giá. Bỏ tick nếu giá báo giá chưa gồm VAT.</li>
-<li><b>Thanh toán:</b> <b>đặt cọc theo %</b> (đợt 1 khi ký hợp đồng, đợt 2 sau khi lắp đặt xong) hoặc <b>thanh toán 1 lần</b> sau khi hoàn thành lắp đặt. Tiền cọc tự tính, sửa được.</li>
+<li><b>Thanh toán:</b> <b>đặt cọc theo %</b> (cọc khi ký hợp đồng, phần còn lại sau khi nghiệm thu) hoặc <b>thanh toán 1 lần</b> sau khi hoàn thành lắp đặt. Tiền cọc tự tính, sửa được.</li>
+<li><b>Hóa đơn khi có đặt cọc:</b> hợp đồng ghi rõ đây là tiền đặt cọc để <b>bảo đảm thực hiện hợp đồng</b>, nên lúc nhận cọc chưa lập hóa đơn. Khi nghiệm thu, bàn giao: lập hóa đơn cho <b>toàn bộ giá trị</b> (không trừ tiền cọc), đồng thời tải <b>Biên bản cấn trừ tiền đặt cọc</b>. Phiếu thu và nội dung chuyển khoản phải ghi “đặt cọc hợp đồng số …”, không ghi “tạm ứng” hay “thanh toán trước”: tiền thu trước cho dịch vụ thì phải lập hóa đơn ngay khi thu.</li>
 <li><b>Số hợp đồng</b> tự sinh dạng 2412-001/2026/HĐDV-MMK, số thứ tự tăng mỗi lần tải hợp đồng <b>trên máy này</b>; nhiều người cùng lập trong ngày thì kiểm tra trùng số. Biên bản lấy cùng số, đuôi BBNT.</li>
 <li>Bấm <b>Tải Hợp đồng + Phụ lục (Word)</b>. Khi giao xe, bấm <b>Tải Biên bản nghiệm thu và bàn giao (Word)</b> – ngày biên bản để trống điền tay. Bấm <b>Lưu hồ sơ</b> để lần sau mở lại lập biên bản, không phải nhập lại.</li>
 </ol></details>
@@ -549,9 +550,10 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
     <div class="radios"><label><input type="radio" name="bhTT" value="COC" checked> Đặt cọc theo %</label><label><input type="radio" name="bhTT" value="MOTLAN"> Thanh toán 1 lần khi hoàn thành lắp đặt</label></div>
     <div class="row bhCoc">
       <div class="f"><label>Tỷ lệ cọc (%)</label><input id="bhPT" class="num" value="30"></div>
-      <div class="f"><label>Đợt 1 – tạm ứng (đồng)</label><input id="bhCoc" class="num"></div>
-      <div class="f"><label>Đợt 2 – còn lại</label><input id="bhCon" readonly tabindex="-1" style="background:#f6f5f1"></div>
+      <div class="f"><label>Tiền đặt cọc (đồng)</label><input id="bhCoc" class="num"></div>
+      <div class="f"><label>Còn lại sau khi trừ cọc</label><input id="bhCon" readonly tabindex="-1" style="background:#f6f5f1"></div>
     </div>
+    <div class="hint bhCoc" style="margin:-4px 0 8px">Nhận cọc chưa lập hóa đơn; khi nghiệm thu, bàn giao lập hóa đơn toàn bộ giá trị rồi cấn trừ cọc. Phiếu thu, nội dung chuyển khoản ghi “đặt cọc hợp đồng số …”, không ghi “tạm ứng”.</div>
     <div class="row">
       <div class="f"><label>Thời gian đặt hàng (ngày, để trống: chấm chấm)</label><input id="bhDatHang" class="num"></div>
       <div class="f"><label>Thời gian thi công (ngày kể từ ngày nhận xe)</label><input id="bhThiCong" class="num"></div>
@@ -571,6 +573,19 @@ body.pn .bkOnly{display:none!important}body:not(.pn) .pnOnly{display:none!import
   <div class="card"><h2>Biên bản nghiệm thu và bàn giao</h2>
     <div class="row"><div class="f"><label>Số biên bản</label><input id="bbSo4"></div></div>
     <div class="actions"><button class="b p" id="btnBB4">Tải Biên bản nghiệm thu và bàn giao (Word)</button></div>
+  </div>
+  <div class="card bhCoc"><h2>Biên bản cấn trừ tiền đặt cọc</h2>
+    <div class="row"><div class="f"><label>Số biên bản</label><input id="bhCtSo"></div></div>
+    <div class="row">
+      <div class="f"><label>Tiền cọc thực nhận</label><input id="bhCocNhan" class="num"></div>
+      <div class="f"><label>Ngày nhận cọc</label><input id="bhCocNgay" type="date"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>Phát sinh thêm, đã gồm VAT (nếu có)</label><input id="bhPhatSinh" class="num"></div>
+      <div class="f"><label>Số hóa đơn GTGT (nếu đã lập)</label><input id="bhSoHD"></div>
+    </div>
+    <div class="hint" id="bhCtKQ" style="margin-bottom:8px"></div>
+    <div class="actions"><button class="b p" id="btnCT4">Tải Biên bản cấn trừ tiền đặt cọc (Word)</button></div>
   </div>
   <div class="card"><h2>Hồ sơ</h2>
     <div class="actions"><button class="b" id="bhSave">Lưu hồ sơ (.json)</button><button class="b" id="bhOpen">Mở hồ sơ…</button><input type="file" id="bhFile" accept=".json" hidden><button class="b" id="bhReset">Làm mới</button></div>
@@ -12165,6 +12180,10 @@ function bhSeqUse(){const v=$('bhNgay').value;const m=$('bhSo').value.match(/^(\
 const bbFromSo=s=>String(s||'').replace(/HĐDV/i,'BBNT');
 function bhSyncSo(){if(!$('bhSo').dataset.edited)$('bhSo').value=bhSoAuto();if(!$('bbSo4').dataset.edited)$('bbSo4').value=bbFromSo($('bhSo').value);}
 function bhVatAuto(){if($('bhVAT').dataset.edited)return;const y=+($('bhNgay').value||'').slice(0,4);$('bhVAT').value=y&&y>=2027?'10':'8';}
+const ctFromSo=s=>{const t=String(s||'').replace(/HĐDV/i,'BBCT');return t&&t===String(s)?t+'/BBCT':t;};
+function bhCtCalc(x){const nhan=parseNum($('bhCocNhan').value),ps=parseNum($('bhPhatSinh').value);const c=isFinite(nhan)?nhan:x.coc,p=isFinite(ps)?ps:0,phai=x.tong+p;return {coc:c,ps:p,phai,con:phai-c,ok:c>0&&phai>0&&p>=0&&c<=phai};}
+function bhCtShow(x){$('bhCtSo').placeholder=ctFromSo(x.so);$('bhCocNhan').placeholder=isFinite(x.coc)?fmt(x.coc):'';const r=bhCtCalc(x);
+  $('bhCtKQ').innerHTML=!(x.tong>0)?'Nhập hàng hóa ở Phụ lục 01 để tính.':r.ok?`Lập hóa đơn: <b>${fmt(r.phai)}</b> · Trừ cọc: <b>${fmt(r.coc)}</b> · Khách còn trả: <b>${fmt(r.con)}</b>`:'<span style="color:var(--err)">Tiền cọc phải lớn hơn 0 và không vượt tổng tiền phải thanh toán; phát sinh không được âm.</span>';}
 const fmtD=n=>isFinite(n)?Number(n).toLocaleString('vi-VN',{maximumFractionDigits:2}):'';
 function bhRow(r={}){const tr=document.createElement('tr');
   tr.innerHTML=`<td><textarea class="bh-ten" rows="2"></textarea></td><td><input class="bh-dvt"></td><td class="num"><input class="bh-sl num"></td><td class="num"><input class="bh-dg num"></td><td class="num"><input class="bh-tt num" readonly tabindex="-1" style="background:#f6f5f1"></td><td><input class="bh-bh"></td><td><button class="b sm">✕</button></td>`;
@@ -12201,6 +12220,7 @@ function bhCheck(){const x=bhData(),E=[],W=[];
   if(x.tt==='COC'){if(!isFinite(x.coc)||x.coc<=0)E.push('Chưa có số tiền đặt cọc đợt 1.');else if(x.coc>=x.tong)E.push('Tiền cọc phải nhỏ hơn tổng giá trị hợp đồng.');}
   if(document.querySelector('#t4 .auto'))W.push('Còn ô nền vàng do tool tự điền: soát lại với chứng từ gốc.');
   if(!x.daiDien)W.push('Chưa có người đại diện Bên A.');
+  bhCtShow(x);
   $('chk4').innerHTML=E.map(s=>`<div class="msg err">${esc(s)}</div>`).join('')+W.map(s=>`<div class="msg warn">${esc(s)}</div>`).join('')+(!E.length&&!W.length?'<div class="msg ok">Đủ thông tin.</div>':'');return {E,W};}
 function bhHeader(left3,right3){return wtbl([{cells:[{paras:[wp(wr('CÔNG TY TNHH TM & DV',{b:true}),{al:'center',after:0}),wp(wr('MMK VIỆT NAM',{b:true}),{al:'center',after:0}),wp(wr(left3),{al:'center',after:0})]},
   {paras:[wp(wr('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',{b:true}),{al:'center',after:0}),wp(wr('Độc lập – Tự do – Hạnh phúc',{b:true}),{al:'center',after:0}),wp(wr(right3,{i:true}),{al:'center',after:0})]}]}],[3900,5454],{noBorder:true});}
@@ -12222,6 +12242,30 @@ function bhTable(x){const hasBH=x.lines.some(l=>l.bh);const W=hasBH?[600,3254,65
     ...(x.ck?[tot('CHIẾT KHẤU','-'+fmt(x.ckN))]:[]),tot('CỘNG TIỀN HÀNG',fmt(x.net)),tot('THUẾ VAT ('+x.r+'%)',fmt(x.vat)),tot('TỔNG CỘNG',fmt(x.tong)),
     {cells:[{t:'Số tiền bằng chữ: '+docSo(x.tong)+'./.',i:true,span:n}]}],W);}
 const bhXeTxt=x=>x.xe?` (xe ${x.xe})`:'';
+const bhPctTxt=x=>isFinite(x.pt)&&Math.abs(x.coc-x.tong*x.pt/100)<=500?fmtQ(x.pt)+'%':'khoảng '+(x.coc/x.tong*100).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%';
+async function exportCT4(){const x=bhData(),r=bhCtCalc(x);const [y,m,d]=x.ngay.split('-');const v=id=>$(id).value.trim();const so=v('bhCtSo')||ctFromSo(x.so);const cn=v('bhCocNgay')?v('bhCocNgay').split('-').reverse().join('/'):'……/……/20……';
+  const row=(n,t,s,b)=>({cells:[{t:n,al:'center',b},{t,b},{t:s,al:'right',b}]});
+  const tbl=wtbl([{head:true,cells:[{t:'STT'},{t:'Nội dung'},{t:'Số tiền (VNĐ)'}]},
+    row('1',`Giá trị Hợp đồng số ${x.so} (đã gồm thuế GTGT)`,fmt(x.tong)),row('2','Giá trị phát sinh thực tế, đã gồm thuế GTGT (nếu có)',fmt(r.ps)),
+    row('3','Tổng số tiền Bên B phải thanh toán, bằng giá trị lập hóa đơn (3 = 1 + 2)',fmt(r.phai),true),
+    row('4',`Tiền đặt cọc Bên A đã nhận ngày ${cn}, được trừ vào tiền thanh toán`,fmt(r.coc)),
+    row('5','Số tiền Bên B còn phải thanh toán (5 = 3 - 4)',fmt(r.con),true)],[700,6654,2000]);
+  const b=bhHeader('Số: '+so,'')+
+    wp(wr('BIÊN BẢN CẤN TRỪ CÔNG NỢ',{b:true,sz:30}),{al:'center',before:240,after:0})+wp(wr('(Trừ tiền đặt cọc vào tiền thanh toán Hợp đồng)',{i:true}),{al:'center',after:160})+
+    wp(wr(`- Căn cứ Hợp đồng dịch vụ số ${x.so} ký ngày ${d}/${m}/${y} giữa hai bên;`,{i:true}),{after:0})+
+    wp(wr(`- Căn cứ Biên bản nghiệm thu và bàn giao số ${x.bbSo}.`,{i:true}))+
+    P(`Hôm nay, ${DATE_BLANK}, tại ${MMK.ten}, chúng tôi gồm:`)+bhBenA(x)+bhBenB(x)+
+    P(`Hai bên đối chiếu và thống nhất trừ tiền đặt cọc vào tiền thanh toán Hợp đồng${bhXeTxt(x)} như sau:`,{before:80})+tbl+
+    P([wr('Số tiền cấn trừ bằng chữ: '),wr(docSo(r.coc)+'./.',{i:true})],{before:80})+
+    P([wr('Số tiền còn phải thanh toán bằng chữ: '),wr(r.con?docSo(r.con)+'./.':'Không đồng./.',{i:true})])+
+    (r.con?P('Hình thức thanh toán số tiền còn lại: chuyển khoản vào tài khoản Bên A nêu trên, trước thời điểm bàn giao xe.'):'')+
+    P([wr('Hai bên thống nhất:',{b:true})],{before:100,keep:true})+
+    ['Kể từ ngày ký Biên bản này, khoản tiền tại dòng 4 chuyển từ tiền đặt cọc thành tiền thanh toán Hợp đồng. Nghĩa vụ thanh toán của Bên B được giảm tương ứng và Bên A không còn nghĩa vụ hoàn trả tiền đặt cọc.',
+     `Bên A lập hóa đơn giá trị gia tăng${v('bhSoHD')?' (số '+v('bhSoHD')+')':''} cho Bên B theo đúng tổng giá trị tại dòng 3. Việc cấn trừ không làm giảm giá trị ghi trên hóa đơn.`,
+     'Hai bên đã đối chiếu và xác nhận các số liệu trên là đúng. Biên bản được lập thành hai (02) bản, mỗi bên giữ một (01) bản và có giá trị như nhau.'].map((t,i)=>P(`${i+1}. ${t}`,{ind:360,hang:360})).join('')+
+    wp('',{after:160})+bhSign(x);
+  await makeDocx(b,`Bien_ban_can_tru_coc_${slug(so)}_${slug(x.ten)}.docx`);
+}
 async function exportBH(){const x=bhData();const [y,m,d]=x.ngay.split('-');const T=fmt(x.tong)+' VNĐ (Bằng chữ: '+docSo(x.tong)+'./.)';const ngay=n=>n?n+' ngày':'........ngày';
   let b=bhHeader('Số: '+x.so,`${KV.noiKy}, ngày ${d} tháng ${m} năm ${y}`)+
     wp(wr('HỢP ĐỒNG DỊCH VỤ',{b:true,sz:30}),{al:'center',before:240,after:0})+wp(wr('Về việc cung cấp dịch vụ: '+x.ve,{i:true}),{al:'center',after:160})+
@@ -12233,11 +12277,12 @@ async function exportBH(){const x=bhData();const [y,m,d]=x.ngay.split('-');const
     P('2. Giá trị hợp đồng: '+T)+
     P('Giá trị Hợp đồng trên đây đã bao gồm thuế suất VAT, thuế, phí, lệ phí và các chi phí khác có liên quan đến việc thực hiện Hợp đồng này.')+
     P('Giá nêu trên là cố định, không thay đổi trong quá trình cung cấp Dịch vụ. Trường hợp phát sinh thêm chi phí, Bên A sẽ thông báo cho Bên B và phải được sự đồng ý trước của Bên B bằng văn bản hoặc email mới thực hiện và có giá trị thanh toán.')+
-    P('3. Thời hạn thanh toán:')+
-    (x.tt==='COC'?P(`- Đợt 1: Bên B sẽ thanh toán số tiền tạm ứng cho Bên A là ${fmt(x.coc)} VNĐ (Số tiền bằng chữ: ${docSo(x.coc)}./.), tương đương ${fmtQ(x.pt)}% giá trị Hợp đồng, vào tài khoản Bên A ngay sau khi ký Hợp đồng và Bên A sẽ tiến hành đặt hàng, sản xuất các hạng mục liên quan tới Phụ lục Hợp đồng này.`)+
-      P(`- Đợt 2: Bên B sẽ thanh toán số tiền còn lại ${fmt(x.tong-x.coc)} VNĐ (Số tiền bằng chữ: ${docSo(x.tong-x.coc)}./.) và phần phát sinh thực tế (nếu có) vào tài khoản Bên A sau khi Bên A hoàn thành lắp đặt cho Bên B. Khoản thanh toán này sẽ không được hoàn trả.`)
+    P(x.tt==='COC'?'3. Đặt cọc và thời hạn thanh toán:':'3. Thời hạn thanh toán:')+
+    (x.tt==='COC'?P(`a) Đặt cọc: Ngay sau khi ký Hợp đồng, Bên B chuyển vào tài khoản Bên A số tiền đặt cọc ${fmt(x.coc)} VNĐ (Số tiền bằng chữ: ${docSo(x.coc)}./.), tương đương ${bhPctTxt(x)} giá trị Hợp đồng, để bảo đảm thực hiện Hợp đồng theo Điều 328 Bộ luật Dân sự năm 2015. Đây là tiền đặt cọc, không phải tiền tạm ứng hoặc thanh toán trước cho hàng hóa, dịch vụ. Sau khi nhận tiền đặt cọc, Bên A tiến hành đặt hàng, sản xuất các hạng mục liên quan tới Phụ lục Hợp đồng này.`)+
+      P('b) Xử lý tiền đặt cọc: Khi Bên A hoàn thành lắp đặt và hai bên ký Biên bản nghiệm thu và bàn giao, toàn bộ tiền đặt cọc được trừ vào số tiền Bên B phải thanh toán; hai bên lập Biên bản cấn trừ công nợ (tiền đặt cọc) để xác nhận. Trước thời điểm này, tiền đặt cọc không được dùng để thanh toán giá trị Hợp đồng. Nếu Bên B từ chối thực hiện Hợp đồng thì tiền đặt cọc thuộc về Bên A; nếu Bên A từ chối thực hiện Hợp đồng thì Bên A phải trả lại tiền đặt cọc và một khoản tiền tương đương giá trị tiền đặt cọc cho Bên B.')+
+      P(`c) Thanh toán phần còn lại: Sau khi trừ tiền đặt cọc, Bên B thanh toán số tiền còn lại ${fmt(x.tong-x.coc)} VNĐ (Số tiền bằng chữ: ${docSo(x.tong-x.coc)}./.) và phần phát sinh thực tế (nếu có) vào tài khoản Bên A sau khi hoàn thành nghiệm thu, trước thời điểm bàn giao xe. Khoản thanh toán này sẽ không được hoàn trả.`)
      :P(`- Số tiền ${T} và phần phát sinh thực tế (nếu có) sẽ được thanh toán vào tài khoản Bên A sau khi Bên A hoàn thành lắp đặt cho Bên B. Khoản thanh toán này sẽ không được hoàn trả.`))+
-    P('Chứng từ thanh toán:')+P('- Bên A sẽ xuất hóa đơn hợp lệ cho Bên B;',{ind:360})+P('- Biên bản nghiệm thu bàn giao từ Bên A khớp với hóa đơn.',{ind:360})+
+    P('Chứng từ thanh toán:')+(x.tt==='COC'?P('- Khi nhận tiền đặt cọc, Bên A lập chứng từ thu tiền ghi rõ nội dung đặt cọc, chưa lập hóa đơn giá trị gia tăng;',{ind:360})+P('- Khi hoàn thành, nghiệm thu và bàn giao, Bên A lập hóa đơn giá trị gia tăng cho toàn bộ giá trị Hợp đồng và phần phát sinh (nếu có), không phụ thuộc Bên B đã thanh toán đủ hay chưa. Việc trừ tiền đặt cọc không làm giảm giá trị ghi trên hóa đơn;',{ind:360})+P('- Biên bản cấn trừ công nợ (tiền đặt cọc);',{ind:360}):P('- Bên A sẽ xuất hóa đơn hợp lệ cho Bên B;',{ind:360}))+P('- Biên bản nghiệm thu bàn giao từ Bên A khớp với hóa đơn.',{ind:360})+
     P('4. Thời gian đặt hàng: '+ngay(x.datHang)+'.')+P('5. Thời gian thi công: '+ngay(x.thiCong)+' kể từ ngày nhận xe.')+
     P('Biên bản nghiệm thu sẽ được ký ngay sau khi kết thúc dịch vụ. Trong thời gian thực hiện triển khai Dịch vụ, hai bên chủ động thương lượng, giải quyết các vấn đề phát sinh (nếu có). Nếu hết thời hạn thực hiện Dịch vụ, Bên A đã thực hiện đầy đủ các hạng mục được mô tả chi tiết trong Phụ lục đính kèm theo đúng tiến độ, chất lượng đảm bảo đúng theo yêu cầu của Bên B thì hai Bên sẽ tiến hành nghiệm thu các hạng mục và cùng nhau ký Biên bản nghiệm thu.')+
     P('Trong trường hợp có điều chỉnh, phát sinh hạng mục, Bên A chỉ thực hiện khi nhận được sự đồng ý bằng email/văn bản của Bên B và Bên B có trách nhiệm ký vào Bảng Nghiệm thu – Phần Hạng mục bổ sung phát sinh (nếu có).')+
@@ -12281,7 +12326,7 @@ async function exportBB4(){const x=bhData();const [y,m,d]=x.ngay.split('-');cons
     P(`Hôm nay, ngày …. tháng …. năm ${yy}, chúng tôi gồm có:`)+bhBenA(x,true)+bhBenB(x)+
     P(`Bên A giao lắp đặt các hàng hóa và cung cấp dịch vụ nâng cấp xe cho Bên B${bhXeTxt(x)} theo các hạng mục tại báo giá kiêm yêu cầu lắp đặt${x.maDon?' số '+x.maDon:''} (đính kèm) như sau:`,{before:80})+bhTable(x)+
     P('Sau khi kiểm tra, xem xét, hai bên đồng ý xác nhận:',{before:120})+
-    ['Bên A đã cung cấp hoàn tất các mặt hàng theo đúng hợp đồng nêu trên.','Từ lúc tiến hành bàn giao đến nay các sản phẩm đều không có hư hỏng và có thể tiến hành thanh toán.','Bên A chính thức bàn giao cho Bên B kể từ ngày hoàn tất thanh toán và nâng cấp.','Bên A đã hướng dẫn cho Bên B cách vận hành và các thao tác sửa chữa.','Bên B có trách nhiệm bảo quản và sử dụng hàng hóa theo đúng kỹ thuật và tiêu chuẩn.','Biên bản nghiệm thu bàn giao được lập thành hai (02) bản, mỗi bên giữ một (01) bản đều có giá trị như nhau.','Thời hạn bảo hành theo chi tiết nêu trên (nếu có) và chính sách bảo hành của Bên A; kể từ khi Bên B thông báo, Bên A sẽ có mặt xử lý hoàn tất bảo hành.']
+    ['Bên A đã cung cấp hoàn tất các mặt hàng theo đúng hợp đồng nêu trên.','Từ lúc tiến hành bàn giao đến nay các sản phẩm đều không có hư hỏng và có thể tiến hành thanh toán.',...(x.tt==='COC'?['Tiền đặt cọc Bên B đã chuyển được trừ vào số tiền phải thanh toán theo Biên bản cấn trừ công nợ số '+($('bhCtSo').value.trim()||ctFromSo(x.so))+'.']:[]),'Bên A chính thức bàn giao cho Bên B kể từ ngày hoàn tất thanh toán và nâng cấp.','Bên A đã hướng dẫn cho Bên B cách vận hành và các thao tác sửa chữa.','Bên B có trách nhiệm bảo quản và sử dụng hàng hóa theo đúng kỹ thuật và tiêu chuẩn.','Biên bản nghiệm thu bàn giao được lập thành hai (02) bản, mỗi bên giữ một (01) bản đều có giá trị như nhau.','Thời hạn bảo hành theo chi tiết nêu trên (nếu có) và chính sách bảo hành của Bên A; kể từ khi Bên B thông báo, Bên A sẽ có mặt xử lý hoàn tất bảo hành.']
       .map((t,i)=>P(`${i+1}. ${t}`,{ind:360,hang:360})).join('')+
     wp('',{after:160})+bhSign(x);
   await makeDocx(b,`Bien_ban_nghiem_thu_ban_giao_${slug(x.bbSo)}_${slug(x.ten)}.docx`);
@@ -12460,10 +12505,10 @@ async function readFile4(file){
 /* ---- chế độ, lưu, mở ---- */
 function setKhMode(m){$('t4').classList.toggle('ct',m==='ct');document.querySelectorAll('#bhMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));bhCheck();}
 function bhTTVis(){const coc=document.querySelector('input[name=bhTT]:checked').value==='COC';document.querySelectorAll('#t4 .bhCoc').forEach(e=>e.style.display=coc?'':'none');}
-const BH_FIELDS=['bhNgay','bhSo','bhVe','bhDaiDien','bhChucVu','bhTen','bhNS','bhCCCD','bhNC','bhNoiCap','bhDC','bhMST','bhCtTen','bhCtDC','bhCtDaiDien','bhCtChucVu','bhEmail','bhSDT','bhXe','bhMaDon','bhVAT','bhCK','bhPT','bhCoc','bhDatHang','bhThiCong','bhBHThem','bbSo4'];
+const BH_FIELDS=['bhNgay','bhSo','bhVe','bhDaiDien','bhChucVu','bhTen','bhNS','bhCCCD','bhNC','bhNoiCap','bhDC','bhMST','bhCtTen','bhCtDC','bhCtDaiDien','bhCtChucVu','bhEmail','bhSDT','bhXe','bhMaDon','bhVAT','bhCK','bhPT','bhCoc','bhDatHang','bhThiCong','bhBHThem','bbSo4','bhCtSo','bhCocNhan','bhCocNgay','bhPhatSinh','bhSoHD'];
 function bhSave(){const o={v:1,mode:isKhCT()?'ct':'cn',f:{},gom:$('bhGomVAT').checked,tt:document.querySelector('input[name=bhTT]:checked').value,coc:!!$('bhCoc').dataset.edited,rows:bhRows().map(r=>({ten:r.ten,dvt:r.dvt,sl:isFinite(r.sl)?r.sl:'',dg:isFinite(r.dg)?r.dg:'',bh:r.bh}))};BH_FIELDS.forEach(i=>o.f[i]=$(i).value);
   download(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),`Ho_so_hop_dong_${slug($('bhSo').value)}_${slug(isKhCT()?$('bhCtTen').value:$('bhTen').value)}.json`);}
-async function bhOpen(f){const o=JSON.parse(await f.text());setKhMode(o.mode||'cn');BH_FIELDS.forEach(i=>{if(o.f&&i in o.f)$(i).value=o.f[i];});['bhSo','bbSo4','bhVAT'].forEach(i=>$(i).dataset.edited='1');
+async function bhOpen(f){const o=JSON.parse(await f.text());setKhMode(o.mode||'cn');['bhCtSo','bhCocNhan','bhCocNgay','bhPhatSinh','bhSoHD'].forEach(i=>$(i).value='');BH_FIELDS.forEach(i=>{if(o.f&&i in o.f)$(i).value=o.f[i];});['bhSo','bbSo4','bhVAT'].forEach(i=>$(i).dataset.edited='1');
   if(o.coc)$('bhCoc').dataset.edited='1';else delete $('bhCoc').dataset.edited;$('bhGomVAT').checked=o.gom!==false;document.querySelector(`input[name=bhTT][value=${o.tt==='MOTLAN'?'MOTLAN':'COC'}]`).checked=true;bhTTVis();
   $('bhTable').tBodies[0].innerHTML='';delete $('bhTable').dataset.tongBG;(o.rows&&o.rows.length?o.rows:[{}]).forEach(bhRow);document.querySelectorAll('#t4 .auto').forEach(e=>e.classList.remove('auto'));bhCalc();bhCheck();}
 function bhReset(ask){if(ask&&!confirm('Xóa toàn bộ thông tin hợp đồng đang nhập?'))return;
@@ -12472,18 +12517,19 @@ function bhReset(ask){if(ask&&!confirm('Xóa toàn bộ thông tin hợp đồng
   document.querySelector('input[name=bhTT][value=COC]').checked=true;bhTTVis();bhVatAuto();bhSyncSo();$('bhMstMsg').innerHTML='';$('log4').innerHTML='';
   $('bhTable').tBodies[0].innerHTML='';delete $('bhTable').dataset.tongBG;bhRow();setKhMode('cn');}
 document.querySelectorAll('#bhMode button').forEach(b=>b.onclick=()=>setKhMode(b.dataset.m));
-$('bhAdd').onclick=()=>bhRow();$('bhBtnMST').onclick=()=>bhLookupMST(false);
+['input','click'].forEach(t=>$('bhTable').addEventListener(t,()=>bhCheck()));$('bhAdd').onclick=()=>bhRow();$('bhBtnMST').onclick=()=>bhLookupMST(false);
 $('bhNgay').addEventListener('change',()=>{bhVatAuto();bhSyncSo();bhCalc();bhCheck();});
 $('bhSo').addEventListener('input',()=>{$('bhSo').dataset.edited='1';if(!$('bbSo4').dataset.edited)$('bbSo4').value=bbFromSo($('bhSo').value);});$('bbSo4').addEventListener('input',()=>$('bbSo4').dataset.edited='1');
 $('bhVAT').addEventListener('change',()=>{$('bhVAT').dataset.edited='1';bhCalc();});$('bhGomVAT').addEventListener('change',()=>bhCalc());
 ['bhCK','bhPT'].forEach(i=>$(i).addEventListener('input',()=>bhCalc()));$('bhPT').addEventListener('input',()=>delete $('bhCoc').dataset.edited);
 $('bhCoc').addEventListener('input',()=>{$('bhCoc').dataset.edited='1';bhCalc();});
-['bhCK','bhCoc'].forEach(i=>$(i).addEventListener('blur',()=>{const v=parseNum($(i).value);if(isFinite(v))$(i).value=fmt(v);}));
+['bhCK','bhCoc','bhCocNhan','bhPhatSinh'].forEach(i=>$(i).addEventListener('blur',()=>{const v=parseNum($(i).value);if(isFinite(v))$(i).value=fmt(v);}));
 document.querySelectorAll('input[name=bhTT]').forEach(r=>r.addEventListener('change',()=>{bhTTVis();bhCheck();}));
 document.querySelectorAll('#t4 .card input,#t4 .card select').forEach(e=>e.addEventListener('input',()=>bhCheck()));
 $('bhMST').addEventListener('blur',()=>{if(/^\d{10}(-\d{3})?$/.test($('bhMST').value.trim())&&!$('bhCtTen').value.trim())bhLookupMST(true);});
 $('btnBH').onclick=()=>{const {E}=bhCheck();if(E.length){alert('Chưa tạo được:\n- '+E.join('\n- '));return;}exportBH().catch(e=>alert('Lỗi: '+e.message));};
 $('btnBB4').onclick=()=>{const {E}=bhCheck();if(E.length){alert('Chưa tạo được:\n- '+E.join('\n- '));return;}exportBB4().catch(e=>alert('Lỗi: '+e.message));};
+$('btnCT4').onclick=()=>{const {E}=bhCheck();if(!bhCtCalc(bhData()).ok)E.push('Tiền cọc phải lớn hơn 0 và không vượt tổng tiền phải thanh toán; phát sinh không được âm.');if(E.length){alert('Chưa tạo được:\n- '+E.join('\n- '));return;}exportCT4().catch(e=>alert('Lỗi: '+e.message));};
 $('bhSave').onclick=bhSave;$('bhOpen').onclick=()=>$('bhFile').click();$('bhFile').onchange=e=>{if(e.target.files[0])bhOpen(e.target.files[0]);e.target.value='';};$('bhReset').onclick=()=>bhReset(true);
 dropzone($('drop4'),$('file4'),readFile4);
 bhReset(false);
